@@ -1,10 +1,11 @@
 # My Personal Project
 
-## A subtitle
+## Summary (Tennis Match Statistics)
 
-A *bulleted* list:
-- item 1
-- item 2
-- item 3
+The application will track the points progress in a tennis match between two opponents, also taking data on how they were won or lost. This would be useful for tennis players who find it difficult to keep track of points during a match. I played competitive tennis in high school and would have found match statistics to be very helpful in understanding how I played. 
 
-An example of text with **bold** and *italic* fonts.  
+## User Stories
+- As a user, I want to add a new match
+- As a user, I want to set what kind of match I will be playing
+- As a user, I want to specify if the serve was an ace or double fault
+- As a user, I want to view the current overall points of the match
