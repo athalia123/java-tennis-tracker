@@ -1,11 +1,13 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-public class TestSample {
+public class TestMatch {
     
     @BeforeEach
     void runBefore() {
@@ -13,7 +15,7 @@ public class TestSample {
     }
 
     @Test
-    void sampleTest() {
+    void matchTest() {
         assertTrue(true);
     }
 }
