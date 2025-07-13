@@ -2,11 +2,11 @@ package model;
 
 
 public class Match {
-    public String player1;
-    public String player2;
-    public String matchType; 
-    public int games;
-    public int maxAdvantages;
+    private String player1;
+    private String player2;
+    private String matchType; 
+    private int games;
+    private int maxAdvantages;
     
     // REQUIRES: player1 and player2 should be non-empty string;
     //           match type is either "singles" or "doubles"
@@ -16,6 +16,26 @@ public class Match {
         player2 = p2;
         this.matchType = matchType;
 
+    }
+
+    public String getPlayer1() {
+        return player1;
+    }
+
+    public String getPlayer2() {
+        return player2;
+    }
+    
+    public String getMatchType() {
+        return matchType;
+    }
+
+    public int getGames() {
+        return games;
+    }
+
+    public int getMaxAdvantages() {
+        return maxAdvantages;
     }
 
     // REQUIRES: games > 0
