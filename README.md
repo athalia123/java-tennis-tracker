@@ -5,7 +5,9 @@
 The application will track the points progress in a tennis match between two opponents, also taking data on how they were won or lost. This would be useful for tennis players who find it difficult to keep track of points during a match. I played competitive tennis in high school and would have found match statistics to be very helpful in understanding how I played. 
 
 ## User Stories
-- As a user, I want to add a new match
+- As a user, I want to add a new match to the overall list
 - As a user, I want to set what kind of match I will be playing
-- As a user, I want to specify if the serve was an ace or double fault
+- As a user, I want to view list of matches played
+- As a user, I want to view the status of each match
+- As a user, I want to specify if the serve during a point was an ace or double fault
 - As a user, I want to view the current overall points of the match
