@@ -7,14 +7,21 @@ public class Match {
     private String matchType; 
     private int games;
     private int maxAdvantages;
+    private int p1GameScore;
+    private int p2GameScore;
+    private Boolean finishedStatus;
     
     // REQUIRES: player1 and player2 should be non-empty string;
     //           match type is either "singles" or "doubles"
-    // EFFECT: initialize new Match, setting names of the two players and match type
+    // EFFECT: initialize new Match, setting names of the two players, match type, 
+            //    initial game scores fo each player, and finished status as false
     public Match(String p1, String p2, String matchType) {
         player1 = p1;
         player2 = p2;
         this.matchType = matchType;
+        p1GameScore = 0;
+        p2GameScore = 0;
+        finishedStatus = false;
 
     }
 
@@ -50,5 +57,19 @@ public class Match {
     // EFFECT: sets the number of maximum advantages intended to play in the match
     public void setMaxAdvantages(int advantages) {
         this.maxAdvantages = advantages;
+    }
+
+    // MODIFIES: this
+    // EFFECT: add 1 to a player's game score depending on game outcome, 
+    //         then update finished status if needed
+    public void updateGameScore() {
+        // stub
+    }
+
+    // MODIFIES: this
+    // EFFECt: change finished status to true if one of the player's game score
+    //         equals the set number of games
+    public void updateFinishedStatus() {
+        // stub
     }
 }
