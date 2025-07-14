@@ -73,17 +73,17 @@ public class Match {
         this.maxAdvantages = advantages;
     }
 
-    // MODIFIES: this
-    // EFFECT: add 1 to a player's game score depending on game outcome, 
-    //         then update finished status if needed
-    public void updateGameScore() {
-        // stub
-    }
+    // // MODIFIES: this
+    // // EFFECT: add 1 to a player's game score depending on game outcome, 
+    // //         then update finished status if needed
+    // public void updateGameScore() {
+    //     // stub
+    // }
 
-    // MODIFIES: this
-    // EFFECt: change finished status to true if one of the player's game score
-    //         equals the set number of games
-    public void updateFinishedStatus() {
-        // stub
-    }
+    // // MODIFIES: this
+    // // EFFECt: change finished status to true if one of the player's game score
+    // //         equals the set number of games
+    // public void updateFinishedStatus() {
+    //     // stub
+    // }
 }

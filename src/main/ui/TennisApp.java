@@ -3,7 +3,7 @@ package ui;
 import model.Matches;
 import model.Match;
 
-import java.io.*;
+// import java.io.*;
 import java.util.Scanner;
 
 // Tennis Match Tracker application
@@ -73,11 +73,9 @@ public class TennisApp {
         // add for loop to print through each match element
         for (Match m : matches.getMatches()) {
             int order = matches.getMatches().indexOf(m) + 1;
-            System.out.println(order + ". " +
-                m.getPlayer1() + " vs. " + m.getPlayer2() + 
-                handleFinishedStatus(m.getFinishedStatus())  +
-                "  Score: "
-                + m.getP1GameScore() + "-" + m.getP2GameScore());
+            System.out.println(order + ". " + m.getPlayer1() + " vs. " + m.getPlayer2() 
+                    + handleFinishedStatus(m.getFinishedStatus()) 
+                    + "  Score: " + m.getP1GameScore() + "-" + m.getP2GameScore());
         }
 
     }
