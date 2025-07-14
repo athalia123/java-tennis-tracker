@@ -20,8 +20,9 @@ public class Matches {
     //           matchType is either "singles" or "doubles"
     // MODIFIES: this
     // EFFECT: creates new match and adds it to list of matches
-    public void addNewMatch() {
-        //stub
+    public void addNewMatch(String player1, String player2, String matchType) {
+        Match match = new Match(player1, player2, matchType);
+        this.matches.add(match);
     }
 
 
