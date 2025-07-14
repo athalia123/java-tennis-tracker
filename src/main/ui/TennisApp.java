@@ -72,7 +72,8 @@ public class TennisApp {
 
         // add for loop to print through each match element
         for (Match m : matches.getMatches()) {
-            System.out.println(matches.getMatches().indexOf(m) + ". " +
+            int order = matches.getMatches().indexOf(m) + 1;
+            System.out.println(order + ". " +
                 m.getPlayer1() + " vs. " + m.getPlayer2());
         }
 

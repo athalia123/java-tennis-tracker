@@ -45,6 +45,20 @@ public class Match {
         return maxAdvantages;
     }
 
+    public int getP1GameScore() {
+        return p1GameScore;
+    }
+
+    public int getP2GameScore() {
+        return p2GameScore;
+    }
+
+    public boolean getFinishedStatus() {
+        return finishedStatus;
+    }
+
+
+
     // REQUIRES: games > 0
     // MODIFIES: this
     // EFFECT: sets the number of games intended to play in the match
