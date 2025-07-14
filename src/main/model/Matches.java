@@ -11,4 +11,18 @@ public class Matches {
     public Matches() {
         matches = new ArrayList<Match>();
     }
+
+    public ArrayList<Match> getMatches() {
+        return matches;
+    }
+
+    // REQUIRES: player1 and player2 should be non-empty string;
+    //           matchType is either "singles" or "doubles"
+    // MODIFIES: this
+    // EFFECT: creates new match and adds it to list of matches
+    public void addNewMatch() {
+        //stub
+    }
+
+
 }
