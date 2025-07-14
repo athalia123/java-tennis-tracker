@@ -74,9 +74,20 @@ public class TennisApp {
         for (Match m : matches.getMatches()) {
             int order = matches.getMatches().indexOf(m) + 1;
             System.out.println(order + ". " +
-                m.getPlayer1() + " vs. " + m.getPlayer2());
+                m.getPlayer1() + " vs. " + m.getPlayer2() + 
+                handleFinishedStatus(m.getFinishedStatus())  +
+                "  Score: "
+                + m.getP1GameScore() + "-" + m.getP2GameScore());
         }
 
+    }
+
+    private String handleFinishedStatus(boolean status) {
+        if (status) {
+            return " --MATCH FINISHED--";
+        } else {
+            return " --MATCH NOT FINISHED--";
+        }
     }
 
     // EFFECT: create a match and add it to the list of  matches
