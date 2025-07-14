@@ -3,6 +3,7 @@ package ui;
 import model.Matches;
 import model.Match;
 
+import java.io.*;
 import java.util.Scanner;
 
 // Tennis Match Tracker application
@@ -68,7 +69,13 @@ public class TennisApp {
     private void viewMatches() {
         System.out.println("LIST OF ALL MATCHES");
         System.out.println("number of matches: " + matches.getMatches().size());
-        // add for loop to print through each 
+
+        // add for loop to print through each match element
+        for (Match m : matches.getMatches()) {
+            System.out.println(matches.getMatches().indexOf(m) + ". " +
+                m.getPlayer1() + " vs. " + m.getPlayer2());
+        }
+
     }
 
     // EFFECT: create a match and add it to the list of  matches
