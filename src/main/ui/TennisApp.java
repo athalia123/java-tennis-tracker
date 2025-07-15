@@ -93,20 +93,34 @@ public class TennisApp {
         System.out.println("CREATE A MATCH");
 
         // System.out.println("number of matches: " + matches.getMatches().size());
+        try (Scanner mInput = new Scanner(System.in);) { // Create a Scanner object
+            System.out.println("Name of Player 1: ");
+            String p1 = mInput.nextLine();  // Read user input
+            
+            System.out.println("Name of Player 2: ");
+            String p2 = mInput.nextLine(); 
 
-        Scanner input = new Scanner(System.in);  // Create a Scanner object
-        System.out.println("Name of Player 1: ");
-        String p1 = input.nextLine();  // Read user input
-        
-        // input = new Scanner(System.in); 
-        System.out.println("Name of Player 2: ");
-        String p2 = input.nextLine(); 
+            System.out.println("Match Type (singles/doubles): ");
+            Boolean check = true;
+            String matchType = mInput.nextLine();
+            while (check) {
+                if (correctMatchType(matchType)) {
+                    check = false;
+                } else {
+                    System.out.print("try again, only input either singles or doubles \n");
+                    matchType = mInput.nextLine();
+                }
+            }
+            matches.addNewMatch(p1, p2, matchType);
+        }
+    }
 
-        // input = new Scanner(System.in);  
-        System.out.println("Match Type (singles/doubles): ");
-        String matchType = input.nextLine();  
-
-        matches.addNewMatch(p1, p2, matchType);
+    // EFFECT: return true if input is "singles" or "doubles", else false
+    private Boolean correctMatchType(String mt) {
+        System.out.println("mt: " + mt);
+        Boolean check = (mt.equals("singles") || mt.equals("doubles"));
+        System.out.println(check);
+        return check;
     }
 
     // MODIFIES: this
