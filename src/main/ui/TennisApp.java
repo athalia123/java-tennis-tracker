@@ -117,9 +117,9 @@ public class TennisApp {
 
     // EFFECT: return true if input is "singles" or "doubles", else false
     private Boolean correctMatchType(String mt) {
-        System.out.println("mt: " + mt);
+        // System.out.println("mt: " + mt);
         Boolean check = (mt.equals("singles") || mt.equals("doubles"));
-        System.out.println(check);
+        // System.out.println(check);
         return check;
     }
 

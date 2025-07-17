@@ -21,9 +21,9 @@ public class TestMatch {
         assertEquals("Chalamet", match.getPlayer1());
         assertEquals("Ferguson", match.getPlayer2());
         assertEquals("singles", match.getMatchType());
-            assertEquals(0, match.getP1GameScore());
-            assertEquals(0, match.getP2GameScore());
-            assertFalse(match.getFinishedStatus());
+        assertEquals(0, match.getP1GameScore());
+        assertEquals(0, match.getP2GameScore());
+        assertFalse(match.getFinishedStatus());
 
     }
 
