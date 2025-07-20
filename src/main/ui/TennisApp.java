@@ -82,9 +82,9 @@ public class TennisApp {
 
     private String handleFinishedStatus(boolean status) {
         if (status) {
-            return " --MATCH FINISHED--";
+            return " --FINISHED MATCH--";
         } else {
-            return " --MATCH NOT FINISHED--";
+            return " --ONGOING MATCH--";
         }
     }
 
