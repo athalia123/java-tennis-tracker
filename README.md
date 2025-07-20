@@ -11,3 +11,5 @@ The application will track the points progress in a tennis match between two opp
 - As a user, I want to view the status of each match
 - As a user, I want to specify if the serve during a point was an ace or double fault
 - As a user, I want to view the current overall points of the match
+- As a user, I want to be given the option to save the list of matches to file before quitting the app
+- As a user, I want to be given the option to load the list of matches from file on starting the app
