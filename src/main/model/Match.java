@@ -101,12 +101,12 @@ public class Match implements Writable {
         json.put("player1", player1);
         json.put("player2", player2);
         json.put("matchType", matchType);
-        
-        // games
-        // maxAdvantages
-        // p1GameScore
-        // p2GameScore
-        // finishedStatus
+
+        json.put("games", games);
+        json.put("maxAdvantages", maxAdvantages);
+        json.put("p1GameScore", p1GameScore);
+        json.put("p2GameScore", p2GameScore);
+        json.put("finishedStatus", finishedStatus);
 
         return json;
     }

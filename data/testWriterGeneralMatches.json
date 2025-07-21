@@ -2,11 +2,21 @@
     {
         "player1": "Chalamet",
         "player2": "Ferguson",
-        "matchType": "singles"
+        "p1GameScore": 0,
+        "finishedStatus": false,
+        "matchType": "singles",
+        "maxAdvantages": 0,
+        "games": 0,
+        "p2GameScore": 0
     },
     {
         "player1": "Aaron",
         "player2": "Alvin",
-        "matchType": "singles"
+        "p1GameScore": 0,
+        "finishedStatus": false,
+        "matchType": "singles",
+        "maxAdvantages": 0,
+        "games": 0,
+        "p2GameScore": 0
     }
 ]}
