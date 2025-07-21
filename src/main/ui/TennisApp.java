@@ -43,24 +43,42 @@ public class TennisApp {
             command = command.toLowerCase();
 
             if (command.equals("q")) {
-                keepGoing = false;
+                // while (keepGoing) {
+                    
+                    saveReminder(command);
+
+                    keepGoing = false;
+                // }
+
+                
             } else {
                 processCommand(command);
             }
         }
 
         System.out.println("\n Thank you for Visiting! :)");
-
-
-
-
-
-        // input = new Scanner(System.in);  // Create a Scanner object
-        // System.out.println("Enter username");
-
-        // String userName = input.nextLine();  // Read user input
-        // System.out.println("Username is: " + userName);
     }
+
+    // EFFECT: outputs a reminder to save matches
+    private void saveReminder(String command) {
+        System.out.println("do you want to save the current matches? (y/n)");
+        command = input.nextLine();
+        command = command.toLowerCase();
+        processCommandYN(command);
+    }
+
+    // EFFECT: process user command for y/n
+    private void processCommandYN(String command) {
+        if (command.equals("y")) {
+            saveMatches();
+        } else if (command.equals("n")) {
+            // do nothing
+        } else {
+            System.out.println("Selection not valid...");
+        }
+    }
+    
+
 
     // MODIFIES: this
     // EFFECTS: processes user command

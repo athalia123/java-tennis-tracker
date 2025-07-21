@@ -1,0 +1,14 @@
+{"matches": [{
+    "player1": {
+        "score": 0,
+        "name": "a"
+    },
+    "player2": {
+        "score": 0,
+        "name": "b"
+    },
+    "finishedStatus": false,
+    "matchType": "singles",
+    "maxAdvantages": 0,
+    "games": 0
+}]}
