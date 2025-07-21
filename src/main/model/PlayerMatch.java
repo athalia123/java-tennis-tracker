@@ -17,7 +17,7 @@ public class PlayerMatch {
     // MODIFIES: this
     // EFFECT: increments the player's score
     public void addScore() {
-
+        score++;
     }
 
     // getters
