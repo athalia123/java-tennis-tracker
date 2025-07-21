@@ -11,7 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class JsonReaderTest extends JsonTest {
     JsonReader reader;
 
-
     @Test
     void testReaderNonExistentFile() {
         reader = new JsonReader("./data/noSuchFile.json");

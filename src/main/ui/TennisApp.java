@@ -2,7 +2,9 @@ package ui;
 
 import model.Matches;
 import model.Match;
+import persistence.*;
 
+import java.io.FileNotFoundException;
 // import java.io.*;
 import java.util.Scanner;
 
@@ -11,8 +13,16 @@ public class TennisApp {
     private Matches matches;
     private Scanner input;
     
+    private static final String JSON_STORE = "./data/workroom.json";    
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+
+    
     // EFFECT: runs the application
-    public TennisApp() {
+    public TennisApp() throws FileNotFoundException {
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
         runTracker();
     }
 
@@ -51,7 +61,6 @@ public class TennisApp {
         // System.out.println("Username is: " + userName);
     }
 
-
     // MODIFIES: this
     // EFFECTS: processes user command
     private void processCommand(String command) {
@@ -59,11 +68,22 @@ public class TennisApp {
             viewMatches();
         } else if (command.equals("c")) {
             createMatch();
+        } else if (command.equals("s")) {
+            saveMatches();
         } else {
             System.out.println("Selection not valid...");
         }
     }
 
+    // EFFECTS: display menu of options to user
+    private void displayMenu() {
+        System.out.println("\nActions:");
+        System.out.println("\tv -> view all matches");
+        System.out.println("\tc -> create a match");
+        System.out.println("\ts -> save current matches to file");
+        System.out.println("\tl -> load saved matches from file");
+        System.out.println("\tq -> quit");
+    }
 
     // EFFECT: display list of recorded tennis matches
     private void viewMatches() {
@@ -121,20 +141,28 @@ public class TennisApp {
         return check;
     }
 
+    // EFFECT: saves the current matches state to file
+    private void saveMatches() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(matches);
+            jsonWriter.close();
+            System.out.println("Saved all matches to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    
     // MODIFIES: this
     // EFFECTS: initializes accounts
     private void init() {
         matches = new Matches();
         input = new Scanner(System.in);
+
         // input.useDelimiter("\r?\n|\r");
     }
 
-    // EFFECTS: display menu of options to user
-    private void displayMenu() {
-        System.out.println("\nActions:");
-        System.out.println("\tv -> view all matches");
-        System.out.println("\tc -> create a match");
-        System.out.println("\tq -> quit");
-    }
+    
 
 }
