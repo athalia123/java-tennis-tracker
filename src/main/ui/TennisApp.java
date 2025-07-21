@@ -60,7 +60,7 @@ public class TennisApp {
     }
 
     // EFFECT: outputs a reminder to load matches
-    // TODO: catch IllegalInputException, loop until valid inout
+    // TODO: catch IllegalInputException, loop until valid input
     private void loadReminder(String command) {
         System.out.println("do you want to load recently saved matches? (y/n)");
         command = input.nextLine();
@@ -69,7 +69,7 @@ public class TennisApp {
     }
 
     // EFFECT: outputs a reminder to save matches
-    // TODO: catch IllegalInputException, loop until valid inout
+    // TODO: catch IllegalInputException, loop until valid input
     private void saveReminder(String command) {
         System.out.println("do you want to save the current matches? (y/n)");
         command = input.nextLine();
@@ -78,7 +78,7 @@ public class TennisApp {
     }
 
     // EFFECT: process user command for y/n
-    // TODO: throw exception for non y or n inputs (IllegalInputException)
+    // TODO: throw exception for non y or n inputs (make an IllegalInputException exception)
     private void processCommandYN(String command, String type) {
         if (command.equals("y")) {
             if (type.equals("save")) {
