@@ -14,15 +14,15 @@ public class TennisApp {
     private Matches matches;
     private Scanner input;
     
-    private static final String JSON_STORE = "./data/workroom.json";    
+    private static final String JSON_PATH = "./data/matches.json";    
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
     
     // EFFECT: runs the application
     public TennisApp() throws FileNotFoundException {
-        jsonWriter = new JsonWriter(JSON_STORE);
-        jsonReader = new JsonReader(JSON_STORE);
+        jsonWriter = new JsonWriter(JSON_PATH);
+        jsonReader = new JsonReader(JSON_PATH);
 
         runTracker();
     }
@@ -150,9 +150,9 @@ public class TennisApp {
             jsonWriter.open();
             jsonWriter.write(matches);
             jsonWriter.close();
-            System.out.println("Saved all matches to " + JSON_STORE);
+            System.out.println("Saved all matches to " + JSON_PATH);
         } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE);
+            System.out.println("Unable to write to file: " + JSON_PATH);
         }
     }
 
@@ -161,9 +161,9 @@ public class TennisApp {
     private void loadMatches() {
         try {
             matches = jsonReader.read();
-            System.out.println("Loaded all matches from " + JSON_STORE);
+            System.out.println("Loaded all matches from " + JSON_PATH);
         } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
+            System.out.println("Unable to read from file: " + JSON_PATH);
         }
     }
 

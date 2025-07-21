@@ -42,6 +42,10 @@ class JsonReaderTest extends JsonTest {
             checkMatch(matches.get(0), "Chalamet", "Ferguson", "singles");
             checkMatch(matches.get(1), "Aaron", "Alvin", "singles");
 
+            checkMatchFull(matches.get(0), "Chalamet","Ferguson","singles", 0,
+                             0, 0, 0, false);
+            checkMatchFull(matches.get(1), "Aaron","Alvin","singles", 0,
+                             0, 0, 0, false);
             
         } catch (IOException e) {
             fail("Couldn't read from file");
