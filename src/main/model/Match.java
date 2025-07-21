@@ -97,6 +97,17 @@ public class Match implements Writable {
         JSONObject json = new JSONObject();
         // json.put("name", name);
         // json.put("category", category);
+
+        json.put("player1", player1);
+        json.put("player2", player2);
+        json.put("matchType", matchType);
+        
+        // games
+        // maxAdvantages
+        // p1GameScore
+        // p2GameScore
+        // finishedStatus
+
         return json;
     }
 }

@@ -3,10 +3,12 @@ package model;
 import java.util.ArrayList;
 
 import org.json.JSONArray;
-import org.json.JSONObject; 
+import org.json.JSONObject;
+
+import persistence.Writable; 
 
 // list of matches
-public class Matches {
+public class Matches implements Writable {
     private ArrayList<Match> matches;
 
     // EFFECT: create empty list of matches
@@ -27,6 +29,12 @@ public class Matches {
         this.matches.add(match);
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("matches", matchesToJson());
+        return json;
+    }
 
     // EFFECTS: returns list of matches as a JSON array
     private JSONArray matchesToJson() {
