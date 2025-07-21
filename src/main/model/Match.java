@@ -4,6 +4,7 @@ import org.json.JSONObject;
 
 import persistence.*;
 
+// Represents required information at the match level
 public class Match implements Writable {
     private PlayerMatch player1;
     private PlayerMatch player2;

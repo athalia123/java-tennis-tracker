@@ -4,7 +4,7 @@ import org.json.JSONObject;
 
 import persistence.*;
 
-// player information required at the match level
+// Represents player information required at the match level
 public class PlayerMatch implements Writable {
     String name;
     int score;

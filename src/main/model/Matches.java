@@ -7,7 +7,7 @@ import org.json.JSONObject;
 
 import persistence.Writable; 
 
-// list of matches
+// Represents a list of matches
 public class Matches implements Writable {
     private ArrayList<Match> matches;
 
