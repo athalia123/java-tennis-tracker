@@ -31,7 +31,7 @@ class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterEmptyWorkroom() {
+    void testWriterEmptyMatches() {
         try {
             writer = new JsonWriter("./data/testWriterEmptyMatches.json");
             writer.open();
@@ -48,12 +48,12 @@ class JsonWriterTest extends JsonTest {
     }
 
     @Test
-    void testWriterGeneralWorkroom() {
+    void testWriterGeneralMatches() {
         try {
             ms.addNewMatch("Chalamet", "Ferguson", "singles");
             ms.addNewMatch("Aaron", "Alving", "singles");
             
-            writer = new JsonWriter("./data/testWriterGeneralWorkroom.json");
+            writer = new JsonWriter("./data/testWriterGeneralMatches.json");
             writer.open();
             writer.write(ms);
             writer.close();
