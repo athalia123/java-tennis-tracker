@@ -1,7 +1,5 @@
 package model;
 
-import java.security.cert.PolicyQualifierInfo;
-
 import org.json.JSONObject;
 
 import persistence.*;
@@ -94,8 +92,8 @@ public class Match implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
 
-        json.put("player1", player1);
-        json.put("player2", player2);
+        json.put("player1", player1.toJson());
+        json.put("player2", player2.toJson());
         json.put("matchType", matchType);
 
         json.put("games", games);
