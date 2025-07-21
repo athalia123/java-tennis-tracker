@@ -58,10 +58,13 @@ public class JsonReader {
     // MODIFIES: ms
     // EFFECTS: parses match from JSON object and adds it to matches
     private void addMatch(Matches ms, JSONObject jsonObject) {
-        String p1 = jsonObject.getString("player1");
-        String p2 = jsonObject.getString("player2");
+        JSONObject p1 = jsonObject.getJSONObject("player1");
+        JSONObject p2 = jsonObject.getJSONObject("player2");
         String mt = jsonObject.getString("matchType");
-        
-        ms.addNewMatch(p1, p2, mt);
+        String p1Name = p1.getString("name");
+        String p2Name = p2.getString("name");
+
+        ms.addNewMatch(p1Name, p2Name, mt);
     }
+
 }
