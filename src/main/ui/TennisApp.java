@@ -36,6 +36,10 @@ public class TennisApp {
         String command = null;
 
         init();
+        
+        
+        loadReminder(command);
+        
 
         while (keepGoing) {
             displayMenu();
@@ -43,14 +47,10 @@ public class TennisApp {
             command = command.toLowerCase();
 
             if (command.equals("q")) {
-                // while (keepGoing) {
-                    
-                    saveReminder(command);
+                saveReminder(command);
 
-                    keepGoing = false;
-                // }
+                keepGoing = false;
 
-                
             } else {
                 processCommand(command);
             }
@@ -59,18 +59,33 @@ public class TennisApp {
         System.out.println("\n Thank you for Visiting! :)");
     }
 
+    // EFFECT: outputs a reminder to load matches
+    // TODO: catch IllegalInputException, loop until valid inout
+    private void loadReminder(String command) {
+        System.out.println("do you want to load recently saved matches? (y/n)");
+        command = input.nextLine();
+        command = command.toLowerCase();
+        processCommandYN(command, "load");
+    }
+
     // EFFECT: outputs a reminder to save matches
+    // TODO: catch IllegalInputException, loop until valid inout
     private void saveReminder(String command) {
         System.out.println("do you want to save the current matches? (y/n)");
         command = input.nextLine();
         command = command.toLowerCase();
-        processCommandYN(command);
+        processCommandYN(command, "save");
     }
 
     // EFFECT: process user command for y/n
-    private void processCommandYN(String command) {
+    // TODO: throw exception for non y or n inputs (IllegalInputException)
+    private void processCommandYN(String command, String type) {
         if (command.equals("y")) {
-            saveMatches();
+            if (type.equals("save")) {
+                saveMatches();
+            } else if (type.equals("load")) {
+                loadMatches();
+            }
         } else if (command.equals("n")) {
             // do nothing
         } else {
