@@ -41,26 +41,27 @@ public class JsonReader {
     // EFFECTS: parses matches from JSON object and returns it
     private Matches parseMatches(JSONObject jsonObject) {
         Matches ms = new Matches();
-        // addMatches(ms, jsonObject);
+        addMatches(ms, jsonObject);
         return ms;
     }
 
     // MODIFIES: ms
-    // EFFECTS: parses thingies from JSON object and adds them to matches
+    // EFFECTS: parses each match from JSON object and adds them to matches
     private void addMatches(Matches ms, JSONObject jsonObject) {
-        // JSONArray jsonArray = jsonObject.getJSONArray("matches");
-        // for (Object json : jsonArray) {
-        //     JSONObject nextMatch = (JSONObject) json;
-        //     addThingy(ms, nextMatch);
-        // }
+        JSONArray jsonArray = jsonObject.getJSONArray("matches");
+        for (Object json : jsonArray) {
+            JSONObject nextMatch = (JSONObject) json;
+            addMatch(ms, nextMatch);
+        }
     }
 
     // MODIFIES: ms
-    // EFFECTS: parses thingy from JSON object and adds it to matches
+    // EFFECTS: parses match from JSON object and adds it to matches
     private void addMatch(Matches ms, JSONObject jsonObject) {
-        // String name = jsonObject.getString("name");
-        // Category category = Category.valueOf(jsonObject.getString("category"));
-        // Thingy thingy = new Thingy(name, category);
-        // ms.addThingy(thingy);
+        String p1 = jsonObject.getString("player1");
+        String p2 = jsonObject.getString("player2");
+        String mt = jsonObject.getString("matchType");
+        
+        ms.addNewMatch(p1, p2, mt);
     }
 }

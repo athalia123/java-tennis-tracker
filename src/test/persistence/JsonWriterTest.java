@@ -6,7 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.util.List;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -38,10 +38,9 @@ class JsonWriterTest extends JsonTest {
             writer.write(ms);
             writer.close();
 
-            // JsonReader reader = new JsonReader("./data/testWriterEmptyWorkroom.json");
-            // wr = reader.read();
-            // assertEquals("My work room", wr.getName());
-            // assertEquals(0, wr.numThingies());
+            JsonReader reader = new JsonReader("./data/testWriterEmptyMatches.json");
+            ms = reader.read();
+            assertEquals(0, ms.getMatches().size());
         } catch (IOException e) {
             fail("Exception should not have been thrown");
         }
@@ -51,20 +50,19 @@ class JsonWriterTest extends JsonTest {
     void testWriterGeneralMatches() {
         try {
             ms.addNewMatch("Chalamet", "Ferguson", "singles");
-            ms.addNewMatch("Aaron", "Alving", "singles");
+            ms.addNewMatch("Aaron", "Alvin", "singles");
             
             writer = new JsonWriter("./data/testWriterGeneralMatches.json");
             writer.open();
             writer.write(ms);
             writer.close();
 
-            // JsonReader reader = new JsonReader("./data/testWriterGeneralWorkroom.json");
-            // wr = reader.read();
-            // assertEquals("My work room", wr.getName());
-            // List<Thingy> thingies = wr.getThingies();
-            // assertEquals(2, thingies.size());
-            // checkThingy("saw", Category.METALWORK, thingies.get(0));
-            // checkThingy("needle", Category.STITCHING, thingies.get(1));
+            JsonReader reader = new JsonReader("./data/testWriterGeneralMatches.json");
+            ms = reader.read();
+            ArrayList<Match> matches = ms.getMatches();
+            assertEquals(2, matches.size());
+            checkMatch(matches.get(0), "Chalamet", "Ferguson", "singles");
+            checkMatch(matches.get(1), "Aaron", "Alvin", "singles");
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");

@@ -42,7 +42,8 @@ class JsonReaderTest extends JsonTest {
             ArrayList<Match> matches = ms.getMatches();
             checkMatch(matches.get(0), "Chalamet", "Ferguson", "singles");
             checkMatch(matches.get(1), "Aaron", "Alvin", "singles");
-            // use checkMatch here
+
+            
         } catch (IOException e) {
             fail("Couldn't read from file");
         }
