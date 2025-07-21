@@ -48,10 +48,10 @@ public class JsonReader {
     // MODIFIES: ms
     // EFFECTS: parses thingies from JSON object and adds them to matches
     private void addMatches(Matches ms, JSONObject jsonObject) {
-        // JSONArray jsonArray = jsonObject.getJSONArray("thingies");
+        // JSONArray jsonArray = jsonObject.getJSONArray("matches");
         // for (Object json : jsonArray) {
-        //     JSONObject nextThingy = (JSONObject) json;
-        //     addThingy(ms, nextThingy);
+        //     JSONObject nextMatch = (JSONObject) json;
+        //     addThingy(ms, nextMatch);
         // }
     }
 
