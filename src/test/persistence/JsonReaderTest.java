@@ -37,15 +37,23 @@ class JsonReaderTest extends JsonTest {
     void testReaderGeneralMatches() {
         reader = new JsonReader("./data/testReaderGeneralMatches.json");
         try {
+
+            PlayerMatch p1 = new PlayerMatch("Chalamet");
+            PlayerMatch p2 = new PlayerMatch("Ferguson");
+            PlayerMatch p3 = new PlayerMatch("Aaron");
+            PlayerMatch p4 = new PlayerMatch("Alvin");
+
             Matches ms = reader.read();
             ArrayList<Match> matches = ms.getMatches();
-            checkMatch(matches.get(0), "Chalamet", "Ferguson", "singles");
-            checkMatch(matches.get(1), "Aaron", "Alvin", "singles");
+            assertEquals(2, matches.size());
+            checkMatch(matches.get(0), p1, p2, "singles");
+            checkMatch(matches.get(1), p3, p4, "singles");
 
-            checkMatchFull(matches.get(0), "Chalamet","Ferguson","singles", 0,
-                             0, 0, 0, false);
-            checkMatchFull(matches.get(1), "Aaron","Alvin","singles", 0,
-                             0, 0, 0, false);
+            checkMatchFull(matches.get(0), p1, p2, "singles", 0,
+                             0,  false);
+            checkMatchFull(matches.get(1), p3, p4, "singles", 0,
+                             0,  false);
+    
             
         } catch (IOException e) {
             fail("Couldn't read from file");
