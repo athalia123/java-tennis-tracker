@@ -28,7 +28,7 @@ public class TennisApp {
 
         while (keepGoing) {
             displayMenu();
-            command = input.next();
+            command = input.nextLine();
             command = command.toLowerCase();
 
             if (command.equals("q")) {
@@ -91,28 +91,26 @@ public class TennisApp {
     // EFFECT: create a match and add it to the list of  matches
     private void createMatch() {
         System.out.println("CREATE A MATCH");
+    
+        System.out.println("Name of Player 1: ");
+        String p1 = input.nextLine();  // Read user input
+        
+        System.out.println("Name of Player 2: ");
+        String p2 = input.nextLine(); 
 
-        // System.out.println("number of matches: " + matches.getMatches().size());
-        try (Scanner mInput = new Scanner(System.in);) { // Create a Scanner object
-            System.out.println("Name of Player 1: ");
-            String p1 = mInput.nextLine();  // Read user input
-            
-            System.out.println("Name of Player 2: ");
-            String p2 = mInput.nextLine(); 
-
-            System.out.println("Match Type (singles/doubles): ");
-            Boolean check = true;
-            String matchType = mInput.nextLine();
-            while (check) {
-                if (correctMatchType(matchType)) {
-                    check = false;
-                } else {
-                    System.out.print("try again, only input either singles or doubles \n");
-                    matchType = mInput.nextLine();
-                }
+        System.out.println("Match Type (singles/doubles): ");
+        Boolean check = true;
+        String matchType = input.nextLine();
+        while (check) {
+            if (correctMatchType(matchType)) {
+                check = false;
+            } else {
+                System.out.print("try again, only input either singles or doubles \n");
+                matchType = input.nextLine();
             }
-            matches.addNewMatch(p1, p2, matchType);
         }
+        matches.addNewMatch(p1, p2, matchType);
+
     }
 
     // EFFECT: return true if input is "singles" or "doubles", else false
@@ -128,7 +126,7 @@ public class TennisApp {
     private void init() {
         matches = new Matches();
         input = new Scanner(System.in);
-        input.useDelimiter("\r?\n|\r");
+        // input.useDelimiter("\r?\n|\r");
     }
 
     // EFFECTS: display menu of options to user
