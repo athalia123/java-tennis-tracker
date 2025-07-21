@@ -40,9 +40,9 @@ public class Matches implements Writable {
     private JSONArray matchesToJson() {
         JSONArray jsonArray = new JSONArray();
 
-        // for (Thingy t : thingies) {
-        //     jsonArray.put(t.toJson());
-        // }
+        for (Match m : matches) {
+            jsonArray.put(m.toJson());
+        }
 
         return jsonArray;
     }
