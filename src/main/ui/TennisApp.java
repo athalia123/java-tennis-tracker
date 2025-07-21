@@ -5,6 +5,7 @@ import model.Match;
 import persistence.*;
 
 import java.io.FileNotFoundException;
+import java.io.IOException;
 // import java.io.*;
 import java.util.Scanner;
 
@@ -70,6 +71,8 @@ public class TennisApp {
             createMatch();
         } else if (command.equals("s")) {
             saveMatches();
+        } else if (command.equals("l")) {
+            loadMatches();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -153,7 +156,17 @@ public class TennisApp {
         }
     }
 
-    
+    // MODIFIES: this
+    // EFFECT: loads matches from file
+    private void loadMatches() {
+        try {
+            matches = jsonReader.read();
+            System.out.println("Loaded all matches from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
     // MODIFIES: this
     // EFFECTS: initializes accounts
     private void init() {
