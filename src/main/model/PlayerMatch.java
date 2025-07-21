@@ -1,9 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
 import persistence.*;
 
 // player information required at the match level
-public class PlayerMatch {
+public class PlayerMatch implements Writable {
     String name;
     int score;
 
@@ -29,6 +31,14 @@ public class PlayerMatch {
         return score;
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
 
+        json.put("name", name);
+        json.put("score", score);
+
+        return json;
+    }
 
 }

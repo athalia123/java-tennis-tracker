@@ -1,17 +1,17 @@
 package model;
 
+import java.security.cert.PolicyQualifierInfo;
+
 import org.json.JSONObject;
 
 import persistence.*;
 
 public class Match implements Writable {
-    private String player1;
-    private String player2;
+    private PlayerMatch player1;
+    private PlayerMatch player2;
     private String matchType; 
     private int games;
     private int maxAdvantages;
-    private int p1GameScore;
-    private int p2GameScore;
     private Boolean finishedStatus;
     
     // REQUIRES: player1 and player2 should be non-empty string;
@@ -19,21 +19,19 @@ public class Match implements Writable {
     // EFFECT: initialize new Match, setting names of the two players, match type, 
             //    initial game scores fo each player, and finished status as false
     public Match(String p1, String p2, String matchType) {
-        player1 = p1;
-        player2 = p2;
+        player1 = new PlayerMatch(p1);
+        player2 = new PlayerMatch(p2);
         this.matchType = matchType;
-        p1GameScore = 0;
-        p2GameScore = 0;
         finishedStatus = false;
 
     }
 
     public String getPlayer1() {
-        return player1;
+        return player1.getName();
     }
 
     public String getPlayer2() {
-        return player2;
+        return player2.getName();
     }
     
     public String getMatchType() {
@@ -49,11 +47,11 @@ public class Match implements Writable {
     }
 
     public int getP1GameScore() {
-        return p1GameScore;
+        return player1.getScore();
     }
 
     public int getP2GameScore() {
-        return p2GameScore;
+        return player2.getScore();
     }
 
     public boolean getFinishedStatus() {
@@ -95,8 +93,6 @@ public class Match implements Writable {
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
-        // json.put("name", name);
-        // json.put("category", category);
 
         json.put("player1", player1);
         json.put("player2", player2);
@@ -104,8 +100,6 @@ public class Match implements Writable {
 
         json.put("games", games);
         json.put("maxAdvantages", maxAdvantages);
-        json.put("p1GameScore", p1GameScore);
-        json.put("p2GameScore", p2GameScore);
         json.put("finishedStatus", finishedStatus);
 
         return json;
