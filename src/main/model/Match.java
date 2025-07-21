@@ -1,7 +1,10 @@
 package model;
 
+import org.json.JSONObject;
 
-public class Match {
+import persistence.*;
+
+public class Match implements Writable {
     private String player1;
     private String player2;
     private String matchType; 
@@ -86,4 +89,14 @@ public class Match {
     // public void updateFinishedStatus() {
     //     // stub
     // }
+
+
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        // json.put("name", name);
+        // json.put("category", category);
+        return json;
+    }
 }

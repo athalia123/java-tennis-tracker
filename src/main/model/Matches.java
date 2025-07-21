@@ -1,7 +1,9 @@
 package model;
 
-//import model.Match;
-import java.util.ArrayList; 
+import java.util.ArrayList;
+
+import org.json.JSONArray;
+import org.json.JSONObject; 
 
 // list of matches
 public class Matches {
@@ -23,6 +25,18 @@ public class Matches {
     public void addNewMatch(String player1, String player2, String matchType) {
         Match match = new Match(player1, player2, matchType);
         this.matches.add(match);
+    }
+
+
+    // EFFECTS: returns list of matches as a JSON array
+    private JSONArray matchesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        // for (Thingy t : thingies) {
+        //     jsonArray.put(t.toJson());
+        // }
+
+        return jsonArray;
     }
 
 
