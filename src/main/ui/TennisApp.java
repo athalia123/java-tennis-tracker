@@ -3,6 +3,7 @@ package ui;
 import model.Matches;
 import model.Match;
 import persistence.*;
+import exceptions.IllegalInputException;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -62,24 +63,32 @@ public class TennisApp {
     // EFFECT: outputs a reminder to load matches
     // TODO: catch IllegalInputException, loop until valid input
     private void loadReminder(String command) {
-        System.out.println("do you want to load recently saved matches? (y/n)");
-        command = input.nextLine();
-        command = command.toLowerCase();
-        processCommandYN(command, "load");
+        // System.out.println("do you want to load recently saved matches? (y/n)");
+        // command = input.nextLine();
+        // command = command.toLowerCase();
+        // processCommandYN(command, "load");
     }
 
     // EFFECT: outputs a reminder to save matches
-    // TODO: catch IllegalInputException, loop until valid input
     private void saveReminder(String command) {
-        System.out.println("do you want to save the current matches? (y/n)");
-        command = input.nextLine();
-        command = command.toLowerCase();
-        processCommandYN(command, "save");
+        boolean keepGoing;
+        do {
+            try {
+                System.out.println("do you want to save the current matches? (y/n)");
+                command = input.nextLine();
+                command = command.toLowerCase();
+                processCommandYN(command, "save");
+                keepGoing = false;
+            } catch (IllegalInputException e) {
+                keepGoing = true;
+            }
+        } 
+        while (keepGoing);
     }
 
-    // EFFECT: process user command for y/n
-    // TODO: throw exception for non y or n inputs (make an IllegalInputException exception)
-    private void processCommandYN(String command, String type) {
+    // EFFECT: process user command for y/n; 
+    //         throws IllegalInputException if command is not y or n 
+    private void processCommandYN(String command, String type) throws IllegalInputException {
         if (command.equals("y")) {
             if (type.equals("save")) {
                 saveMatches();
@@ -89,7 +98,8 @@ public class TennisApp {
         } else if (command.equals("n")) {
             // do nothing
         } else {
-            System.out.println("Selection not valid...");
+            System.out.println("Try again, only input y or n");
+            throw new IllegalInputException("Selection not valid... try again");
         }
     }
     
