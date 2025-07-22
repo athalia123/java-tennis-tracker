@@ -61,12 +61,20 @@ public class TennisApp {
     }
 
     // EFFECT: outputs a reminder to load matches
-    // TODO: catch IllegalInputException, loop until valid input
     private void loadReminder(String command) {
-        // System.out.println("do you want to load recently saved matches? (y/n)");
-        // command = input.nextLine();
-        // command = command.toLowerCase();
-        // processCommandYN(command, "load");
+        boolean keepGoing;
+        do {
+            try {
+                System.out.println("do you want to load recently saved matches? (y/n)");
+                command = input.nextLine();
+                command = command.toLowerCase();
+                processCommandYN(command, "load");
+                keepGoing = false;
+            } catch (IllegalInputException e) {
+                keepGoing = true;
+            }
+        } 
+        while (keepGoing);
     }
 
     // EFFECT: outputs a reminder to save matches
