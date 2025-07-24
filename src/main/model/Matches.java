@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 
@@ -29,6 +30,8 @@ public class Matches implements Writable {
         this.matches.add(match);
     }
 
+    
+
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -46,6 +49,16 @@ public class Matches implements Writable {
 
         return jsonArray;
     }
+
+
+    // MODIFIES: this
+    // EFFECT: adds the match to list of matches
+    public void addNewMatch(Match match) {
+        this.matches.add(match);
+    }
+    
+
+    
 
 
 }

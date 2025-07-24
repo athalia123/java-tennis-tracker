@@ -31,6 +31,8 @@ public class PlayerMatch implements Writable {
         return score;
     }
 
+
+    
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -39,6 +41,13 @@ public class PlayerMatch implements Writable {
         json.put("score", score);
 
         return json;
+    }
+
+    // MODIFIES: this
+    // EFFECt: initialize new player with field values passed in the parameters
+    public PlayerMatch(String name, int score) {
+        this.name = name;
+        this.score = score;
     }
 
 }

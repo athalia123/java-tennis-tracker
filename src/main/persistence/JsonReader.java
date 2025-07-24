@@ -58,13 +58,28 @@ public class JsonReader {
     // MODIFIES: ms
     // EFFECTS: parses match from JSON object and adds it to matches
     private void addMatch(Matches ms, JSONObject jsonObject) {
-        JSONObject p1 = jsonObject.getJSONObject("player1");
-        JSONObject p2 = jsonObject.getJSONObject("player2");
-        String mt = jsonObject.getString("matchType");
-        String p1Name = p1.getString("name");
-        String p2Name = p2.getString("name");
 
-        ms.addNewMatch(p1Name, p2Name, mt);
+        PlayerMatch p1 = newPlayerMatch(jsonObject.getJSONObject("player1"));
+        PlayerMatch p2 = newPlayerMatch(jsonObject.getJSONObject("player2"));
+
+        String mt = jsonObject.getString("matchType");
+        int games = jsonObject.getInt("games");
+        int maxAdvantages = jsonObject.getInt("maxAdvantages");
+        boolean finishedStatus = jsonObject.getBoolean("finishedStatus");
+
+        
+        Match match = new Match(p1, p2, mt, games, maxAdvantages, finishedStatus);
+        ms.addNewMatch(match);
+
+
     }
 
+    // EFFECT: parses PlayerMatch information from JSON Object, returns the PlayerMatch
+    private PlayerMatch newPlayerMatch(JSONObject jObject) {    
+        String name = jObject.getString("name");
+        int score = jObject.getInt("score");
+
+        return new PlayerMatch(name, score);
+        
+    }
 }

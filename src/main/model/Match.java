@@ -25,6 +25,7 @@ public class Match implements Writable {
 
     }
 
+
     public String getPlayer1() {
         return player1.getName();
     }
@@ -103,4 +104,18 @@ public class Match implements Writable {
 
         return json;
     }
+
+    // MODIFIES: this
+    // EFFECt: initialize new match with field values passed in the parameters
+    public Match(PlayerMatch p1, PlayerMatch p2, String mt, int games, int maxAds, boolean fs) {
+        this.player1 = p1;
+        this.player2 = p2;
+        this.matchType = mt;
+
+        this.games = games;
+        this.maxAdvantages = maxAds;
+        this.finishedStatus = fs;
+    }
+
+
 }

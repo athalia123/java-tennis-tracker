@@ -16,7 +16,7 @@ class JsonReaderTest extends JsonTest {
         reader = new JsonReader("./data/noSuchFile.json");
         try {
             Matches ms = reader.read();
-            fail("IOException expected");
+            fail("IOException expected"); 
         } catch (IOException e) {
             // pass
         }
