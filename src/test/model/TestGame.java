@@ -445,10 +445,10 @@ public class TestGame {
         game0.resetToNewGame();
         assertEquals(2, game0.getGameNumber());
         assertEquals("Ferguson", game0.getServer().getName());
-        assertEquals(GamePosition.SERVING, game0.getServer());
+        assertEquals(GamePosition.SERVING, game0.getServer().getPosition());
         assertEquals(0, game0.getServerPoints());
         assertEquals("Chalamet", game0.getReceiver().getName());
-        assertEquals(GamePosition.RECEIVING, game0.getReceiver());
+        assertEquals(GamePosition.RECEIVING, game0.getReceiver().getPosition());
 
         assertEquals(0, game0.getReceiverPoints());
         assertEquals(0, game0.getAdvantageCount());

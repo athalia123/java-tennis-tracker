@@ -37,8 +37,9 @@ public class PlayerGame {
     }
 
     // MODIFIES: this
-    // EFFECT: resets all the fields to values when PlayerGame is initialized
+    // EFFECT: reset all the fields to values when PlayerGame is initialized, and change position
     public void reset() {
+        changePosition();
         points = 0;
         won = false;
     }

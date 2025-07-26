@@ -124,10 +124,17 @@ public class Game {
     public void resetToNewGame() {
         // TODO !!!
         this.gameNumber++;
+
+        server.reset();
         PlayerGame swap = server;
+        receiver.reset();
         this.server = receiver;
-        
         this.receiver = swap;
+
+        advantage = null;
+        winner = null;
+        advantageCount = 0;
+
     }
 
     // getters
