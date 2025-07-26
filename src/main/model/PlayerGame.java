@@ -27,6 +27,12 @@ public class PlayerGame {
     }
 
     // MODIFIES: this
+    // EFFECT: changes position from serving to receiving, or receiving to serving
+    public void changePosition() {
+
+    }
+
+    // MODIFIES: this
     // EFFECT: resets all the fields to values when PlayerGame is initialized
     public void reset() {
         points = 0;

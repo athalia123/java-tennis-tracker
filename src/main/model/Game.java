@@ -123,6 +123,11 @@ public class Game {
     //         setting the winner and advantage to null, and setting advntage count to zero
     public void resetToNewGame() {
         // TODO !!!
+        this.gameNumber++;
+        PlayerGame swap = server;
+        this.server = receiver;
+        
+        this.receiver = swap;
     }
 
     // getters
