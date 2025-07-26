@@ -29,7 +29,11 @@ public class PlayerGame {
     // MODIFIES: this
     // EFFECT: changes position from serving to receiving, or receiving to serving
     public void changePosition() {
-
+        if (position == GamePosition.SERVING) {
+            position = GamePosition.RECEIVING;
+        } else {
+            position = GamePosition.SERVING;
+        }
     }
 
     // MODIFIES: this
