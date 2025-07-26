@@ -15,9 +15,14 @@ public class Game {
         this.server = new PlayerGame(serving, GamePosition.SERVING);
         this.receiver = new PlayerGame(receiving, GamePosition.RECEIVING);
         this.MAX_ADVANTAGES = maxAds;
+        
+        advantage = null;
+        winner = null;
         advantageCount = 0;
+        
     }
 
+    // TODO: figure out how a point winner can be determined
 
     // MODIFIES: this
     // EFFECT: changes the point for the server
@@ -25,7 +30,7 @@ public class Game {
         if (pointSystem(server, receiver)) {
             setGameWinner(server);
         }
-    }
+    } 
 
     // MODIFIES: this
     // EFFECT: changes the point for the receiver
@@ -45,16 +50,16 @@ public class Game {
         boolean winningPoint = false;
 
         if (points == 0) {
-            points = 15;
+            pointWinner.setPoints(15);
         } else if (points == 15) {
-            points = 30;
+            pointWinner.setPoints(30);
         } else if (points == 30) {
-            points = 40;
+            pointWinner.setPoints(40);
         } else if (points == 40) {
             if (opponent == 40) {
-                // if (!advantageHandler(pointWinner)) {
-                //     winningPoint = true;
-                // }
+                if (!advantageHandler(pointWinner)) {
+                    winningPoint = true;
+                }
             } else {
                 winningPoint = true;
             }
@@ -125,15 +130,16 @@ public class Game {
 
     // EFFECT: return the current points of the serving player
     public int getServerPoints() {
-        return 0;
+        return server.getPoints();
     }
     // EFFECT: return the current points of the receiving player
     public int getReceiverPoints() {
-        return 0;
+        return receiver.getPoints();
     }
     
     // EFFECT: return the current points of the player
     public int getPlayerPoints(String player) {
+
         return 0;
     }
 

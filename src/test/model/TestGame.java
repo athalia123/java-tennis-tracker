@@ -74,8 +74,7 @@ public class TestGame {
 
         game0.serverWin();
         assertEquals("Chalamet", game0.getWinner().getName());
-        assertEquals(game0.getServer(), game0.getWinner());
-        
+        assertEquals(game0.getServer(), game0.getWinner());       
 
     }
 
