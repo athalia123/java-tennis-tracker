@@ -17,6 +17,7 @@ public class Matches implements Writable {
         matches = new ArrayList<Match>();
     }
 
+    // getters
     public ArrayList<Match> getMatches() {
         return matches;
     }

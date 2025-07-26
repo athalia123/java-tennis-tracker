@@ -69,7 +69,7 @@ public class Game {
             return false;
         } else {
             if (advantage != null) {
-                if (advantage == pointWinner) {
+                if (advantage.equals(pointWinner)) {
                     return false;
                 } else {
                     advantage = null;

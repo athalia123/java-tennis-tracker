@@ -110,8 +110,6 @@ public class TennisApp {
             throw new IllegalInputException("Selection not valid... try again");
         }
     }
-    
-
 
     // MODIFIES: this
     // EFFECTS: processes user command
@@ -154,6 +152,7 @@ public class TennisApp {
 
     }
 
+    // EFFECT: displays appropriate text for the given status
     private String handleFinishedStatus(boolean status) {
         if (status) {
             return " --FINISHED MATCH--";
