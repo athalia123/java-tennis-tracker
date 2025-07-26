@@ -246,34 +246,193 @@ public class TestGame {
     }
 
     @Test
-    // TODO: not done
     void testServerWinsMaxAd() {
-        server = game1.getServer();
-        receiver = game1.getReceiver();
+        server = game2.getServer();
+        receiver = game2.getReceiver();
 
-        game1.serverWin(); // 15-0
-        game1.serverWin(); // 30-0
-        game1.serverWin(); // 40-0
-        game1.receiverWin(); // 40-15
-        game1.receiverWin(); // 40-30    
-        game1.receiverWin(); // 40-40
-        assertNull(game1.getAdvantage());
-        assertEquals(0, game1.getAdvantageCount());
+        game2.serverWin(); // 15-0
+        game2.serverWin(); // 30-0
+        game2.serverWin(); // 40-0
+        game2.receiverWin(); // 40-15
+        game2.receiverWin(); // 40-30    
+        game2.receiverWin(); // 40-40
+        assertNull(game2.getAdvantage());
+        assertEquals(0, game2.getAdvantageCount());
 
-        game1.serverWin(); // server advantage
-        assertEquals(server, game1.getAdvantage());
-        assertEquals(1, game1.getAdvantageCount());
-        assertNull(game1.getWinner());
+        game2.serverWin(); // server advantage
+        assertEquals(server, game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
 
-        game1.receiverWin(); // 40-40, no advantage
-        assertNull(game1.getAdvantage());
-        assertEquals(1, game1.getAdvantageCount());
-        assertNull(game1.getWinner());
+        game2.receiverWin(); // 40-40, no advantage
+        assertNull(game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.serverWin(); // server advantage
+        assertEquals(server, game2.getAdvantage());
+        assertEquals(2, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.serverWin(); // server win
+        assertEquals(server, game2.getWinner());
     }
 
     @Test
     void testReceiverWinsMaxAd() {
+        server = game2.getServer();
+        receiver = game2.getReceiver();
+
+        game2.serverWin(); // 15-0
+        game2.serverWin(); // 30-0
+        game2.serverWin(); // 40-0
+        game2.receiverWin(); // 40-15
+        game2.receiverWin(); // 40-30    
+        game2.receiverWin(); // 40-40
+        assertNull(game2.getAdvantage());
+        assertEquals(0, game2.getAdvantageCount());
+
+        game2.serverWin(); // server advantage
+        assertEquals(server, game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // 40-40, no advantage
+        assertNull(game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // receiver advantage
+        assertEquals(receiver, game2.getAdvantage());
+        assertEquals(2, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // receiver win
+        assertEquals(receiver, game2.getWinner());
         
+    }
+
+    @Test
+    void testServerWinsBeforeMaxAd() {
+        server = game2.getServer();
+        receiver = game2.getReceiver();
+
+        game2.serverWin(); // 15-0
+        game2.serverWin(); // 30-0
+        game2.serverWin(); // 40-0
+        game2.receiverWin(); // 40-15
+        game2.receiverWin(); // 40-30    
+        game2.receiverWin(); // 40-40
+        assertNull(game2.getAdvantage());
+        assertEquals(0, game2.getAdvantageCount());
+
+        game2.serverWin(); // server advantage
+        assertEquals(server, game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.serverWin(); // server win
+        assertEquals(server, game2.getWinner());
+
+    }
+
+    @Test
+    void testReceiverWinsBeforeMaxAd() {
+        server = game2.getServer();
+        receiver = game2.getReceiver();
+
+        game2.serverWin(); // 15-0
+        game2.serverWin(); // 30-0
+        game2.serverWin(); // 40-0
+        game2.receiverWin(); // 40-15
+        game2.receiverWin(); // 40-30    
+        game2.receiverWin(); // 40-40
+        assertNull(game2.getAdvantage());
+        assertEquals(0, game2.getAdvantageCount());
+
+        game2.receiverWin(); // receiver advantage
+        assertEquals(receiver, game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // receiver win
+        assertEquals(receiver, game2.getWinner());
+    }
+
+    @Test
+    void testServerWinsAfterMaxAd() {
+        server = game2.getServer();
+        receiver = game2.getReceiver();
+
+        game2.serverWin(); // 15-0
+        game2.serverWin(); // 30-0
+        game2.serverWin(); // 40-0
+        game2.receiverWin(); // 40-15
+        game2.receiverWin(); // 40-30    
+        game2.receiverWin(); // 40-40
+        assertNull(game2.getAdvantage());
+        assertEquals(0, game2.getAdvantageCount());
+
+        game2.serverWin(); // server advantage
+        assertEquals(server, game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // 40-40, no advantage
+        assertNull(game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // receiver advantage
+        assertEquals(receiver, game2.getAdvantage());
+        assertEquals(2, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.serverWin(); // 40-40, no advantage
+        assertNull(game2.getAdvantage());
+        assertEquals(2, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.serverWin(); // server win
+        assertEquals(server, game2.getWinner());
+    }
+
+    @Test
+    void testReceiverWinsAfterMaxAd() {
+        server = game2.getServer();
+        receiver = game2.getReceiver();
+
+        game2.serverWin(); // 15-0
+        game2.serverWin(); // 30-0
+        game2.serverWin(); // 40-0
+        game2.receiverWin(); // 40-15
+        game2.receiverWin(); // 40-30    
+        game2.receiverWin(); // 40-40
+        assertNull(game2.getAdvantage());
+        assertEquals(0, game2.getAdvantageCount());
+
+        game2.serverWin(); // server advantage
+        assertEquals(server, game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // 40-40, no advantage
+        assertNull(game2.getAdvantage());
+        assertEquals(1, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // receiver advantage
+        assertEquals(receiver, game2.getAdvantage());
+        assertEquals(2, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.serverWin(); // 40-40, no advantage
+        assertNull(game2.getAdvantage());
+        assertEquals(2, game2.getAdvantageCount());
+        assertNull(game2.getWinner());
+
+        game2.receiverWin(); // receiver win
+        assertEquals(receiver, game2.getWinner());
     }
 
     @Test
