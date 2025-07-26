@@ -13,17 +13,17 @@ public class PlayerGame {
 
     // EFFECT: initializes a new player in a game with given name, position and zero points
     public PlayerGame(String name, GamePosition p) {
-        // this.name = name;
-        // points = 0;
-        // position = p;
-        // won = false;
+        this.name = name;
+        points = 0;
+        position = p;
+        won = false;
     }
 
 
     // MODIFIES: this
     // EFFECT: player won, set won as true
     public void setWinner() {
-        // won = true;
+        won = true;
     }
 
     // setters
