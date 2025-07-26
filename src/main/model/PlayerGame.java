@@ -26,6 +26,13 @@ public class PlayerGame {
         won = true;
     }
 
+    // MODIFIES: this
+    // EFFECT: resets all the fields to values when PlayerGame is initialized
+    public void reset() {
+        points = 0;
+        won = false;
+    }
+
     // setters
     public void setPoints(int points) {
         this.points = points;
