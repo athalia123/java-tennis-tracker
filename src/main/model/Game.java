@@ -22,7 +22,7 @@ public class Game {
         
     }
 
-    // TODO: How a point winner can be determined
+    // TODO: How a point winner can be determined, where Game gets made for the first time? what can access it??
     // the ui will use information inside the scope of Game (PlayerGame).
     // match and player match will not matter in this casee, so game only needs to receognize who is serving and receiving
 
@@ -122,7 +122,6 @@ public class Game {
     // EFFECT: start a new game by incrementing the game number, swapping the server and receivers,
     //         setting the winner and advantage to null, and setting advntage count to zero
     public void resetToNewGame() {
-        // TODO !!!
         this.gameNumber++;
 
         server.reset();
