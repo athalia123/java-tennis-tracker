@@ -30,4 +30,15 @@ public class TestPlayerGame {
         p1.setWinner();
         assertTrue(p1.getWon());
     }
+
+    @Test
+    void changePositionTest() {
+        PlayerGame p2 = new PlayerGame("ferguson", GamePosition.RECEIVING);
+
+        p1.changePosition();
+        assertEquals(GamePosition.RECEIVING, p1.getPosition());
+        p2.changePosition();
+        assertEquals(GamePosition.SERVING, p2.getPosition());
+    }
 }
+
