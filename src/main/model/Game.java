@@ -22,7 +22,9 @@ public class Game {
         
     }
 
-    // TODO: figure out how a point winner can be determined
+    // TODO: How a point winner can be determined
+    // the ui will use information inside the scope of Game (PlayerGame).
+    // match and player match will not matter in this casee, so game only needs to receognize who is serving and receiving
 
     // MODIFIES: this
     // EFFECT: changes the point for the server
@@ -44,7 +46,7 @@ public class Game {
     // MODIFIES: points
     // EFFECT: ensures points are changed correctly;
     //         return true if winner is decided, otherwise false
-    public boolean pointSystem(PlayerGame pointWinner, PlayerGame pointLoser) {
+    private boolean pointSystem(PlayerGame pointWinner, PlayerGame pointLoser) {
         int points = pointWinner.getPoints();
         int opponent = pointLoser.getPoints();
         boolean winningPoint = false;
@@ -57,6 +59,7 @@ public class Game {
             pointWinner.setPoints(40);
         } else if (points == 40) {
             if (opponent == 40) {
+                // if advantageHandler is false, game is over
                 if (!advantageHandler(pointWinner)) {
                     winningPoint = true;
                 }
@@ -73,31 +76,40 @@ public class Game {
     // MODIFIES: this
     // EFFECT: changes who holds the advantage; increment advantage count;
     //         returns true if advantage continues, false otherwise
-    public boolean advantageHandler(PlayerGame pointWinner) {
-        // if (MAX_ADVANTAGES == 0) {
-        //     return false;
-        // } else {
-        //     if (advantage != null) {
-        //         if (advantage.equals(pointWinner)) {
-        //             return false;
-        //         } else {
-        //             advantage = null;
-        //             return true;
-        //         }
+    private boolean advantageHandler(PlayerGame pointWinner) {
+        // no advantage possible, so sudden death, game ends
+        if (MAX_ADVANTAGES == 0) {
+            return false;
+        
+        // advantage in play
+        } else {
+            // advantage holder exists
+            if (advantage != null) {
+                // winner holds advantage, so winner wins game, no more advantage possible
+                if (advantage.equals(pointWinner)) {
+                    return false;
+                // loser holds advantage, so advantage is lost, game continues
+                } else {
+                    advantage = null;
+                    return true;
+                }
+            
+            // no advantage holder
+            } else {
+                // advantage count less than maxAds, so winner gets advantage, ad count increments, game continues
+                if (advantageCount < MAX_ADVANTAGES) {
+                    advantage = pointWinner;
+                    advantageCount++;
+                    return true;
                 
-        //     } else {
-        //         if (advantageCount < MAX_ADVANTAGES) {
-        //             advantage = pointWinner;
-        //             advantageCount++;
-        //             return true;
+                // advantage count == max, so no more advantage possible, sudden death, game ends
+                } else {
+                    return false;
+                }
+            }
 
-        //         } else {
-        //             return false;
-        //         }
-        //     }
-
-        // }
-        return false;
+        }
+        // return false;
     }
 
     // MODIFIES: this
