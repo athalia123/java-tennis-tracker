@@ -12,6 +12,7 @@ public class Match implements Writable {
     private int games;
     private int maxAdvantages;
     private Boolean finishedStatus;
+    private Game gameInstance;
     
     // REQUIRES: player1 and player2 should be non-empty string;
     //           match type is either "singles" or "doubles"
@@ -58,6 +59,10 @@ public class Match implements Writable {
         return finishedStatus;
     }
 
+    public Game getGameInstance() {
+        return gameInstance;
+    }
+
 
 
     // REQUIRES: games > 0
@@ -82,14 +87,31 @@ public class Match implements Writable {
     // }
 
     // // MODIFIES: this
-    // // EFFECt: change finished status to true if one of the player's game score
+    // // EFFECT: change finished status to true if one of the player's game score
     // //         equals the set number of games
     // public void updateFinishedStatus() {
     //     // stub
     // }
 
+    // REQUIRES: input must be either 1 or 2
+    // MODIFIES: this
+    // EFFECT: create the first game, deteriming the server based on the input, then the receiver is the other player
+    public void newGame(int server) {
+        // String serving;
+        // String receiving;
+        // if (server == 1) {
+        //     serving = getPlayer1();
+        //     receiving = getPlayer2();
+        // } else {
+        //     serving = getPlayer2();
+        //     receiving = getPlayer1();
+        // }
 
+        // gameInstance = new Game(serving, receiving, maxAdvantages);
+    }
 
+    
+    // json persistence related
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
