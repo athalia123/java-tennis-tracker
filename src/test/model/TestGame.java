@@ -10,10 +10,11 @@ import org.junit.jupiter.api.Test;
 
 
 public class TestGame {
-    
+    private Game game1;
+
     @BeforeEach
     void runBefore() {
-        
+        game1 = new Game("Chalamet", "Ferguson", );
     }
 
     @Test
