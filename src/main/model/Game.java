@@ -5,8 +5,8 @@ public class Game {
     private int gameNumber;
     private PlayerGame server;
     private PlayerGame receiver;
-    private String winner;
-    private String advantage;
+    private PlayerGame winner;
+    private PlayerGame advantage;
     private int advantageCount;
     private final int MAX_ADVANTAGES;
 
@@ -22,50 +22,53 @@ public class Game {
     // MODIFIES: this
     // EFFECT: changes the point for the server
     public void serverWin() {
-        // if (pointSystem(serverPoints, receiverPoints, server)) {
-        //     setGameWinner(server);
-        // }
+        if (pointSystem(server, receiver)) {
+            setGameWinner(server);
+        }
     }
 
     // MODIFIES: this
     // EFFECT: changes the point for the receiver
     public void receiverWin() {
-        // if (pointSystem(receiverPoints, serverPoints, receiver)) {
-        //     setGameWinner(receiver);
-        // }
+        if (pointSystem(receiver, server)) {
+            setGameWinner(receiver);
+        }
     }
     
     // REQUIRES: points >= 0
     // MODIFIES: points
-    // EFFECT: ensures ponts are changed correctly;
+    // EFFECT: ensures points are changed correctly;
     //         return true if winner is decided, otherwise false
-    public boolean pointSystem(int points, int opponent, String pointWinner) {
-        // boolean winningPoint = false;
-        // if (points == 0) {
-        //     points = 15;
-        // } else if (points == 15) {
-        //     points = 30;
-        // } else if (points == 30) {
-        //     points = 40;
-        // } else if (points == 40) {
-        //     if (opponent == 40) {
-        //         if (!advantageHandler(pointWinner)) {
-        //             winningPoint = true;
-        //         }
-        //     } else {
-        //         winningPoint = true;
-        //     }
-        // }
+    public boolean pointSystem(PlayerGame pointWinner, PlayerGame pointLoser) {
+        int points = pointWinner.getPoints();
+        int opponent = pointLoser.getPoints();
+        boolean winningPoint = false;
 
-        // return winningPoint;
+        if (points == 0) {
+            points = 15;
+        } else if (points == 15) {
+            points = 30;
+        } else if (points == 30) {
+            points = 40;
+        } else if (points == 40) {
+            if (opponent == 40) {
+                // if (!advantageHandler(pointWinner)) {
+                //     winningPoint = true;
+                // }
+            } else {
+                winningPoint = true;
+            }
+        }
 
-        return false;
+        return winningPoint;
+
+        // return false;
     }
 
     // MODIFIES: this
     // EFFECT: changes who holds the advantage; increment advantage count;
     //         returns true if advantage continues, false otherwise
-    public boolean advantageHandler(String pointWinner) {
+    public boolean advantageHandler(PlayerGame pointWinner) {
         // if (MAX_ADVANTAGES == 0) {
         //     return false;
         // } else {
@@ -94,7 +97,7 @@ public class Game {
 
     // MODIFIES: this
     // EFFECT: sets the game winner
-    public void setGameWinner(String winner) {
+    public void setGameWinner(PlayerGame winner) {
         this.winner = winner;
     }
 
@@ -106,6 +109,20 @@ public class Game {
     }
 
     // getters
+    public int getGameNumber() {
+        return gameNumber;
+    }
+
+
+    public PlayerGame getServer() {
+        return server;
+
+    }
+
+    public PlayerGame getReceiver() {
+        return receiver;
+    }
+
     // EFFECT: return the current points of the serving player
     public int getServerPoints() {
         return 0;
@@ -120,11 +137,11 @@ public class Game {
         return 0;
     }
 
-    public String getWinner() {
+    public PlayerGame getWinner() {
         return winner;
     }
 
-    public String getAdvantage() {
+    public PlayerGame getAdvantage() {
         return advantage;
     }
 
