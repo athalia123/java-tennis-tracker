@@ -79,12 +79,12 @@ public class Match implements Writable {
         this.maxAdvantages = advantages;
     }
 
-    // // MODIFIES: this
-    // // EFFECT: add 1 to a player's game score depending on game outcome, 
-    // //         then update finished status if needed
-    // public void updateGameScore() {
-    //     // stub
-    // }
+    // MODIFIES: this
+    // EFFECT: add 1 to a player's game score depending on game outcome, 
+    //         then update finished status if needed
+    public void updateGameScore() {
+        // stub
+    }
 
     
     // MODIFIES: this
@@ -97,10 +97,10 @@ public class Match implements Writable {
     // MODIFIES: this
     // EFFECT: change finished status to true if one of the player's game score
     //         equals the set number of games
-    private void updateFinishedStatus() {
-        // stub
+    // private void updateFinishedStatus() {
+    //     // stub
         
-    }
+    // }
 
      
 

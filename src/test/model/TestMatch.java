@@ -36,7 +36,7 @@ public class TestMatch {
     }
 
     @Test
-    void setGames() {
+    void setGamesTest() {
         match.setGames(1);
         assertEquals(1, match.getGames());
         match.setGames(3);
@@ -44,7 +44,7 @@ public class TestMatch {
     }
 
     @Test
-    void newGame() {
+    void newGameTest() {
         match.newGame(1);
         assertEquals("Chalamet", match.getGameInstance().getServer().getName());
         assertEquals("Ferguson", match.getGameInstance().getReceiver().getName());
@@ -52,6 +52,21 @@ public class TestMatch {
         match.newGame(2);
         assertEquals("Ferguson", match.getGameInstance().getServer().getName());
         assertEquals("Chalamet", match.getGameInstance().getReceiver().getName());
+    }
+
+    @Test
+    void checkFinishedFalseTest() {
+
+    }
+    
+    @Test
+    void checkFinishedTrueTest() {
+
+    }
+
+    @Test
+    void updateGameScoreTest() {
+        
     }
 
 }
