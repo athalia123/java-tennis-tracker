@@ -80,8 +80,8 @@ public class Match implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECT: add 1 to a player's game score depending on game outcome, 
-    //         then update finished status if needed
+    // EFFECT: add 1 to a player's game score
+    // TODO: update game score
     public void updateGameScore() {
         // stub
     }
@@ -90,6 +90,7 @@ public class Match implements Writable {
     // MODIFIES: this
     // EFFECT:  if one of the player's game score equals the set number of games, update finished status and return true
     //          otherwise return false
+    // TODO: check if match is finished
     public boolean checkFinished() {
         return false;   
     }
@@ -97,6 +98,7 @@ public class Match implements Writable {
     // MODIFIES: this
     // EFFECT: change finished status to true if one of the player's game score
     //         equals the set number of games
+    // TODO: update finished status to true
     // private void updateFinishedStatus() {
     //     // stub
         
