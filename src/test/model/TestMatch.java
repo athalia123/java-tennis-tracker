@@ -43,4 +43,15 @@ public class TestMatch {
         assertEquals(3, match.getGames());
     }
 
+    @Test
+    void newGame() {
+        match.newGame(1);
+        assertEquals("Chalamet", match.getGameInstance().getServer().getName());
+        assertEquals("Ferguson", match.getGameInstance().getReceiver().getName());
+
+        match.newGame(2);
+        assertEquals("Ferguson", match.getGameInstance().getServer().getName());
+        assertEquals("Chalamet", match.getGameInstance().getReceiver().getName());
+    }
+
 }

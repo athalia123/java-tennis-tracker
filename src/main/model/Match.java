@@ -111,7 +111,8 @@ public class Match implements Writable {
     }
 
     
-    // json persistence related
+    
+    // json persistence related methods
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
