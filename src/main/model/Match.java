@@ -86,12 +86,23 @@ public class Match implements Writable {
     //     // stub
     // }
 
-    // // MODIFIES: this
-    // // EFFECT: change finished status to true if one of the player's game score
-    // //         equals the set number of games
-    // public void updateFinishedStatus() {
-    //     // stub
-    // }
+    
+    // MODIFIES: this
+    // EFFECT:  if one of the player's game score equals the set number of games, update finished status and return true
+    //          otherwise return false
+    public boolean checkFinished() {
+        return false;   
+    }
+
+    // MODIFIES: this
+    // EFFECT: change finished status to true if one of the player's game score
+    //         equals the set number of games
+    private void updateFinishedStatus() {
+        // stub
+        
+    }
+
+     
 
     // REQUIRES: input must be either 1 or 2
     // MODIFIES: this
