@@ -97,21 +97,21 @@ public class Match implements Writable {
     // MODIFIES: this
     // EFFECT: create the first game, deteriming the server based on the input, then the receiver is the other player
     public void newGame(int server) {
-        // String serving;
-        // String receiving;
-        // if (server == 1) {
-        //     serving = getPlayer1();
-        //     receiving = getPlayer2();
-        // } else {
-        //     serving = getPlayer2();
-        //     receiving = getPlayer1();
-        // }
+        String serving;
+        String receiving;
+        if (server == 1) {
+            serving = getPlayer1();
+            receiving = getPlayer2();
+        } else {
+            serving = getPlayer2();
+            receiving = getPlayer1();
+        }
 
-        // gameInstance = new Game(serving, receiving, maxAdvantages);
+        gameInstance = new Game(serving, receiving, maxAdvantages);
     }
 
     
-    
+
     // json persistence related methods
     @Override
     public JSONObject toJson() {
