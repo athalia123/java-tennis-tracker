@@ -1,0 +1,92 @@
+package ui;
+
+import model.Matches;
+// import model.Match;
+// import persistence.*;
+// import exceptions.IllegalInputException;
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class MainPageGUI extends JPanel implements ActionListener {
+	private JLabel title;
+    
+    private Matches matches;
+    
+    public MainPageGUI(Matches matches) {
+        this.matches = matches;
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        
+
+        title = new JLabel("Tennis Matches");
+        add(title, BorderLayout.NORTH);
+        // add(Box.createVerticalStrut(VGAP));
+
+        hButtonPanel();
+        newMatchButton();
+        showMatchList();
+
+    }
+
+    // EFFECT: a horizontal panel for creating a new match and selected a filter for matches displayed
+    private void hButtonPanel() {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
+
+        JButton button = newMatchButton();
+        buttonPanel.add(button);
+        buttonPanel.add(Box.createHorizontalStrut(30));
+
+        button  = new JButton("another button");
+        buttonPanel.add(button);
+        
+        add(buttonPanel);
+    }
+
+    // EFFECt: button to create a new match
+    private JButton newMatchButton() {
+        JButton newMatchButton  = new JButton("create new Match");
+        newMatchButton.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+                new CreateMatchGUI(matches);
+				System.out.println("new match button clicked");
+			}
+		});
+
+        return newMatchButton;
+    }
+
+    // EFFECT: show list of matches with radio buttons for each match
+    private void showMatchList() {
+
+        JRadioButton matchButton = new JRadioButton("FIRST match");        
+        matchButton.setActionCommand("match");
+        matchButton.setSelected(true);
+
+        // ButtonGroup group = new ButtonGroup();
+        // group.add(matchButton);
+
+        matchButton.addActionListener(this);
+
+        //Put the radio buttons in a column in a panel.
+        JPanel radioPanel = new JPanel(new GridLayout(0, 1));
+        radioPanel.add(matchButton);
+
+        add(radioPanel, BorderLayout.NORTH);
+    }
+
+    /** Listens to the radio buttons. */
+    // listens for the filter, then changes the matches displayed
+    public void actionPerformed(ActionEvent e) {
+        JRadioButton source = (JRadioButton) e.getSource();
+        if (source.isSelected()) {
+            System.out.println(e.getActionCommand() + " Clicked");
+        } else {
+            System.out.println("meh" + " Clicked");
+        }
+        
+    }
+
+}

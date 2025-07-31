@@ -1,0 +1,141 @@
+package ui;
+
+import model.*;
+
+import javax.swing.*;
+import javax.swing.text.NumberFormatter;
+
+
+import java.text.NumberFormat;
+
+public class CreateMatchGUI extends JPanel  {
+    JPanel input;
+    JTextField p1Field;
+    JTextField p2Field;
+    ButtonGroup matchTypeOption;
+    JComboBox<Integer> games;
+    JFormattedTextField maxAdsField;
+    ButtonGroup maxAdsOption;
+
+    Matches matches;
+    
+    public CreateMatchGUI(Matches matches) {
+        super();
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.matches = matches;
+
+        p1Field = new JTextField(15);
+        p2Field = new JTextField(15);
+        JPanel matchTypePanel = matchTypeRadio();
+        games = createGameOptions();
+        JPanel maxAdsPanel = maxAdsRadio();
+        
+        addInputRow("p1", p1Field);
+        addInputRow("p2", p2Field);
+        addInputRow("match type", matchTypePanel);
+        addInputRow("number of games", games);
+        addInputRow("max Advantages", maxAdsPanel);
+        
+        int result = JOptionPane.showConfirmDialog(null, this, 
+                "Please Enter Values", JOptionPane.OK_CANCEL_OPTION);
+        if (result == JOptionPane.OK_OPTION) {
+            System.out.println("player 1: " + p1Field.getText());
+            System.out.println("player 2: " + p2Field.getText());
+
+            String matchType = matchTypeOption.getSelection().getActionCommand();
+            System.out.println("match type: " + matchType);
+            System.out.println("games: " + games.getSelectedItem());
+
+            int maxAd = selectedMaxAd(maxAdsOption.getSelection().getActionCommand());
+            System.out.println("max Advantages: " + maxAd);
+        }
+    }
+
+    // EFFECT: if free was selected, return value in maxAds text field
+    //         if infinite was selected, return 1000
+    //         if sudden death was selected, return 0
+    private int selectedMaxAd(String radioSelection) {
+        if (radioSelection.equals("free")) {
+            return (Integer) maxAdsField.getValue();
+        } else if (radioSelection.equals("infinite")) {
+            return 1000;
+        } else {
+            return 0;
+        }
+
+    }
+
+    // EFFECT: create a panel to select maximum allowed advantages
+    private JPanel maxAdsRadio() {
+        JPanel panel = new JPanel();
+        maxAdsOption = new ButtonGroup();
+
+        NumberFormat format = NumberFormat.getInstance();
+        NumberFormatter formatter = new NumberFormatter(format);
+        formatter.setValueClass(Integer.class);
+        formatter.setMinimum(1);
+        formatter.setMaximum(Integer.MAX_VALUE);
+        formatter.setAllowsInvalid(true);
+        maxAdsField = new JFormattedTextField(formatter);
+        maxAdsField.setValue(1);
+        maxAdsField.setColumns(10);
+
+        JRadioButton free = new JRadioButton("");
+        free.setActionCommand("free");  
+        JRadioButton infinite = new JRadioButton("∞");
+        infinite.setActionCommand("infinite");
+        JRadioButton suddenDeath = new JRadioButton("sudden death");
+        suddenDeath.setActionCommand("sudden death");
+        suddenDeath.setSelected(true);  
+
+        maxAdsOption.add(free);
+        maxAdsOption.add(infinite);
+        maxAdsOption.add(suddenDeath);
+
+        panel.add(free);
+        panel.add(maxAdsField);
+        panel.add(infinite);
+        panel.add(suddenDeath);
+
+
+        return panel; //stub
+    }
+
+    // EFFECT: create a combo box to select number of games
+    private JComboBox<Integer> createGameOptions() {
+        Integer[] numbers = {1, 2, 3, 4, 5, 6, 7, 8};
+        
+        return new JComboBox<>(numbers);
+    }
+
+    // MODIFIES: this
+    // EFFECT: make radio panel of match type options, return the panel object
+    private JPanel matchTypeRadio() {
+        JPanel panel = new JPanel();
+        matchTypeOption = new ButtonGroup();
+
+        JRadioButton singles = new JRadioButton("singles");
+        singles.setActionCommand("singles");
+        singles.setSelected(true);    
+        JRadioButton doubles = new JRadioButton("doubles");
+        doubles.setActionCommand("doubles");
+
+        matchTypeOption.add(singles);
+        matchTypeOption.add(doubles);
+
+        panel.add(singles);
+        panel.add(doubles);
+        
+        return panel;
+    }
+   
+    // MODIFIES: this
+    // EFFECT: create a new panel with given lable and input component, then add it to this GUI panel
+    private void addInputRow(String label, JComponent component) {
+        input = new JPanel();
+        input.add(new JLabel(label + ":"));
+        input.add(component);
+        add(input);
+    }
+
+}
