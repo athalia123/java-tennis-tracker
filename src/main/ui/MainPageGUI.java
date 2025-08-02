@@ -15,38 +15,43 @@ import java.awt.event.ActionListener;
 
 public class MainPageGUI extends JPanel implements ActionListener {
 	private JLabel title;
+    private JPanel titleContainer;
     private JPanel buttonPanel;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
     
-    private static final String JSON_PATH = "./data/matches1.json";    
-    private JsonWriter jsonWriter;
-    // private JsonReader jsonReader;
-    
     public MainPageGUI(Matches matches) {
-        jsonWriter = new JsonWriter(JSON_PATH);
-
         this.matches = matches;
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
-        JPanel titleContainer = new JPanel();
-        title = new JLabel("Tennis Matches");
-        title.setFont(new Font("Arial", Font.BOLD, 24));
-        titleContainer.add(title, BorderLayout.CENTER);
-        // title.setBorder(blackBorder);
-        titleContainer.setBorder(blackBorder);
-        add(titleContainer, BorderLayout.NORTH);
-
+        addTitleContainer();
         hButtonPanel();
-        buttonPanel.setBorder(blackBorder);
         newMatchButton();
         showMatchList();
 
         // buttonPanel.setMaximumSize(new Dimension(getPreferredSize().width, 40));
-        titleContainer.setMaximumSize(new Dimension(getPreferredSize().width, title.getPreferredSize().height + 1));
-         add(Box.createVerticalGlue());
+        titleContainer.setMaximumSize(new Dimension(getPreferredSize().width, title.getPreferredSize().height + 3));
+        add(Box.createVerticalGlue());
+        // blackBorders();
+    }
 
+    // MODIFIES: this
+    // EFFECT: give the following containers a visible black border
+    private void blackBorders() {
+        title.setBorder(blackBorder);
+        titleContainer.setBorder(blackBorder);
+        buttonPanel.setBorder(blackBorder);
+    }   
+
+    // MODIFIES: this
+    // EFFECT: make a title container with the title label inside, adds it to this panel
+    private void addTitleContainer() {
+        titleContainer = new JPanel();
+        title = new JLabel("Tennis Matches");
+        title.setFont(new Font("Arial", Font.BOLD, 24));
+        titleContainer.add(title, BorderLayout.CENTER);
+        add(titleContainer, BorderLayout.NORTH);
     }
 
     // EFFECT: a horizontal panel for creating a new match and selected a filter for matches displayed
@@ -71,7 +76,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
 			public void actionPerformed(ActionEvent e) {
                 System.out.println("new match button clicked");
                 new CreateMatchGUI(matches);
-                jsonWriter.saveMatches(matches);
 			}
 		});
 
@@ -97,7 +101,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         add(radioPanel, BorderLayout.NORTH);
     }
 
-    /** Listens to the radio buttons. */
+    /** Listens to buttons in this panel */
     // listens for the filter, then changes the matches displayed
     public void actionPerformed(ActionEvent e) {
         JRadioButton source = (JRadioButton) e.getSource();

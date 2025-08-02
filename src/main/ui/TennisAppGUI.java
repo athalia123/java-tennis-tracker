@@ -7,21 +7,19 @@ import persistence.*;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
-
 import java.awt.*;
-// import java.awt.event.ActionEvent;
-// import java.awt.event.ActionListener;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 import java.io.FileNotFoundException;
-// import java.io.IOException;
+import java.io.IOException;
 
 @SuppressWarnings("serial")
-public class TennisAppGUI extends JFrame { 
+public class TennisAppGUI extends JFrame implements ActionListener { 
     private Matches matches;
-    // private Scanner input;
     
-    // private static final String JSON_PATH = "./data/matches.json";    
-    // private JsonWriter jsonWriter;
-    // private JsonReader jsonReader;
+    private static final String JSON_PATH = "./data/matches1.json";    
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
     
     private JMenuBar menuBar;
     private MainPageGUI mainPage;
@@ -34,15 +32,14 @@ public class TennisAppGUI extends JFrame {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(WIDTH,HEIGHT));
 
-        // jsonWriter = new JsonWriter(JSON_PATH);
-        // jsonReader = new JsonReader(JSON_PATH);
+        jsonWriter = new JsonWriter(JSON_PATH);
+        jsonReader = new JsonReader(JSON_PATH);
         matches = new Matches();
 
         showTopMenuBar();
         showMainPage();
 
-
-        // pack();
+        pack();
 		setVisible(true);
     }
 
@@ -58,8 +55,10 @@ public class TennisAppGUI extends JFrame {
         setJMenuBar(menuBar);
         
         JMenu menuSaveLoad = new JMenu("Save and Load Actions");
-        JMenuItem save = new JMenuItem("Save to file");
-        JMenuItem load = new JMenuItem("Load from file");
+        JMenuItem save = new JMenuItem("Save data to file");
+        save.setActionCommand("write");
+        JMenuItem load = new JMenuItem("Load data from file");
+        load.setActionCommand("read");
 
         MatteBorder border = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
@@ -70,38 +69,33 @@ public class TennisAppGUI extends JFrame {
         menuSaveLoad.add(save);
         menuSaveLoad.add(load);
 
-    
-        // Container contentPane = getContentPane();
-        // contentPane.setBackground(Color.WHITE); //contrasting bg
-        // contentPane.add(menuBar,
-        //                 BorderLayout.LINE_START);
+        save.addActionListener(this);
+        load.addActionListener(this);
 
-        
-        menuBar.setVisible(true);
     }
 
-    
-    // public void saveMatches() {
-    //     try {
-    //         jsonWriter.open();
-    //         jsonWriter.write(matches);
-    //         jsonWriter.close();
-    //         System.out.println("Saved all matches to " + JSON_PATH);
-    //     } catch (FileNotFoundException e) {
-    //         System.out.println("Unable to write to file: " + JSON_PATH);
-    //     }
-    // }
+     /** Listens to buttons  */
+    // EFFECT: listens for an action;
+    //          write matches to file if command is "write", 
+    //          read matches from file if command is "read"
+    public void actionPerformed(ActionEvent e) {
+        if (e.getActionCommand().equals("write")) {
+            jsonWriter.saveMatches(matches);
+        } else if (e.getActionCommand().equals("read")) {
+            loadMatches();
+        }
+    }
 
-    // // MODIFIES: this
-    // // EFFECT: loads matches from file
-    // public void loadMatches() {
-    //     try {
-    //         matches = jsonReader.read();
-    //         System.out.println("Loaded all matches from " + JSON_PATH);
-    //     } catch (IOException e) {
-    //       // EFFECT: saves the current matches state to file  System.out.println("Unable to read from file: " + JSON_PATH);
-    //     }
-    // }
+    // MODIFIES: this
+    // EFFECT: loads matches from file
+    private void loadMatches() {
+        try {
+            matches = jsonReader.read();
+            System.out.println("Loaded all matches from " + JSON_PATH);
+        } catch (IOException e) {
+          System.out.println("Unable to read from file: " + JSON_PATH);
+        }
+    }
 
 
 
