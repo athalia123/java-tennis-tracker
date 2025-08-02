@@ -21,13 +21,13 @@ public class TennisAppGUI extends JFrame {
     // private JsonWriter jsonWriter;
     // private JsonReader jsonReader;
     
+    private JMenuBar menuBar;
     private MainPageGUI mainPage;
     private static final int WIDTH = 400;
     private static final int HEIGHT = 325;
     
     // EFFECT: runs the application
     public TennisAppGUI() throws FileNotFoundException {
-
         super("Tennis Match Tracker UI");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(WIDTH,HEIGHT));
@@ -36,7 +36,7 @@ public class TennisAppGUI extends JFrame {
         // jsonReader = new JsonReader(JSON_PATH);
         matches = new Matches();
 
-
+        showTopMenuBar();
         showMainPage();
 
 
@@ -48,6 +48,11 @@ public class TennisAppGUI extends JFrame {
     public void showMainPage() {
         mainPage = new MainPageGUI(matches);
         add(mainPage);
+    }
+
+    // EFFECT: show the menu bar at the top (contains buttons to save and load data)
+    public void showTopMenuBar() {
+
     }
 
     
