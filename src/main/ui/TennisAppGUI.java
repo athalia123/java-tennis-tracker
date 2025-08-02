@@ -2,7 +2,7 @@ package ui;
 
 import model.Matches;
 // import model.Match;
-// import persistence.*;
+import persistence.*;
 // import exceptions.IllegalInputException;
 
 import javax.swing.*;
@@ -10,7 +10,7 @@ import java.awt.*;
 // import java.awt.event.ActionEvent;
 // import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
-// import java.util.Scanner;
+// import java.io.IOException;
 
 @SuppressWarnings("serial")
 public class TennisAppGUI extends JFrame { 
@@ -27,18 +27,17 @@ public class TennisAppGUI extends JFrame {
     
     // EFFECT: runs the application
     public TennisAppGUI() throws FileNotFoundException {
-        // jsonWriter = new JsonWriter(JSON_PATH);
-        // jsonReader = new JsonReader(JSON_PATH);
+
         super("Tennis Match Tracker UI");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(WIDTH,HEIGHT));
 
+        // jsonWriter = new JsonWriter(JSON_PATH);
+        // jsonReader = new JsonReader(JSON_PATH);
         matches = new Matches();
 
 
         showMainPage();
-
-
 
 
         pack();
@@ -50,6 +49,31 @@ public class TennisAppGUI extends JFrame {
         mainPage = new MainPageGUI(matches);
         add(mainPage);
     }
+
+    
+    // public void saveMatches() {
+    //     try {
+    //         jsonWriter.open();
+    //         jsonWriter.write(matches);
+    //         jsonWriter.close();
+    //         System.out.println("Saved all matches to " + JSON_PATH);
+    //     } catch (FileNotFoundException e) {
+    //         System.out.println("Unable to write to file: " + JSON_PATH);
+    //     }
+    // }
+
+    // // MODIFIES: this
+    // // EFFECT: loads matches from file
+    // public void loadMatches() {
+    //     try {
+    //         matches = jsonReader.read();
+    //         System.out.println("Loaded all matches from " + JSON_PATH);
+    //     } catch (IOException e) {
+    //       // EFFECT: saves the current matches state to file  System.out.println("Unable to read from file: " + JSON_PATH);
+    //     }
+    // }
+
+
 
 
 

@@ -5,7 +5,6 @@ import model.*;
 import javax.swing.*;
 import javax.swing.text.NumberFormatter;
 
-
 import java.text.NumberFormat;
 
 public class CreateMatchGUI extends JPanel  {
@@ -19,6 +18,8 @@ public class CreateMatchGUI extends JPanel  {
 
     Matches matches;
     
+    // MODIFIES: this
+    // EFFECT: GUI for creating a new match and adding it to matches
     public CreateMatchGUI(Matches matches) {
         super();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -37,17 +38,27 @@ public class CreateMatchGUI extends JPanel  {
         addInputRow("max Advantages", maxAdsPanel);
         
         int result = JOptionPane.showConfirmDialog(null, this, 
-                "Please Enter Values", JOptionPane.OK_CANCEL_OPTION);
+                "Create a new match! (Please fill in all values)", JOptionPane.OK_CANCEL_OPTION);
         if (result == JOptionPane.OK_OPTION) {
-            System.out.println("player 1: " + p1Field.getText());
-            System.out.println("player 2: " + p2Field.getText());
-
+            String p1 = p1Field.getText();
+            String p2 = p2Field.getText();
             String matchType = matchTypeOption.getSelection().getActionCommand();
-            System.out.println("match type: " + matchType);
-            System.out.println("games: " + games.getSelectedItem());
-
+            int nGames = (Integer) games.getSelectedItem();
             int maxAd = selectedMaxAd(maxAdsOption.getSelection().getActionCommand());
+
+            System.out.println("player 1: " + p1);
+            System.out.println("player 2: " + p2);
+            System.out.println("match type: " + matchType);
+            System.out.println("games: " + nGames);
             System.out.println("max Advantages: " + maxAd);
+
+            // save fields to a new match, and add it to matches
+            Match match = new Match(p1Field.getText(), p2Field.getText(), matchType);
+            match.setGames(nGames);
+            match.setMaxAdvantages(maxAd);
+            matches.addNewMatch(match);
+
+            
         }
     }
 
@@ -65,6 +76,7 @@ public class CreateMatchGUI extends JPanel  {
 
     }
 
+    // MODIFIES: this
     // EFFECT: create a panel to select maximum allowed advantages
     private JPanel maxAdsRadio() {
         JPanel panel = new JPanel();
@@ -98,7 +110,7 @@ public class CreateMatchGUI extends JPanel  {
         panel.add(suddenDeath);
 
 
-        return panel; //stub
+        return panel;
     }
 
     // EFFECT: create a combo box to select number of games

@@ -42,4 +42,18 @@ public class JsonWriter {
     private void saveToFile(String json) {
         writer.print(json);
     }
+
+    
+    // REQUIRES: matches to be initialized
+    // EFFECT: saves the current matches state to file
+    public void saveMatches(Matches matches) {
+        try {
+            open();
+            write(matches);
+            close();
+            System.out.println("Saved all matches to " + destination);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + destination);
+        }
+    }
 }

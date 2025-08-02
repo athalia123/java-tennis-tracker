@@ -63,8 +63,6 @@ public class Match implements Writable {
         return gameInstance;
     }
 
-
-
     // REQUIRES: games > 0
     // MODIFIES: this
     // EFFECT: sets the number of games intended to play in the match

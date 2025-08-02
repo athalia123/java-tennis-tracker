@@ -2,8 +2,9 @@ package ui;
 
 import model.Matches;
 // import model.Match;
-// import persistence.*;
+import persistence.*;
 // import exceptions.IllegalInputException;
+
 
 import javax.swing.*;
 import java.awt.*;
@@ -12,13 +13,16 @@ import java.awt.event.ActionListener;
 
 public class MainPageGUI extends JPanel implements ActionListener {
 	private JLabel title;
-    
     private Matches matches;
+    private static final String JSON_PATH = "./data/matches1.json";    
+    private JsonWriter jsonWriter;
+    // private JsonReader jsonReader;
     
     public MainPageGUI(Matches matches) {
+        jsonWriter = new JsonWriter(JSON_PATH);
+
         this.matches = matches;
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
-        
 
         title = new JLabel("Tennis Matches");
         add(title, BorderLayout.NORTH);
@@ -50,8 +54,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
         JButton newMatchButton  = new JButton("create new Match");
         newMatchButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+                System.out.println("new match button clicked");
                 new CreateMatchGUI(matches);
-				System.out.println("new match button clicked");
+                jsonWriter.saveMatches(matches);
 			}
 		});
 
