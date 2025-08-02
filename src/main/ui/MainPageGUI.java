@@ -45,6 +45,12 @@ public class MainPageGUI extends JPanel implements ActionListener {
     }   
 
     // MODIFIES: this
+    // EFFECT: updates to newest matches
+    public void updateMatches(Matches matches) {
+        this.matches = matches;
+    }
+
+    // MODIFIES: this
     // EFFECT: make a title container with the title label inside, adds it to this panel
     private void addTitleContainer() {
         titleContainer = new JPanel();
