@@ -25,8 +25,8 @@ public class TennisAppGUI extends JFrame {
     
     private JMenuBar menuBar;
     private MainPageGUI mainPage;
-    private static final int WIDTH = 400;
-    private static final int HEIGHT = 400;
+    public static final int WIDTH = 400;
+    public static final int HEIGHT = 400;
     
     // EFFECT: runs the application
     public TennisAppGUI() throws FileNotFoundException {

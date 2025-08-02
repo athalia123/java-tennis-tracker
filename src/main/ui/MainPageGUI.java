@@ -7,13 +7,19 @@ import persistence.*;
 
 
 import javax.swing.*;
+import javax.swing.border.MatteBorder;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class MainPageGUI extends JPanel implements ActionListener {
 	private JLabel title;
+    private JPanel buttonPanel;
+    private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
+                                                          Color.BLACK);
     private Matches matches;
+    
     private static final String JSON_PATH = "./data/matches1.json";    
     private JsonWriter jsonWriter;
     // private JsonReader jsonReader;
@@ -26,19 +32,26 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
         JPanel titleContainer = new JPanel();
         title = new JLabel("Tennis Matches");
+        title.setFont(new Font("Arial", Font.BOLD, 24));
         titleContainer.add(title, BorderLayout.CENTER);
+        // title.setBorder(blackBorder);
+        titleContainer.setBorder(blackBorder);
         add(titleContainer, BorderLayout.NORTH);
-        // add(Box.createVerticalStrut(VGAP));
 
         hButtonPanel();
+        buttonPanel.setBorder(blackBorder);
         newMatchButton();
         showMatchList();
+
+        // buttonPanel.setMaximumSize(new Dimension(getPreferredSize().width, 40));
+        titleContainer.setMaximumSize(new Dimension(getPreferredSize().width, title.getPreferredSize().height + 1));
+         add(Box.createVerticalGlue());
 
     }
 
     // EFFECT: a horizontal panel for creating a new match and selected a filter for matches displayed
     private void hButtonPanel() {
-        JPanel buttonPanel = new JPanel();
+        buttonPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.X_AXIS));
 
         JButton button = newMatchButton();
