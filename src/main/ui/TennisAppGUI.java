@@ -6,6 +6,8 @@ import persistence.*;
 // import exceptions.IllegalInputException;
 
 import javax.swing.*;
+import javax.swing.border.MatteBorder;
+
 import java.awt.*;
 // import java.awt.event.ActionEvent;
 // import java.awt.event.ActionListener;
@@ -24,7 +26,7 @@ public class TennisAppGUI extends JFrame {
     private JMenuBar menuBar;
     private MainPageGUI mainPage;
     private static final int WIDTH = 400;
-    private static final int HEIGHT = 325;
+    private static final int HEIGHT = 400;
     
     // EFFECT: runs the application
     public TennisAppGUI() throws FileNotFoundException {
@@ -40,19 +42,42 @@ public class TennisAppGUI extends JFrame {
         showMainPage();
 
 
-        pack();
+        // pack();
 		setVisible(true);
     }
 
     // EFFECT: shows the main page
-    public void showMainPage() {
+    private void showMainPage() {
         mainPage = new MainPageGUI(matches);
         add(mainPage);
     }
 
     // EFFECT: show the menu bar at the top (contains buttons to save and load data)
-    public void showTopMenuBar() {
+    private void showTopMenuBar() {
+        menuBar = new JMenuBar();
+        setJMenuBar(menuBar);
+        
+        JMenu menuSaveLoad = new JMenu("Save and Load Actions");
+        JMenuItem save = new JMenuItem("Save to file");
+        JMenuItem load = new JMenuItem("Load from file");
 
+        MatteBorder border = BorderFactory.createMatteBorder(1,1,1,1,
+                                                          Color.BLACK);
+        menuBar.setBorder(border);
+        menuSaveLoad.setBorder(border);
+
+        menuBar.add(menuSaveLoad);
+        menuSaveLoad.add(save);
+        menuSaveLoad.add(load);
+
+    
+        // Container contentPane = getContentPane();
+        // contentPane.setBackground(Color.WHITE); //contrasting bg
+        // contentPane.add(menuBar,
+        //                 BorderLayout.LINE_START);
+
+        
+        menuBar.setVisible(true);
     }
 
     

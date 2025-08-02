@@ -22,10 +22,12 @@ public class MainPageGUI extends JPanel implements ActionListener {
         jsonWriter = new JsonWriter(JSON_PATH);
 
         this.matches = matches;
-        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
+        JPanel titleContainer = new JPanel();
         title = new JLabel("Tennis Matches");
-        add(title, BorderLayout.NORTH);
+        titleContainer.add(title, BorderLayout.CENTER);
+        add(titleContainer, BorderLayout.NORTH);
         // add(Box.createVerticalStrut(VGAP));
 
         hButtonPanel();
