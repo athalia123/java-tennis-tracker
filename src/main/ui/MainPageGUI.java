@@ -18,6 +18,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JPanel buttonPanel;
     private JPanel radioPanel;
     private JPanel outerRadioPanel;
+    private ButtonGroup matchListButtons;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
@@ -38,7 +39,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
         buttonPanel.setMaximumSize(new Dimension(getMaximumSize().width, 40));
-        outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getPreferredSize().height));
+        outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
         add(emptySpace);
         blackBorders();
     }
@@ -103,19 +104,34 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // EFFECT: show list of matches with radio buttons for each match
     private void showMatchList() {
         JRadioButton matchButton;
-        ButtonGroup matchListButtons = new ButtonGroup();
+        matchListButtons = new ButtonGroup();
         // Put the radio buttons in a column in a panel
         outerRadioPanel = new JPanel();
         radioPanel = new JPanel();
         radioPanel.setLayout(new BoxLayout(radioPanel, BoxLayout.Y_AXIS));
+
+        ImageIcon originalIcon = new ImageIcon("./images/tennis-ball.png");
+        Image image = originalIcon.getImage(); // Get the image from the icon
+        Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
+        ImageIcon smallIcon = new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
+
+        // JLabel label = new JLabel("Small Icon", smallIcon, JLabel.CENTER);
+        // add(label);
         
         for (Match m : matches.getMatches()) {
             String radioString = m.getPlayer1() + " vs. " + m.getPlayer2();
             radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
-            matchButton = new JRadioButton(radioString);  
+            if (m.checkFinished()) {
+                matchButton = new JRadioButton(radioString, smallIcon);  
+            } else {
+                matchButton = new JRadioButton(radioString);
+            }
+           
             radioPanel.add(matchButton);
-            radioPanel.add(new JLabel(m.getPlayer1() + " WORKS"));
+            matchButton.setActionCommand(m.getPlayer1());
+            // radioPanel.add(new JLabel(m.getPlayer1() + " WORKS"));
             matchListButtons.add(matchButton);
+            matchButton.addActionListener(this);
         }
         
         matchButton = new JRadioButton("FIRST match");
@@ -125,10 +141,10 @@ public class MainPageGUI extends JPanel implements ActionListener {
         matchButton.addActionListener(this); 
     
         radioPanel.add(matchButton);
-        radioPanel.add(new JLabel("AB"));
-        radioPanel.add(new JLabel("XX"));
-        radioPanel.add(new JLabel("RPS"));
-        radioPanel.add(new JLabel("RPS"));
+        // radioPanel.add(new JLabel("AB"));
+        // radioPanel.add(new JLabel("XX"));
+        // radioPanel.add(new JLabel("RPS"));
+        // radioPanel.add(new JLabel("RPS"));
 
         // matchButton.setBorder(blackBorder);
         outerRadioPanel.add(radioPanel);
@@ -169,6 +185,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
         showMatchList();
         add(emptySpace);
+        outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
 
         revalidate();
         repaint();
