@@ -4,13 +4,13 @@ import model.*;
 import persistence.*;
 import exceptions.*;
 
-
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
-
 import java.awt.*;
+import java.awt.font.TextAttribute;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.Map;
 
 public class MainPageGUI extends JPanel implements ActionListener {
 	private JLabel title;
@@ -18,6 +18,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JPanel buttonPanel;
     private JPanel radioPanel;
     private JPanel outerRadioPanel;
+    private JRadioButton lastClicked;
     private ButtonGroup matchListButtons;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
@@ -172,9 +173,30 @@ public class MainPageGUI extends JPanel implements ActionListener {
             JRadioButton source = (JRadioButton) e.getSource();
             if (source.isSelected()) {
                 System.out.println(e.getActionCommand() + " Clicked");
+                toggleButtonUnderline(source, true);
+                toggleButtonUnderline(lastClicked, false);
+                lastClicked = source;
             } else {
                 System.out.println("meh" + " Clicked");
             }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECT: adds underline to the selected button, and removes underline from previous selected button
+    private void toggleButtonUnderline(JRadioButton button, boolean newState) {
+        try {
+            Font btnFont = button.getFont();
+            Map<TextAttribute, Object> attributes = (Map<TextAttribute, Object>) btnFont.getAttributes();
+            if (newState) {
+                attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+            } else {
+                attributes.put(TextAttribute.UNDERLINE, null);
+            }
+            btnFont = btnFont.deriveFont(attributes);
+            button.setFont(btnFont);
+        } catch (NullPointerException npe) {
+            // don't do anything
         }
     }
 
