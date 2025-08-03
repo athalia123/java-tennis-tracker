@@ -127,19 +127,21 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // add(label);
         
         for (Match m : matches.getMatches()) {
-            String radioString = m.getPlayer1() + " vs. " + m.getPlayer2();
-            radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
-            if (m.checkFinished()) {
-                matchButton = new JRadioButton(radioString, smallIcon);  
-            } else {
-                matchButton = new JRadioButton(radioString);
+            if (handleFilter(m)) {
+                String radioString = m.getPlayer1() + " vs. " + m.getPlayer2();
+                radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
+                if (m.checkFinished()) {
+                    matchButton = new JRadioButton(radioString, smallIcon);  
+                } else {
+                    matchButton = new JRadioButton(radioString);
+                }
+            
+                radioPanel.add(matchButton);
+                matchButton.setActionCommand(m.getPlayer1());
+                // radioPanel.add(new JLabel(m.getPlayer1() + " WORKS"));
+                matchListButtons.add(matchButton);
+                matchButton.addActionListener(this);
             }
-           
-            radioPanel.add(matchButton);
-            matchButton.setActionCommand(m.getPlayer1());
-            // radioPanel.add(new JLabel(m.getPlayer1() + " WORKS"));
-            matchListButtons.add(matchButton);
-            matchButton.addActionListener(this);
         }
         
         matchButton = new JRadioButton("FIRST match");
@@ -160,6 +162,15 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // radioPanel.setPreferredSize(new Dimension(buttonPanel.getSize().width, ));
         // radioPanel.setMinimumSize(new Dimension(200, 200));
     
+    }
+
+    // EFFECT: returns true if chosenFilter is "display all"
+    //         return whether match is finished if chosenFilter is "display finished"
+    //         returns opposite of whether match is finished if chosenFilter is "display ongoing"
+    //         returns whether match is singles if chosenFilter is "display singles"
+    //         return whether mathc is doubles if chosenFilter is "display doubles"
+    private boolean handleFilter(Match m) {
+        return false;
     }
 
     /** Listens to buttons in this panel */
