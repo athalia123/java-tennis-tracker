@@ -26,16 +26,14 @@ public class MainPageGUI extends JPanel implements ActionListener {
         this.matches = matches;
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
-        // dummy printing
-        for (Match m : matches.getMatches()) {
-            System.out.println(matches.getMatches().get(0).getPlayer2());    
-        }
+        // // !!! dummy printing
+        // for (Match m : matches.getMatches()) {
+        //     System.out.println(matches.getMatches().get(0).getPlayer2());    
+        // }
         
         addTitleContainer();
         hButtonPanel();
-        // newMatchButton();
         showMatchList();
-
         
         titleContainer.setMaximumSize(new Dimension(getPreferredSize().width, title.getPreferredSize().height + 3));
         buttonPanel.setMinimumSize(new Dimension(getPreferredSize().width, 40));
@@ -159,7 +157,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     }
 
     // EFFECT: resets the radioPanel to show the new matches
-    private void resetMatchList() {
+    public void resetMatchList() {
         remove(radioPanel);
         remove(emptySpace);
 
