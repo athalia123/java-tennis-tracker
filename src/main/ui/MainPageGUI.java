@@ -130,7 +130,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
             if (handleFilter(m)) {
                 String radioString = m.getPlayer1() + " vs. " + m.getPlayer2();
                 radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
-                if (m.checkFinished()) {
+                if (!m.checkFinished()) {
                     matchButton = new JRadioButton(radioString, smallIcon);  
                 } else {
                     matchButton = new JRadioButton(radioString);
@@ -170,7 +170,24 @@ public class MainPageGUI extends JPanel implements ActionListener {
     //         returns whether match is singles if chosenFilter is "display singles"
     //         return whether mathc is doubles if chosenFilter is "display doubles"
     private boolean handleFilter(Match m) {
-        return false;
+        if (checkFilter(0)) {
+            return true;
+        } else if (checkFilter(1)) {
+            return m.checkFinished();
+        } else if (checkFilter(2)) {
+            return !m.checkFinished();
+        } else if (checkFilter(3)) {
+            return m.getMatchType().equals("singles");
+        } else if (checkFilter(4)) {
+            return m.getMatchType().equals("doubles");
+        } else {
+            return false;
+        }
+    }
+
+    // EFFECT: returns whether chosenFilter equals to options[index]
+    private boolean checkFilter(int index) {
+        return chosenFilter.equals(options[index]);
     }
 
     /** Listens to buttons in this panel */
