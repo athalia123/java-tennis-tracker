@@ -17,6 +17,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JPanel titleContainer;
     private JPanel buttonPanel;
     private JPanel radioPanel;
+    private JPanel outerRadioPanel;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
@@ -35,9 +36,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
         hButtonPanel();
         showMatchList();
         
-        titleContainer.setMaximumSize(new Dimension(getPreferredSize().width, title.getPreferredSize().height + 3));
-        buttonPanel.setMinimumSize(new Dimension(getPreferredSize().width, 40));
-        // radioPanel.setMinimumSize(new Dimension(getPreferredSize().width, radioPanel.getPreferredSize().height));
+        titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
+        buttonPanel.setMaximumSize(new Dimension(getMaximumSize().width, 40));
+        outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getPreferredSize().height));
         add(emptySpace);
         blackBorders();
     }
@@ -49,6 +50,8 @@ public class MainPageGUI extends JPanel implements ActionListener {
         titleContainer.setBorder(blackBorder);
         buttonPanel.setBorder(blackBorder);
         radioPanel.setBorder(blackBorder);
+        outerRadioPanel.setBorder(blackBorder);
+        emptySpace.setBackground(Color.BLACK);
     }   
 
     // MODIFIES: this
@@ -68,21 +71,23 @@ public class MainPageGUI extends JPanel implements ActionListener {
         title = new JLabel("Tennis Matches");
         title.setFont(new Font("Arial", Font.BOLD, 24));
         titleContainer.add(title, BorderLayout.CENTER);
-        add(titleContainer, BorderLayout.NORTH);
+        add(titleContainer, BorderLayout.CENTER);
     }
 
     // EFFECT: a horizontal panel for creating a new match and selected a filter for matches displayed
     private void hButtonPanel() {
         buttonPanel = new JPanel();
+        JPanel innerPanel = new JPanel();
         buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
 
         JButton button = newMatchButton();
-        buttonPanel.add(button);
-        buttonPanel.add(Box.createHorizontalStrut(30));
+        innerPanel.add(button, BorderLayout.CENTER);
+        innerPanel.add(Box.createHorizontalStrut(30));
 
         button  = new JButton("another button");
-        buttonPanel.add(button);
+        innerPanel.add(button, BorderLayout.CENTER);
         
+        buttonPanel.add(innerPanel);
         add(buttonPanel);
     }
 
@@ -98,23 +103,24 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // EFFECT: show list of matches with radio buttons for each match
     private void showMatchList() {
         JRadioButton matchButton;
+        ButtonGroup matchListButtons = new ButtonGroup();
         // Put the radio buttons in a column in a panel
+        outerRadioPanel = new JPanel();
         radioPanel = new JPanel();
         radioPanel.setLayout(new BoxLayout(radioPanel, BoxLayout.Y_AXIS));
         
         for (Match m : matches.getMatches()) {
-            String radioString = "1. " + m.getPlayer1();
+            String radioString = m.getPlayer1() + " vs. " + m.getPlayer2();
+            radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
             matchButton = new JRadioButton(radioString);  
             radioPanel.add(matchButton);
-            radioPanel.add(new JLabel( m.getPlayer1() + " WORKS"));      
+            radioPanel.add(new JLabel(m.getPlayer1() + " WORKS"));
+            matchListButtons.add(matchButton);
         }
         
         matchButton = new JRadioButton("FIRST match");
         matchButton.setActionCommand("match");
         matchButton.setSelected(true);
-
-        // ButtonGroup group = new ButtonGroup();
-        // group.add(matchButton);
 
         matchButton.addActionListener(this); 
     
@@ -125,10 +131,10 @@ public class MainPageGUI extends JPanel implements ActionListener {
         radioPanel.add(new JLabel("RPS"));
 
         // matchButton.setBorder(blackBorder);
-
-        add(radioPanel, BorderLayout.CENTER);
+        outerRadioPanel.add(radioPanel);
+        add(outerRadioPanel, BorderLayout.WEST);
         // radioPanel.setPreferredSize(new Dimension(buttonPanel.getSize().width, ));
-        radioPanel.setMinimumSize(new Dimension(200, 200));
+        // radioPanel.setMinimumSize(new Dimension(200, 200));
     
     }
 
@@ -158,7 +164,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
     // EFFECT: resets the radioPanel to show the new matches
     public void resetMatchList() {
-        remove(radioPanel);
+        remove(outerRadioPanel);
         remove(emptySpace);
 
         showMatchList();
