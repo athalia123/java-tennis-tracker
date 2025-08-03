@@ -16,6 +16,8 @@ public class MainPageGUI extends JPanel implements ActionListener {
 	private JLabel title;
     private JPanel titleContainer;
     private JPanel buttonPanel;
+    private static final String[] options = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
+    private String chosenFilter;
     private JPanel radioPanel;
     private JPanel outerRadioPanel;
     private JRadioButton lastClicked;
@@ -27,6 +29,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     
     public MainPageGUI(Matches matches) {
         this.matches = matches;
+        chosenFilter = options[0];
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
         // // !!! dummy printing
@@ -85,9 +88,13 @@ public class MainPageGUI extends JPanel implements ActionListener {
         JButton button = newMatchButton();
         innerPanel.add(button, BorderLayout.CENTER);
         innerPanel.add(Box.createHorizontalStrut(30));
-
-        button  = new JButton("another button");
-        innerPanel.add(button, BorderLayout.CENTER);
+        
+        
+        JComboBox<String> filter = new JComboBox<>(options);
+        filter.addActionListener(this);
+        innerPanel.add(filter);
+        // button  = new JButton("another button");
+        // innerPanel.add(button, BorderLayout.CENTER);
         
         buttonPanel.add(innerPanel);
         add(buttonPanel);
@@ -158,7 +165,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     /** Listens to buttons in this panel */
     // EFFECT: listens for an action;
     //          create the new match GUI if command is "create new match",
-    //          otherwise filter matches displayed depending on the filter selected 
+    //          otherwise set the chosenFilter from the selected item
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("create new match")) {
             System.out.println("new match button clicked");
@@ -169,6 +176,18 @@ public class MainPageGUI extends JPanel implements ActionListener {
             } catch (CancelledActionException cae) {
                 // don't do anything
             }
+        } else if (e.getSource() instanceof JComboBox) {
+            JComboBox source = (JComboBox) e.getSource();
+            String selection = (String) source.getSelectedItem();
+            chosenFilter = selection;
+            if (selection.equals(options[0])) {
+                System.out.println(selection);
+            } else if (selection.equals(options[1])) {
+                System.out.println(selection);
+            } else if (selection.equals(options[2])) {
+                System.out.println(selection);
+            }
+            resetMatchList();
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
             if (source.isSelected()) {
