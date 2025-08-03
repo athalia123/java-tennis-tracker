@@ -90,8 +90,15 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     // EFFECT: loads matches from file
     private void loadMatches() {
         try {
-            matches = jsonReader.read();
-            mainPage.updateMatches(matches);
+            this.matches = jsonReader.read();
+            System.out.println("load matches: " + matches.getMatches().get(0).getPlayer1());
+            
+            // refreshes (creates a new) main page GUI with the updated matches
+            remove(mainPage);
+            showMainPage();
+            revalidate();
+            repaint();
+            
             System.out.println("Loaded all matches from " + JSON_PATH);
         } catch (IOException e) {
           System.out.println("Unable to read from file: " + JSON_PATH);

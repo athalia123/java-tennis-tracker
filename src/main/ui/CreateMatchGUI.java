@@ -1,6 +1,7 @@
 package ui;
 
 import model.*;
+import exceptions.*;
 
 import javax.swing.*;
 import javax.swing.text.NumberFormatter;
@@ -20,7 +21,7 @@ public class CreateMatchGUI extends JPanel  {
     
     // MODIFIES: this
     // EFFECT: GUI for creating a new match and adding it to matches
-    public CreateMatchGUI(Matches matches) {
+    public CreateMatchGUI(Matches matches) throws CancelledActionException {
         super();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
         this.matches = matches;
@@ -57,8 +58,9 @@ public class CreateMatchGUI extends JPanel  {
             match.setGames(nGames);
             match.setMaxAdvantages(maxAd);
             matches.addNewMatch(match);
-
             
+        } else {
+            throw new CancelledActionException();
         }
     }
 
