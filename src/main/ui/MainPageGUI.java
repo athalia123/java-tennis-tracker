@@ -125,10 +125,11 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
         // JLabel label = new JLabel("Small Icon", smallIcon, JLabel.CENTER);
         // add(label);
-        
+        int counter = 0;
         for (Match m : matches.getMatches()) {
             if (handleFilter(m)) {
-                String radioString = m.getPlayer1() + " vs. " + m.getPlayer2();
+                counter++;
+                String radioString = m.getMatchType() + " | " + m.getPlayer1() + " vs. " + m.getPlayer2();
                 radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
                 if (!m.checkFinished()) {
                     matchButton = new JRadioButton(radioString, smallIcon);  
@@ -143,14 +144,18 @@ public class MainPageGUI extends JPanel implements ActionListener {
                 matchButton.addActionListener(this);
             }
         }
-        
-        matchButton = new JRadioButton("FIRST match");
-        matchButton.setActionCommand("match");
-        matchButton.setSelected(true);
 
-        matchButton.addActionListener(this); 
+        if (counter == 0) {
+            outerRadioPanel.add(new JLabel("NO MATCHES TO DISPLAY"));
+        }
+        
+        // matchButton = new JRadioButton("FIRST match");
+        // matchButton.setActionCommand("match");
+        // matchButton.setSelected(true);
+
+        // matchButton.addActionListener(this); 
     
-        radioPanel.add(matchButton);
+        // radioPanel.add(matchButton);
         // radioPanel.add(new JLabel("AB"));
         // radioPanel.add(new JLabel("XX"));
         // radioPanel.add(new JLabel("RPS"));
