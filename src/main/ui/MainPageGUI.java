@@ -208,7 +208,14 @@ public class MainPageGUI extends JPanel implements ActionListener {
         return button;
     }
 
-
+    // EFFECT: return a button that when clicked removes the match selected
+    private JButton removeMatchButton() {
+        buttonRemoveMatch = new JButton("Remove Match");
+        JButton button = buttonRemoveMatch;
+        button.addActionListener(this);
+        button.setEnabled(false);
+        return button;
+    }
 
     // EFFECT: returns true if chosenFilter is "display all"
     //         return whether match is finished if chosenFilter is "display finished"

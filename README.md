@@ -17,8 +17,8 @@ The application will track the points progress in a tennis match between two opp
 
 
 # Instructions for End User
-
-- You can generate the first required action related to the user story "adding a new match to an overall list of matches" by clicking on the "create new Match" button 
+- You can add a new match to an overall list of matches by clicking on the "create new Match" button, filling out all the fields and clicking "confirm"
+- You can generate the first required action related to the user story "remove a match" by selecting a match then click on the "remove match" button
 - You can generate the second required action related to the user story "filtering the list of matches by a condition" by selecting a filter on the dropdown next to the the "create new Match" button"
 - You can locate my visual component by finding the small tennis ball image the left of matches that are ongoing
 - You can save the state of my application by clicking on the menu tab on the top left corner labeled "Save and Load Actions", and selecting "Save data to file"
