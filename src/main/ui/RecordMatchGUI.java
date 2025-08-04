@@ -94,8 +94,7 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         DefaultTableModel tableModel = new DefaultTableModel(data, colNames) {   
             //  Returning the Class of each column will allow different
             //  renderers to be used based on Class
-            public Class getColumnClass(int column)
-            {
+            public Class getColumnClass(int column) {
                 return getValueAt(0, column).getClass();
             }
 
@@ -224,17 +223,27 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
     // EFFECT: returns match data depending on if player 1 is serving
     private Object[][] matchData(boolean p1Server) {
         ImageIcon empty = new ImageIcon(createEmptyImage(16, 16));
+        String p1Points = String.valueOf(game.getPlayerPoints(p1Name));
+        String p2Points = String.valueOf(game.getPlayerPoints(p2Name));
+        
+        if (game.getAdvantage() != null) {
+            String advantage = game.getAdvantage().getName();
+            if (advantage.equals(p1Name)) {
+                p1Points = "Ad";
+            } else {
+                p2Points = "Ad";
+            }
+        }
         
         if (p1Server) {
             Object[][] data = {
-                {tennisBallIcon, p1Name, match.getP1GameScore(), game.getPlayerPoints(p1Name)}, 
-                {empty, p2Name, match.getP2GameScore(), game.getPlayerPoints(p2Name)}
-            };
+                {tennisBallIcon, p1Name, match.getP1GameScore(), p1Points}, 
+                {empty, p2Name, match.getP2GameScore(), p2Points}};
             return data;
         } else {
             Object[][] data = {
-                {empty, p1Name, match.getP1GameScore(), game.getPlayerPoints(p1Name)}, 
-                {tennisBallIcon, p2Name, match.getP2GameScore(), game.getPlayerPoints(p2Name)}
+                {empty, p1Name, match.getP1GameScore(), p1Points}, 
+                {tennisBallIcon, p2Name, match.getP2GameScore(), p2Points}
             };
             return data;
         }
