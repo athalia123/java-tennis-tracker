@@ -197,8 +197,10 @@ public class Game implements Writable {
     public PlayerGame getPlayerGame(GamePosition pos) {
         if (pos == GamePosition.SERVING) {
             return server;
-        } else {
+        } else if (pos == GamePosition.RECEIVING) {
             return receiver;
+        } else {
+            return null;
         }
     }
 

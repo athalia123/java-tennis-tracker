@@ -125,6 +125,17 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     }
 
     // MODIFIES: this
+    // EFFECT: create next point page
+    public void nextPoint(Match match) {
+        remove(recordMatchPage);
+        
+        recordMatchPage = new RecordMatchGUI(match, this);
+        add(recordMatchPage);
+        revalidate();
+        repaint();
+    }
+
+    // MODIFIES: this
     // EFFECT: loads matches from file
     private void loadMatches() {
         try {

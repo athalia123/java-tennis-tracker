@@ -176,26 +176,31 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
     // EFFECT: listens for an action
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() instanceof JRadioButton) {
-        selectedWinner = chooseWinnerOptions.getSelection().getActionCommand();
-        buttonNextPoint.setActionCommand(selectedWinner);
-        buttonNextPoint.setEnabled(true);
+            selectedWinner = chooseWinnerOptions.getSelection().getActionCommand();
+            buttonNextPoint.setActionCommand(selectedWinner);
+            buttonNextPoint.setEnabled(true);
         } else {
             System.out.println("next point");
             setWinner(selectedWinner);
-            
+            parentFrame.nextPoint(match);
         }
     }
 
     // MODIFIES: this
-    // EFFECT: set the winner for the point
+    // EFFECT: set the winner for the point, and all appropriate actions to Match and Game depending on outcome
     private void setWinner(String winner) {
         if (game.isServer(winner)) {
             game.serverWin();
         } else {
             game.receiverWin();
         }
-        System.out.println(p1Name + ": " + game.getPlayerPoints(p1Name));
-        System.out.println(p2Name + ": " + game.getPlayerPoints(p2Name));
+        
+        if (game.getWinner() != null) {
+            System.out.println(winner + " won the game");
+        } else {
+            System.out.println(p1Name + ": " + game.getPlayerPoints(p1Name));
+            System.out.println(p2Name + ": " + game.getPlayerPoints(p2Name));
+        }
     }
 
     // EFFECT: returns match data depending on if player 1 is serving
