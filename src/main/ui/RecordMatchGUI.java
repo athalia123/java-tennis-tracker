@@ -7,15 +7,15 @@ import exceptions.*;
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableColumn;
-import javax.swing.table.TableColumnModel;
+// import javax.swing.table.TableColumn;
+// import javax.swing.table.TableColumnModel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.awt.font.TextAttribute;
+// import java.awt.font.TextAttribute;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.Map;
+// import java.util.Map;
 
 // GUI for recording a match
 public class RecordMatchGUI extends JPanel implements ActionListener {
@@ -47,7 +47,7 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         this.parentFrame = parent;
         game = match.getGameInstance();
         p1Name = match.getPlayer1();
-        selectedWinner = p1Name;
+        // selectedWinner = p1Name;
         p2Name = match.getPlayer2();
         tennisBallIcon = tennisBallImageIcon();
 
@@ -126,9 +126,12 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
 
         JRadioButton p1Win = new JRadioButton(p1Name);
         p1Win.setActionCommand(p1Name);
-        p1Win.setSelected(true);
+        // p1Win.setSelected(true);
         JRadioButton p2Win = new JRadioButton(p2Name);
         p2Win.setActionCommand(p2Name);
+        
+        p1Win.addActionListener(this);
+        p2Win.addActionListener(this);
 
         chooseWinnerOptions = new ButtonGroup();
         chooseWinnerOptions.add(p1Win);
@@ -165,7 +168,7 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         buttonNextPoint = new JButton("Confirm, next point");
         JButton button = buttonNextPoint;
         button.addActionListener(this);
-        // button.setEnabled(false);
+        button.setEnabled(false);
         return button;
 
     }
@@ -175,12 +178,25 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         if (e.getSource() instanceof JRadioButton) {
         selectedWinner = chooseWinnerOptions.getSelection().getActionCommand();
         buttonNextPoint.setActionCommand(selectedWinner);
+        buttonNextPoint.setEnabled(true);
         } else {
-
             System.out.println("next point");
+            setWinner(selectedWinner);
+            
         }
     }
 
+    // MODIFIES: this
+    // EFFECT: set the winner for the point
+    private void setWinner(String winner) {
+        if (game.isServer(winner)) {
+            game.serverWin();
+        } else {
+            game.receiverWin();
+        }
+        System.out.println(p1Name + ": " + game.getPlayerPoints(p1Name));
+        System.out.println(p2Name + ": " + game.getPlayerPoints(p2Name));
+    }
 
     // EFFECT: returns match data depending on if player 1 is serving
     private Object[][] matchData(boolean p1Server) {
