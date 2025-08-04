@@ -2,12 +2,14 @@ package ui;
 
 import model.Match;
 import model.Matches;
-// import model.Match;
 import persistence.*;
 // import exceptions.IllegalInputException;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
+
+import exceptions.CancelledActionException;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -85,9 +87,27 @@ public class TennisAppGUI extends JFrame implements ActionListener {
         } else if (e.getActionCommand().equals("read")) {
             loadMatches();
         } else {
+            // record a match
             int selectedMatch = Integer.parseInt(e.getActionCommand());
             Match actualMatch = matches.getMatches().get(selectedMatch);
             System.out.println("Match " + actualMatch.getPlayer1() + " was selected");
+            recordMatch(actualMatch);
+        }
+    }
+
+    // EFFECT: create page to record a match,
+    //         create choose server page if match has no game instance 
+    //         otherwise create page to record a match
+    private void recordMatch(Match match) {
+        if (match.getGameInstance() == null) {
+            System.out.println("need to choose a server");
+            try {
+                new ChooseServerGUI(match);
+            } catch (CancelledActionException cae) {
+                // do nothing
+            }
+        } else {
+            System.out.print("continue recording a match");
         }
     }
 

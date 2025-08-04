@@ -33,6 +33,7 @@ public class CreateMatchGUI extends JPanel  {
         games = createGameOptions();
         JPanel maxAdsPanel = maxAdsRadio();
         
+        // add(new JLabel("Create a new match! (Please fill in all values)"));
         addInputRow("p1", p1Field);
         addInputRow("p2", p2Field);
         addInputRow("match type", matchTypePanel);
@@ -41,7 +42,7 @@ public class CreateMatchGUI extends JPanel  {
         
         int result = JOptionPane.showConfirmDialog(null, 
                 this, 
-                "Create a new match! (Please fill in all values)", 
+                "Create a new match!", 
                 JOptionPane.OK_CANCEL_OPTION);
 
         if (result == JOptionPane.OK_OPTION) {
