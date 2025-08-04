@@ -302,9 +302,16 @@ public class MainPageGUI extends JPanel implements ActionListener {
     //         set the source button as the new lastClicked button
     private void matchSelectionActions(ActionEvent e, JRadioButton source) { 
         selectedMatch = e.getActionCommand();
-        buttonRecordMatch.setEnabled(true);
-        buttonRemoveMatch.setEnabled(true);
+        
+        int matchIndex = Integer.parseInt(selectedMatch);
+        if (matches.getMatches().get(matchIndex).getFinishedStatus()) {
+            buttonRecordMatch.setEnabled(false);
+        } else {
+            buttonRecordMatch.setEnabled(true);
+        }
+
         buttonRecordMatch.setActionCommand(selectedMatch);
+        buttonRemoveMatch.setEnabled(true);
         buttonRemoveMatch.setActionCommand(selectedMatch);
         toggleButtonUnderline(lastClicked, false);
         toggleButtonUnderline(source, true);
