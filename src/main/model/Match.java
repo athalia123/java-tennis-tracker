@@ -80,9 +80,14 @@ public class Match implements Writable {
     // TODO: update game score
     // MODIFIES: this
     // EFFECT: add 1 to a player's game score
-    // public void updateGameScore() {
-    //     // stub
-    // }
+    public void updateGameScore() {
+        String winner = gameInstance.getWinner().getName();
+        if (player1.getName().equals(winner)) {
+            player1.addScore();
+        } else {
+            player2.addScore();
+        }
+    }
 
     // TODO: check if match is finished
     // MODIFIES: this

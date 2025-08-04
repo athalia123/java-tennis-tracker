@@ -194,13 +194,16 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         } else {
             game.receiverWin();
         }
-        
+
         if (game.getWinner() != null) {
             System.out.println(winner + " won the game");
+            match.updateGameScore();
+            game.resetToNewGame();
         } else {
             System.out.println(p1Name + ": " + game.getPlayerPoints(p1Name));
             System.out.println(p2Name + ": " + game.getPlayerPoints(p2Name));
         }
+
     }
 
     // EFFECT: returns match data depending on if player 1 is serving
