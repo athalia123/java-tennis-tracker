@@ -21,6 +21,7 @@ public class CreateMatchGUI extends JPanel  {
     
     // MODIFIES: this
     // EFFECT: GUI for creating a new match and adding it to matches
+    //         throws CancelledActionException if Cancel option was selected
     public CreateMatchGUI(Matches matches) throws CancelledActionException {
         super();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
