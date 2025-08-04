@@ -278,20 +278,26 @@ public class MainPageGUI extends JPanel implements ActionListener {
             resetMatchList();
         } else if (e.getSource() instanceof JButton && e.getSource() == buttonRemoveMatch) {
             JButton source = (JButton) e.getSource();
-            int selectedMatch = Integer.parseInt(e.getActionCommand());
-            matches.removeMatch(selectedMatch);
-            resetMatchList();
+            removeMatchAction(e);
             System.out.println(source.getText() + " Clicked");
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
              if (source.isSelected()) {
                 matchSelectionActions(e, source);
+                System.out.println("Match " + selectedMatch + " Clicked");
             } else {
                 System.out.println("meh" + " Clicked");
             }
         }
     }
 
+    // EFFECT: convert action command to an integer, set it as selectedMatch, 
+    //         remove the match at selectedMatch index in matches, then reset the match list
+    private void removeMatchAction(ActionEvent e) {
+        int selectedMatch = Integer.parseInt(e.getActionCommand());
+        matches.removeMatch(selectedMatch);
+        resetMatchList();
+    }
 
     // EFFECT: set a new selectedMatch, enable the recordMatch and removeMatch buttons,
     //         set their action commands to selectedMatch,
@@ -303,7 +309,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
         buttonRemoveMatch.setEnabled(true);
         buttonRecordMatch.setActionCommand(selectedMatch);
         buttonRemoveMatch.setActionCommand(selectedMatch);
-        System.out.println("Match " + selectedMatch + " Clicked");
         toggleButtonUnderline(lastClicked, false);
         toggleButtonUnderline(source, true);
         lastClicked = source;
