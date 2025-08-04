@@ -78,8 +78,7 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     // EFFECT: listens for an action;
     //          write matches to file if command is "write", 
     //          read matches from file if command is "read"
-    //          get the page to record selected match if command is a number
-    //          show a dialog box if command is null
+    //          otherwise get the page to record selected match
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("write")) {
             jsonWriter.saveMatches(matches);
