@@ -27,6 +27,7 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
     private ButtonGroup chooseWinnerOptions;
     private JPanel buttonPanelBottom;
     private JButton buttonNextPoint;
+    private JButton buttonExit;
 
     private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
@@ -154,8 +155,8 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         innerPanel.add(button, BorderLayout.CENTER);
         innerPanel.add(Box.createHorizontalStrut(20));
         
-        // button = recordMatchButton();
-        // innerPanel.add(button, BorderLayout.CENTER);
+        button = exitButton();
+        innerPanel.add(button, BorderLayout.CENTER);
         // innerPanel.add(Box.createHorizontalStrut(20));
         
         buttonPanelBottom.add(innerPanel);
@@ -173,6 +174,16 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
 
     }
 
+    // MODIFIES: this
+    // EFFECT: create an exit button
+    private JButton exitButton() {
+        buttonExit = new JButton("Exit record match");
+        JButton button = buttonExit;
+        button.setActionCommand("exit record match");
+        button.addActionListener(this);
+        return button;
+    }
+
     // EFFECT: listens for an action
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() instanceof JRadioButton) {
@@ -181,8 +192,12 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
             buttonNextPoint.setEnabled(true);
         } else {
             System.out.println("next point");
-            setWinner(selectedWinner);
-            parentFrame.nextPoint(match);
+            if (e.getActionCommand().equals("exit record match")) {
+                parentFrame.nextPoint(match, true);
+            } else {
+                setWinner(selectedWinner);
+                parentFrame.nextPoint(match, false);
+            }
         }
     }
 
