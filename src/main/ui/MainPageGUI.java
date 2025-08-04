@@ -171,8 +171,31 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
     // EFFECT: create a horizontal button panel for buttons to see statistics and record a match
     private void hButtonPanelBottom() {
+        buttonPanelBottom = new JPanel();
+        JPanel innerPanel = new JPanel();
+        buttonPanelTop.setLayout(new BoxLayout(buttonPanelTop, BoxLayout.LINE_AXIS));
+
+        JButton button = seeStatsButton();
+        innerPanel.add(button, BorderLayout.CENTER);
+        innerPanel.add(Box.createHorizontalStrut(30));
         
+        button = recordMatchButton();
+        innerPanel.add(button, BorderLayout.CENTER);
+        
+        buttonPanelTop.add(innerPanel);
+        add(buttonPanelTop);
     }
+
+    // EFFECT: return a button that when clicked shows the match statistics for the selected match
+    private JButton seeStatsButton() {
+        return new JButton();
+    }
+
+    // EFFECT: return a button that when clicked goes to a different page to record the match selected
+    private JButton recordMatchButton() {
+        return new JButton();
+    }
+
 
 
 
