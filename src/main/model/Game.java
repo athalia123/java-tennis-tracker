@@ -1,7 +1,11 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // keep track of game points and other relevant information
-public class Game {
+public class Game implements Writable {
     private int gameNumber;
     private PlayerGame server;
     private PlayerGame receiver;
@@ -191,6 +195,23 @@ public class Game {
 
 
     // TODO: add toJson method
+     // json persistence related methods
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
 
+        // private int gameNumber;
+        // private PlayerGame server;
+        // private PlayerGame receiver;
+        // private PlayerGame winner;
+        // private PlayerGame advantage;
+        // private int advantageCount;
+        // private int maxAdvantages;
+
+        // json.put("server")
+
+
+        return json;
+    }
 
 }

@@ -25,6 +25,7 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     
     private JMenuBar menuBar;
     private MainPageGUI mainPage;
+    private RecordMatchGUI recordMatchPage;
     public static final int WIDTH = 400;
     public static final int HEIGHT = 400;
     
@@ -107,9 +108,15 @@ public class TennisAppGUI extends JFrame implements ActionListener {
                 // do nothing
             }
         } else {
-            System.out.print("continue recording a match");
+            System.out.print("continue recording a match"); 
+            recordMatchPage = new RecordMatchGUI(match);
+            remove(mainPage);
+            add(recordMatchPage);
+            revalidate();
+            repaint();           
         }
-    }
+        
+}
 
     // MODIFIES: this
     // EFFECT: loads matches from file
