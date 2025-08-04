@@ -268,17 +268,19 @@ public class MainPageGUI extends JPanel implements ActionListener {
             JComboBox source = (JComboBox) e.getSource();
             String selection = (String) source.getSelectedItem();
             chosenFilter = selection;
-            if (selection.equals(options[0])) {
-                System.out.println(selection);
-            } else if (selection.equals(options[1])) {
-                System.out.println(selection);
-            } else if (selection.equals(options[2])) {
-                System.out.println(selection);
-            }
+            // if (selection.equals(options[0])) {
+            //     System.out.println(selection);
+            // } else if (selection.equals(options[1])) {
+            //     System.out.println(selection);
+            // } else if (selection.equals(options[2])) {
+            //     System.out.println(selection);
+            // }
             resetMatchList();
         } else if (e.getSource() instanceof JButton && e.getSource() == buttonRemoveMatch) {
             JButton source = (JButton) e.getSource();
             int selectedMatch = Integer.parseInt(e.getActionCommand());
+            matches.removeMatch(selectedMatch);
+            resetMatchList();
             System.out.println(source.getText() + " Clicked");
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
@@ -289,6 +291,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
             }
         }
     }
+
 
     // EFFECT: set a new selectedMatch, enable the recordMatch and removeMatch buttons,
     //         set their action commands to selectedMatch,
@@ -324,7 +327,8 @@ public class MainPageGUI extends JPanel implements ActionListener {
         }
     }
 
-    // EFFECT: resets the radioPanel to show the new matches
+    // EFFECT: resets the radioPanel to show the new matches, 
+    //         by removing it and the panels below it and adding it back to this panel, then repainting
     public void resetMatchList() {
         remove(outerRadioPanel);
         remove(buttonPanelBottom);
