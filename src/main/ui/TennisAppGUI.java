@@ -104,19 +104,25 @@ public class TennisAppGUI extends JFrame implements ActionListener {
             System.out.println("need to choose a server");
             try {
                 new ChooseServerGUI(match);
+                createRecordMatchPage(match);
             } catch (CancelledActionException cae) {
                 // do nothing
             }
         } else {
             System.out.print("continue recording a match"); 
-            recordMatchPage = new RecordMatchGUI(match);
-            remove(mainPage);
-            add(recordMatchPage);
-            revalidate();
-            repaint();           
-        }
-        
-}
+            createRecordMatchPage(match);
+        }        
+    }
+
+    // MODIFIES: this
+    // EFFECT: create record match page usign given match
+    private void createRecordMatchPage(Match match) {
+        recordMatchPage = new RecordMatchGUI(match);
+        remove(mainPage);
+        add(recordMatchPage);
+        revalidate();
+        repaint();     
+    }
 
     // MODIFIES: this
     // EFFECT: loads matches from file

@@ -18,6 +18,9 @@ public class RecordMatchGUI extends JPanel {
     private JPanel titleContainer;
     private JLabel title;
 
+    private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
+                                                          Color.BLACK);
+    private final Component emptySpace = Box.createVerticalGlue();
 
     // EFFECT: initializes a record match GUI
     public RecordMatchGUI(Match match) {
@@ -26,9 +29,17 @@ public class RecordMatchGUI extends JPanel {
         this.match = match;
 
         addTitleContainer();
-        
+
+        titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
+        add(emptySpace);
+        blackBorders();
     }
 
+     // MODIFIES: this
+    // EFFECT: give the following containers a visible black border
+    private void blackBorders() {
+        titleContainer.setBorder(blackBorder);
+    }
 
     // MODIFIES: this
     // EFFECT: make a title container with the title label inside, adds it to this panel
