@@ -6,8 +6,9 @@ import persistence.*;
 
 // Represents player information required at the match level
 public class PlayerMatch implements Writable {
-    String name;
-    int score;
+    private String name;
+    private int score;
+    private boolean winner;
 
     // REQUIRES: name should non-empty string
     // EFFECt: initialize new player with a name and score of 0
