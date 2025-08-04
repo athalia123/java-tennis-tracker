@@ -15,13 +15,14 @@ import java.util.Map;
 public class MainPageGUI extends JPanel implements ActionListener {
 	private JLabel title;
     private JPanel titleContainer;
-    private JPanel buttonPanel;
+    private JPanel buttonPanelTop;
     private static final String[] options = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
     private String chosenFilter;
     private JPanel radioPanel;
     private JPanel outerRadioPanel;
     private JRadioButton lastClicked;
     private ButtonGroup matchListButtons;
+    private JPanel buttonPanelBottom;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
@@ -38,11 +39,12 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // }
         
         addTitleContainer();
-        hButtonPanel();
+        hButtonPanelTop();
         showMatchList();
+        hButtonPanelBottom();
         
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
-        buttonPanel.setMaximumSize(new Dimension(getMaximumSize().width, 40));
+        buttonPanelTop.setMaximumSize(new Dimension(getMaximumSize().width, 40));
         outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
         add(emptySpace);
         blackBorders();
@@ -51,9 +53,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // MODIFIES: this
     // EFFECT: give the following containers a visible black border
     private void blackBorders() {
-        title.setBorder(blackBorder);
+        // title.setBorder(blackBorder);
         titleContainer.setBorder(blackBorder);
-        buttonPanel.setBorder(blackBorder);
+        buttonPanelTop.setBorder(blackBorder);
         radioPanel.setBorder(blackBorder);
         outerRadioPanel.setBorder(blackBorder);
         emptySpace.setBackground(Color.BLACK);
@@ -80,10 +82,10 @@ public class MainPageGUI extends JPanel implements ActionListener {
     }
 
     // EFFECT: a horizontal panel for creating a new match and selected a filter for matches displayed
-    private void hButtonPanel() {
-        buttonPanel = new JPanel();
+    private void hButtonPanelTop() {
+        buttonPanelTop = new JPanel();
         JPanel innerPanel = new JPanel();
-        buttonPanel.setLayout(new BoxLayout(buttonPanel, BoxLayout.LINE_AXIS));
+        buttonPanelTop.setLayout(new BoxLayout(buttonPanelTop, BoxLayout.LINE_AXIS));
 
         JButton button = newMatchButton();
         innerPanel.add(button, BorderLayout.CENTER);
@@ -96,8 +98,8 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // button  = new JButton("another button");
         // innerPanel.add(button, BorderLayout.CENTER);
         
-        buttonPanel.add(innerPanel);
-        add(buttonPanel);
+        buttonPanelTop.add(innerPanel);
+        add(buttonPanelTop);
     }
 
     // EFFECt: button to create a new match
@@ -123,8 +125,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
         Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
         ImageIcon smallIcon = new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
 
-        // JLabel label = new JLabel("Small Icon", smallIcon, JLabel.CENTER);
-        // add(label);
         int counter = 0;
         for (Match m : matches.getMatches()) {
             if (handleFilter(m)) {
@@ -168,6 +168,13 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // radioPanel.setMinimumSize(new Dimension(200, 200));
     
     }
+
+    // EFFECT: create a horizontal button panel for buttons to see statistics and record a match
+    private void hButtonPanelBottom() {
+        
+    }
+
+
 
     // EFFECT: returns true if chosenFilter is "display all"
     //         return whether match is finished if chosenFilter is "display finished"
