@@ -8,7 +8,6 @@ import persistence.*;
 public class PlayerMatch implements Writable {
     private String name;
     private int score;
-    private boolean winner;
 
     // REQUIRES: name should non-empty string
     // EFFECt: initialize new player with a name and score of 0

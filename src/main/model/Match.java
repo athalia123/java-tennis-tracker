@@ -101,6 +101,15 @@ public class Match implements Writable {
         }
     }
 
+    // EFFECT: returns the player with the higher game score
+    public PlayerMatch getWinner() {
+        if (getP1GameScore() > getP2GameScore()) {
+            return player1;
+        } else {
+            return player2;
+        }
+    }
+
 
     // REQUIRES: input must be either 1 or 2
     // MODIFIES: this
