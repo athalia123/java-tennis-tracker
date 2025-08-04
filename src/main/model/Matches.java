@@ -35,7 +35,7 @@ public class Matches implements Writable {
     // MODIFIES: this
     // EFFECT: removes the match at given index of matches array
     public void removeMatch(int index) {
-
+        matches.remove(index);
     }
 
     

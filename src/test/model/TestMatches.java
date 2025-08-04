@@ -29,4 +29,11 @@ public class TestMatches {
 
     }
 
+    @Test
+    void testRemoveMatch() {
+        matches.addNewMatch("Chalamet", "Ferguson", "singles");
+        assertEquals(1, matches.getMatches().size());
+        matches.removeMatch(0);
+        assertEquals(0, matches.getMatches().size());
+    }
 }
