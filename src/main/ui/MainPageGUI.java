@@ -276,7 +276,10 @@ public class MainPageGUI extends JPanel implements ActionListener {
                 System.out.println(selection);
             }
             resetMatchList();
-
+        } else if (e.getSource() instanceof JButton && e.getSource() == buttonRemoveMatch) {
+            JButton source = (JButton) e.getSource();
+            int selectedMatch = Integer.parseInt(e.getActionCommand());
+            System.out.println(source.getText() + " Clicked");
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
              if (source.isSelected()) {
