@@ -25,6 +25,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private ButtonGroup matchListButtons;
     private JPanel buttonPanelBottom;
     private JButton buttonRecordMatch;
+    private JButton buttonRemoveMatch;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
@@ -246,7 +247,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
     /** Listens to buttons in this panel */
     // EFFECT: listens for an action;
     //          create the new match GUI if command is "create new match",
-    //          otherwise set the chosenFilter from the selected item
+    //          set the chosenFilter from the selected item if source of the action is a JComboBox
+    //          remove the selected match if source of action is a JButton and is buttonRemoveMatch
+    //          otherwise do matchSelection actions
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("create new match")) {
             System.out.println("new match button clicked");
@@ -272,18 +275,28 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
-            if (source.isSelected()) {
-                selectedMatch = e.getActionCommand();
-                buttonRecordMatch.setEnabled(true);
-                buttonRecordMatch.setActionCommand(selectedMatch);
-                System.out.println("Match " + selectedMatch + " Clicked");
-                toggleButtonUnderline(lastClicked, false);
-                toggleButtonUnderline(source, true);
-                lastClicked = source;
+             if (source.isSelected()) {
+                matchSelectionActions(e, source);
             } else {
                 System.out.println("meh" + " Clicked");
             }
         }
+    }
+
+    // EFFECT: set a new selectedMatch, enable the recordMatch and removeMatch buttons,
+    //         set their action commands to selectedMatch,
+    //         change the underline state of the source and last clicked button,
+    //         set the source button as the new lastClicked button
+    private void matchSelectionActions(ActionEvent e, JRadioButton source) { 
+        selectedMatch = e.getActionCommand();
+        buttonRecordMatch.setEnabled(true);
+        buttonRemoveMatch.setEnabled(true);
+        buttonRecordMatch.setActionCommand(selectedMatch);
+        buttonRemoveMatch.setActionCommand(selectedMatch);
+        System.out.println("Match " + selectedMatch + " Clicked");
+        toggleButtonUnderline(lastClicked, false);
+        toggleButtonUnderline(source, true);
+        lastClicked = source;
     }
 
     // MODIFIES: this
