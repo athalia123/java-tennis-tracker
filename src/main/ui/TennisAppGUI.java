@@ -14,7 +14,6 @@ import java.awt.event.ActionEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-@SuppressWarnings("serial")
 public class TennisAppGUI extends JFrame implements ActionListener { 
     private Matches matches;
     
@@ -41,7 +40,7 @@ public class TennisAppGUI extends JFrame implements ActionListener {
         showMainPage();
 
         pack();
-		setVisible(true);
+        setVisible(true);
     }
 
     // EFFECT: shows the main page
@@ -108,7 +107,7 @@ public class TennisAppGUI extends JFrame implements ActionListener {
 
             System.out.println("Loaded all matches from " + JSON_PATH);
         } catch (IOException e) {
-          System.out.println("Unable to read from file: " + JSON_PATH);
+            System.out.println("Unable to read from file: " + JSON_PATH);
         }
     }
 

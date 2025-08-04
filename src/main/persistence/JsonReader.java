@@ -75,9 +75,9 @@ public class JsonReader {
     }
 
     // EFFECT: parses PlayerMatch information from JSON Object, returns the PlayerMatch
-    private PlayerMatch newPlayerMatch(JSONObject jObject) {    
-        String name = jObject.getString("name");
-        int score = jObject.getInt("score");
+    private PlayerMatch newPlayerMatch(JSONObject jsonObject) {
+        String name = jsonObject.getString("name");
+        int score = jsonObject.getInt("score");
 
         return new PlayerMatch(name, score);
         

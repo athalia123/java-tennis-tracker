@@ -73,8 +73,7 @@ public class TennisApp {
             } catch (IllegalInputException e) {
                 keepGoing = true;
             }
-        } 
-        while (keepGoing);
+        } while (keepGoing);
     }
 
     // EFFECT: outputs a reminder to save matches
@@ -90,8 +89,7 @@ public class TennisApp {
             } catch (IllegalInputException e) {
                 keepGoing = true;
             }
-        } 
-        while (keepGoing);
+        } while (keepGoing);
     }
 
     // EFFECT: process user command for y/n; 

@@ -8,13 +8,13 @@ public class Game {
     private PlayerGame winner;
     private PlayerGame advantage;
     private int advantageCount;
-    private final int MAX_ADVANTAGES;
+    private int maxAdvantages;
 
     public Game(String serving, String receiving, int maxAds) {
         this.gameNumber = 1;
         this.server = new PlayerGame(serving, GamePosition.SERVING);
         this.receiver = new PlayerGame(receiving, GamePosition.RECEIVING);
-        this.MAX_ADVANTAGES = maxAds;
+        this.maxAdvantages = maxAds;
         
         advantage = null;
         winner = null;
@@ -24,7 +24,8 @@ public class Game {
 
     // TODO: How a point winner can be determined, where Game gets made for the first time? what can access it??
     // the ui will use information inside the scope of Game (PlayerGame).
-    // match and player match will not matter in this casee, so game only needs to receognize who is serving and receiving
+    // match and player match will not matter in this casee, 
+    //  so game only needs to receognize who is serving and receiving
 
     // MODIFIES: this
     // EFFECT: changes the point for the server
@@ -78,7 +79,7 @@ public class Game {
     //         returns true if advantage continues, false otherwise
     private boolean advantageHandler(PlayerGame pointWinner) {
         // no advantage possible, so sudden death, game ends
-        if (MAX_ADVANTAGES == 0) {
+        if (maxAdvantages == 0) {
             return false;
         
         // advantage in play
@@ -97,7 +98,7 @@ public class Game {
             // no advantage holder
             } else {
                 // advantage count less than maxAds, so winner gets advantage, ad count increments, game continues
-                if (advantageCount < MAX_ADVANTAGES) {
+                if (advantageCount < maxAdvantages) {
                     advantage = pointWinner;
                     advantageCount++;
                     return true;
@@ -155,6 +156,7 @@ public class Game {
     public int getServerPoints() {
         return server.getPoints();
     }
+    
     // EFFECT: return the current points of the receiving player
     public int getReceiverPoints() {
         return receiver.getPoints();
@@ -179,7 +181,7 @@ public class Game {
     }
 
     public int getMaxAdvantage() {
-        return MAX_ADVANTAGES;
+        return maxAdvantages;
     }
 
 

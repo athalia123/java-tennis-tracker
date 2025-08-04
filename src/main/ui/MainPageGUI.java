@@ -13,15 +13,17 @@ import java.awt.event.ActionListener;
 import java.util.Map;
 
 public class MainPageGUI extends JPanel implements ActionListener {
-	private JLabel title;
+    private JLabel title;
     private JPanel titleContainer;
     private JPanel buttonPanelTop;
-    private static final String[] options = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
+    private String[] options 
+    = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
     private String chosenFilter;
     private String selectedMatch;
     private JPanel radioPanel;
     private JPanel outerRadioPanel;
     private JRadioButton lastClicked;
+    private ImageIcon smallIcon;
     private ButtonGroup matchListButtons;
     private JPanel buttonPanelBottom;
     private JButton buttonRecordMatch;
@@ -35,6 +37,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     public MainPageGUI(Matches matches, TennisAppGUI parentFrame) {
         this.matches = matches;
         this.parentFrame = parentFrame;
+        // options = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
         chosenFilter = options[0];
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
@@ -44,9 +47,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // }
         
         addTitleContainer();
-        hButtonPanelTop();
+        horizontalButtonPanelTop();
         showMatchList();
-        hButtonPanelBottom();
+        horizontalButtonPanelBottom();
         
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
         buttonPanelTop.setMaximumSize(new Dimension(getMaximumSize().width, 40));
@@ -87,7 +90,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     }
 
     // EFFECT: a horizontal panel for creating a new match and selected a filter for matches displayed
-    private void hButtonPanelTop() {
+    private void horizontalButtonPanelTop() {
         buttonPanelTop = new JPanel();
         JPanel innerPanel = new JPanel();
         buttonPanelTop.setLayout(new BoxLayout(buttonPanelTop, BoxLayout.LINE_AXIS));
@@ -125,22 +128,12 @@ public class MainPageGUI extends JPanel implements ActionListener {
         radioPanel = new JPanel();
         radioPanel.setLayout(new BoxLayout(radioPanel, BoxLayout.Y_AXIS));
 
-        ImageIcon originalIcon = new ImageIcon("./images/tennis-ball.png");
-        Image image = originalIcon.getImage(); // Get the image from the icon
-        Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
-        ImageIcon smallIcon = new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
+        smallIcon = tennisBallImageIcon();
 
         Integer counter = 0;
         for (Match m : matches.getMatches()) {
             if (handleFilter(m)) {
-                
-                String radioString = m.getMatchType() + " | " + m.getPlayer1() + " vs. " + m.getPlayer2();
-                radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
-                if (!m.checkFinished()) {
-                    matchButton = new JRadioButton(radioString, smallIcon);  
-                } else {
-                    matchButton = new JRadioButton(radioString);
-                }
+                matchButton = createMatchItem(m);
             
                 radioPanel.add(matchButton);
                 matchButton.setActionCommand(counter.toString());
@@ -155,28 +148,34 @@ public class MainPageGUI extends JPanel implements ActionListener {
             outerRadioPanel.add(new JLabel("NO MATCHES TO DISPLAY"));
         }
         
-        // matchButton = new JRadioButton("FIRST match");
-        // matchButton.setActionCommand("match");
-        // matchButton.setSelected(true);
-
-        // matchButton.addActionListener(this); 
-    
-        // radioPanel.add(matchButton);
-        // radioPanel.add(new JLabel("AB"));
-        // radioPanel.add(new JLabel("XX"));
-        // radioPanel.add(new JLabel("RPS"));
-        // radioPanel.add(new JLabel("RPS"));
-
-        // matchButton.setBorder(blackBorder);
         outerRadioPanel.add(radioPanel);
         add(outerRadioPanel, BorderLayout.WEST);
         // radioPanel.setPreferredSize(new Dimension(buttonPanel.getSize().width, ));
         // radioPanel.setMinimumSize(new Dimension(200, 200));
-    
+    }
+
+    // EFFECT: initialized a small tennis ball image icon
+    private ImageIcon tennisBallImageIcon() {
+        ImageIcon originalIcon = new ImageIcon("./images/tennis-ball.png");
+        Image image = originalIcon.getImage(); // Get the image from the icon
+        Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
+        return new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
+
+    }
+
+    // EFFECT: return a radio button to represent a match
+    private JRadioButton createMatchItem(Match m) {
+        String radioString = m.getMatchType() + " | " + m.getPlayer1() + " vs. " + m.getPlayer2();
+        radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
+        if (!m.checkFinished()) {
+            return new JRadioButton(radioString, smallIcon);  
+        } else {
+            return new JRadioButton(radioString);
+        }
     }
 
     // EFFECT: create a horizontal button panel for buttons to see statistics and record a match
-    private void hButtonPanelBottom() {
+    private void horizontalButtonPanelBottom() {
         buttonPanelBottom = new JPanel();
         JPanel innerPanel = new JPanel();
         buttonPanelTop.setLayout(new BoxLayout(buttonPanelTop, BoxLayout.LINE_AXIS));
@@ -282,11 +281,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
             System.out.println(source.getText() + " Clicked");
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
-             if (source.isSelected()) {
+            if (source.isSelected()) {
                 matchSelectionActions(e, source);
                 System.out.println("Match " + selectedMatch + " Clicked");
-            } else {
-                System.out.println("meh" + " Clicked");
             }
         }
     }
@@ -340,7 +337,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         remove(emptySpace);
 
         showMatchList();
-        hButtonPanelBottom();
+        horizontalButtonPanelBottom();
         add(emptySpace);
         outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
 
