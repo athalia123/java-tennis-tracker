@@ -17,6 +17,13 @@ public class PlayerMatch implements Writable {
     }
 
     // MODIFIES: this
+    // EFFECt: initialize new player with field values passed in the parameters
+    public PlayerMatch(String name, int score) {
+        this.name = name;
+        this.score = score;
+    }
+
+    // MODIFIES: this
     // EFFECT: increments the player's score
     public void addScore() {
         score++;
@@ -41,13 +48,6 @@ public class PlayerMatch implements Writable {
         json.put("score", score);
 
         return json;
-    }
-
-    // MODIFIES: this
-    // EFFECt: initialize new player with field values passed in the parameters
-    public PlayerMatch(String name, int score) {
-        this.name = name;
-        this.score = score;
     }
 
 }

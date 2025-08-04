@@ -16,7 +16,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JLabel title;
     private JPanel titleContainer;
     private JPanel buttonPanelTop;
-    private String[] options 
+    private final String[] options 
     = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
     private String chosenFilter;
     private String selectedMatch;
@@ -28,12 +28,13 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JPanel buttonPanelBottom;
     private JButton buttonRecordMatch;
     private JButton buttonRemoveMatch;
-    private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
+    private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
-    private static final Component emptySpace = Box.createVerticalGlue();
+    private final Component emptySpace = Box.createVerticalGlue();
     private TennisAppGUI parentFrame;
     
+    // EFFECT: initialize the GUI for the main page with given matches, and parent frame
     public MainPageGUI(Matches matches, TennisAppGUI parentFrame) {
         this.matches = matches;
         this.parentFrame = parentFrame;
@@ -154,7 +155,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         // radioPanel.setMinimumSize(new Dimension(200, 200));
     }
 
-    // EFFECT: initialized a small tennis ball image icon
+    // EFFECT: initialize a small tennis ball image icon
     private ImageIcon tennisBallImageIcon() {
         ImageIcon originalIcon = new ImageIcon("./images/tennis-ball.png");
         Image image = originalIcon.getImage(); // Get the image from the icon
@@ -225,7 +226,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     //         return whether match is finished if chosenFilter is "display finished"
     //         returns opposite of whether match is finished if chosenFilter is "display ongoing"
     //         returns whether match is singles if chosenFilter is "display singles"
-    //         return whether mathc is doubles if chosenFilter is "display doubles"
+    //         return whether match is doubles if chosenFilter is "display doubles"
     private boolean handleFilter(Match m) {
         if (checkFilter(0)) {
             return true;
@@ -247,7 +248,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
         return chosenFilter.equals(options[index]);
     }
 
-    /** Listens to buttons in this panel */
     // EFFECT: listens for an action;
     //          create the new match GUI if command is "create new match",
     //          set the chosenFilter from the selected item if source of the action is a JComboBox
@@ -288,6 +288,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         }
     }
 
+    // MODIFIES: this
     // EFFECT: convert action command to an integer, set it as selectedMatch, 
     //         remove the match at selectedMatch index in matches, then reset the match list
     private void removeMatchAction(ActionEvent e) {

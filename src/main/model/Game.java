@@ -10,6 +10,8 @@ public class Game {
     private int advantageCount;
     private int maxAdvantages;
 
+    // EFFECT: initialized Game instance for the match, with given serving, receving player names, 
+    //         and given max advantages
     public Game(String serving, String receiving, int maxAds) {
         this.gameNumber = 1;
         this.server = new PlayerGame(serving, GamePosition.SERVING);
@@ -156,7 +158,7 @@ public class Game {
     public int getServerPoints() {
         return server.getPoints();
     }
-    
+
     // EFFECT: return the current points of the receiving player
     public int getReceiverPoints() {
         return receiver.getPoints();
