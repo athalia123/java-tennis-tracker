@@ -200,6 +200,7 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         }
     }
 
+    // TODO: add record statistics capabilities
     // MODIFIES: this
     // EFFECT: set the winner for the point, and all appropriate actions to Match and Game depending on outcome
     private void setWinner(String winner) {

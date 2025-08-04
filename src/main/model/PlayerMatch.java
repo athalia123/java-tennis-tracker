@@ -9,6 +9,8 @@ public class PlayerMatch implements Writable {
     private String name;
     private int score;
 
+    // TODO: add statistics
+
     // REQUIRES: name should non-empty string
     // EFFECt: initialize new player with a name and score of 0
     public PlayerMatch(String name) {

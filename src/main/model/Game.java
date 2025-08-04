@@ -28,11 +28,6 @@ public class Game implements Writable {
         
     }
 
-    // TODO: How a point winner can be determined, where Game gets made for the first time? what can access it??
-    // the ui will use information inside the scope of Game (PlayerGame).
-    // match and player match will not matter in this casee, 
-    //  so game only needs to receognize who is serving and receiving
-
     // MODIFIES: this
     // EFFECT: changes the point for the server
     public void serverWin() {

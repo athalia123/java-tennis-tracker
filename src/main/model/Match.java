@@ -88,7 +88,6 @@ public class Match implements Writable {
         }
     }
 
-    // TODO: check if match is finished
     // MODIFIES: this
     // EFFECT:  if one of the player's game score equals the set number of games, update finished status and return true
             //  otherwise return false 
