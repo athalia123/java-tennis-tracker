@@ -161,7 +161,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
         Image image = originalIcon.getImage(); // Get the image from the icon
         Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
         return new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
-
     }
 
     // EFFECT: return a radio button to represent a match

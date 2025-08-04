@@ -9,6 +9,7 @@ import javax.swing.border.MatteBorder;
 import javax.swing.table.DefaultTableModel;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.awt.font.TextAttribute;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -26,6 +27,7 @@ public class RecordMatchGUI extends JPanel {
     private Game game;
     private String p1Name;
     private String p2Name;
+    private ImageIcon tennisBallIcon;
 
 
     // EFFECT: initializes a record match GUI
@@ -36,6 +38,7 @@ public class RecordMatchGUI extends JPanel {
         game = match.getGameInstance();
         p1Name = match.getPlayer1();
         p2Name = match.getPlayer2();
+        tennisBallIcon = tennisBallImageIcon();
 
         addTitleContainer();
         displayMatchState();
@@ -67,28 +70,64 @@ public class RecordMatchGUI extends JPanel {
         JPanel tableContainer = new JPanel();
         tableContainer.setLayout(new BoxLayout(tableContainer, BoxLayout.PAGE_AXIS));
 
+        String[] colNames = {"serving", "player", "score", "points"};
+        Object[][] data = matchData(game.isServer(p1Name));
         
-        String[] colNames = {"player", "score", "points"};
-        Object[][] data = {
-            {p1Name, match.getP1GameScore(), game.getPlayerPoints(p1Name)}, 
-            {p2Name, match.getP2GameScore(), game.getPlayerPoints(p2Name)}
-        };
-
         DefaultTableModel tableModel = new DefaultTableModel(data, colNames) {   
+            //  Returning the Class of each column will allow different
+            //  renderers to be used based on Class
+            public Class getColumnClass(int column)
+            {
+                return getValueAt(0, column).getClass();
+            }
+
             @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
         JTable table = new JTable(tableModel);
-
-        String server = game.getServer().getName();
+        table.setOpaque(false);
 
         // tableContainer.add(new JScrollPane(table));
         tableContainer.add(table);
-        tableContainer.add(new JLabel(server));
 
         add(tableContainer);
     }
 
+    // EFFECT: returns match data depending on if player 1 is serving
+    private Object[][] matchData(boolean p1Server) {
+        ImageIcon empty = new ImageIcon(createEmptyImage(16, 16));
+        
+        if (p1Server) {
+            Object[][] data = {
+                {tennisBallIcon, p1Name, match.getP1GameScore(), game.getPlayerPoints(p1Name)}, 
+                {empty, p2Name, match.getP2GameScore(), game.getPlayerPoints(p2Name)}
+            };
+            return data;
+        } else {
+            Object[][] data = {
+                {empty, p1Name, match.getP1GameScore(), game.getPlayerPoints(p1Name)}, 
+                {tennisBallIcon, p2Name, match.getP2GameScore(), game.getPlayerPoints(p2Name)}
+            };
+            return data;
+        }
+        
+    }
+
+    // EFFECT: create empty image
+    public BufferedImage createEmptyImage(int width, int height) {
+        // Create a BufferedImage with the specified width, height, and image type.
+        // BufferedImage.TYPE_INT_ARGB supports transparency.
+        BufferedImage emptyImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        return emptyImage;
+    }
+
+    // EFFECT: initialize a small tennis ball image icon
+    private ImageIcon tennisBallImageIcon() {
+        ImageIcon originalIcon = new ImageIcon("./images/tennis-ball.png");
+        Image image = originalIcon.getImage(); // Get the image from the icon
+        Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
+        return new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
+    }
 }
