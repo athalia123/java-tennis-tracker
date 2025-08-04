@@ -117,7 +117,7 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     // MODIFIES: this
     // EFFECT: create record match page usign given match
     private void createRecordMatchPage(Match match) {
-        recordMatchPage = new RecordMatchGUI(match);
+        recordMatchPage = new RecordMatchGUI(match, this);
         remove(mainPage);
         add(recordMatchPage);
         revalidate();

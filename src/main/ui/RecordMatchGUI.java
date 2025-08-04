@@ -18,12 +18,15 @@ import java.awt.event.ActionListener;
 import java.util.Map;
 
 // GUI for recording a match
-public class RecordMatchGUI extends JPanel {
+public class RecordMatchGUI extends JPanel implements ActionListener {
     private Match match;
     private JPanel titleContainer;
     private JLabel title;
     private JPanel tableContainer;
     private JPanel chooseWinnerPanel;
+    private ButtonGroup chooseWinnerOptions;
+    private JPanel buttonPanelBottom;
+    private JButton buttonNextPoint;
 
     private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
@@ -32,21 +35,26 @@ public class RecordMatchGUI extends JPanel {
     private String p1Name;
     private String p2Name;
     private ImageIcon tennisBallIcon;
+    private TennisAppGUI parentFrame;
+    private String selectedWinner;
 
 
     // EFFECT: initializes a record match GUI
-    public RecordMatchGUI(Match match) {
+    public RecordMatchGUI(Match match, TennisAppGUI parent) {
         super();
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));        
         this.match = match;
+        this.parentFrame = parent;
         game = match.getGameInstance();
         p1Name = match.getPlayer1();
+        selectedWinner = p1Name;
         p2Name = match.getPlayer2();
         tennisBallIcon = tennisBallImageIcon();
 
         addTitleContainer();
         displayMatchState();
         chooseWinner();
+        horizontalButtonPanelBottom();
 
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
         add(emptySpace);
@@ -57,6 +65,10 @@ public class RecordMatchGUI extends JPanel {
     // EFFECT: give the following containers a visible black border
     private void blackBorders() {
         titleContainer.setBorder(blackBorder);
+        tableContainer.setBorder(blackBorder);
+        chooseWinnerPanel.setBorder(blackBorder);
+        buttonPanelBottom.setBorder(blackBorder);
+    
     }
 
     // MODIFIES: this
@@ -113,12 +125,14 @@ public class RecordMatchGUI extends JPanel {
         innerPanel.setLayout(new BoxLayout(innerPanel, BoxLayout.PAGE_AXIS));
 
         JRadioButton p1Win = new JRadioButton(p1Name);
+        p1Win.setActionCommand(p1Name);
         p1Win.setSelected(true);
         JRadioButton p2Win = new JRadioButton(p2Name);
+        p2Win.setActionCommand(p2Name);
 
-        ButtonGroup buttons = new ButtonGroup();
-        buttons.add(p1Win);
-        buttons.add(p2Win);
+        chooseWinnerOptions = new ButtonGroup();
+        chooseWinnerOptions.add(p1Win);
+        chooseWinnerOptions.add(p2Win);
 
         innerPanel.add(new JLabel("Select winner"));
         innerPanel.add(p1Win);
@@ -127,7 +141,46 @@ public class RecordMatchGUI extends JPanel {
         add(chooseWinnerPanel);
     }
 
-    
+    // EFFECT: create a horizontal button panel for buttons to see statistics and record a match
+    private void horizontalButtonPanelBottom() {
+        buttonPanelBottom = new JPanel();
+        JPanel innerPanel = new JPanel();
+        buttonPanelBottom.setLayout(new BoxLayout(buttonPanelBottom, BoxLayout.LINE_AXIS));
+
+        JButton button = nextPointButton();
+        innerPanel.add(button, BorderLayout.CENTER);
+        innerPanel.add(Box.createHorizontalStrut(20));
+        
+        // button = recordMatchButton();
+        // innerPanel.add(button, BorderLayout.CENTER);
+        // innerPanel.add(Box.createHorizontalStrut(20));
+        
+        buttonPanelBottom.add(innerPanel);
+        add(buttonPanelBottom);
+    }
+
+    // MODIFIES: this
+    // EFFECT: create next point button
+    private JButton nextPointButton() {
+        buttonNextPoint = new JButton("Confirm, next point");
+        JButton button = buttonNextPoint;
+        button.addActionListener(this);
+        // button.setEnabled(false);
+        return button;
+
+    }
+
+    // EFFECT: listens for an action
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() instanceof JRadioButton) {
+        selectedWinner = chooseWinnerOptions.getSelection().getActionCommand();
+        buttonNextPoint.setActionCommand(selectedWinner);
+        } else {
+
+            System.out.println("next point");
+        }
+    }
+
 
     // EFFECT: returns match data depending on if player 1 is serving
     private Object[][] matchData(boolean p1Server) {
