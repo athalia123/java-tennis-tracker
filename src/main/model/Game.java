@@ -165,10 +165,13 @@ public class Game {
     }
     
     // EFFECT: return the current points of the player
-    public int getPlayerPoints(String player) {
-
-        return 0;
-    }
+    // public int getPlayerPoints(String player) {
+    //     if (server.getName().equals(player)) {
+    //         return getServerPoints();
+    //     } else {
+    //         return getReceiverPoints();
+    //     }
+    // }
 
     public PlayerGame getWinner() {
         return winner;

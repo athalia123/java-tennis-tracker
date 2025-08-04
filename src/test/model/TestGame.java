@@ -456,5 +456,8 @@ public class TestGame {
         assertNull(game0.getAdvantage());
     }
 
+    // @Test
+    // void testGetPlayerPoints() {
 
-}
+    // }
+ }

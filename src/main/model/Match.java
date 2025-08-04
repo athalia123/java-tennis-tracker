@@ -80,17 +80,17 @@ public class Match implements Writable {
     // TODO: update game score
     // MODIFIES: this
     // EFFECT: add 1 to a player's game score
-    public void updateGameScore() {
-        // stub
-    }
+    // public void updateGameScore() {
+    //     // stub
+    // }
 
     // TODO: check if match is finished
     // MODIFIES: this
     // EFFECT:  if one of the player's game score equals the set number of games, update finished status and return true
     //          otherwise return false 
-    public boolean checkFinished() {
-        return false;   
-    }
+    // public boolean checkFinished() {
+    //     return finishedStatus;   
+    // }
 
     // TODO: update finished status to true
     // MODIFIES: this
@@ -101,7 +101,6 @@ public class Match implements Writable {
         
     // }
 
-     
 
     // REQUIRES: input must be either 1 or 2
     // MODIFIES: this
@@ -120,7 +119,6 @@ public class Match implements Writable {
         gameInstance = new Game(serving, receiving, maxAdvantages);
     }
 
-    
 
     // json persistence related methods
     @Override

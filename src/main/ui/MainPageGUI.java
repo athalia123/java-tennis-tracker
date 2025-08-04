@@ -168,7 +168,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JRadioButton createMatchItem(Match m) {
         String radioString = m.getMatchType() + " | " + m.getPlayer1() + " vs. " + m.getPlayer2();
         radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
-        if (!m.checkFinished()) {
+        if (!m.getFinishedStatus()) {
             return new JRadioButton(radioString, smallIcon);  
         } else {
             return new JRadioButton(radioString);
@@ -231,9 +231,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
         if (checkFilter(0)) {
             return true;
         } else if (checkFilter(1)) {
-            return m.checkFinished();
+            return m.getFinishedStatus();
         } else if (checkFilter(2)) {
-            return !m.checkFinished();
+            return !m.getFinishedStatus();
         } else if (checkFilter(3)) {
             return m.getMatchType().equals("singles");
         } else if (checkFilter(4)) {
