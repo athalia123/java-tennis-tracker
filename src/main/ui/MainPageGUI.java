@@ -187,6 +187,10 @@ public class MainPageGUI extends JPanel implements ActionListener {
         
         button = recordMatchButton();
         innerPanel.add(button, BorderLayout.CENTER);
+        innerPanel.add(Box.createHorizontalStrut(20));
+
+        button = removeMatchButton();
+        innerPanel.add(button, BorderLayout.CENTER);
         
         buttonPanelBottom.add(innerPanel);
         add(buttonPanelBottom);
