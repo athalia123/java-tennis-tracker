@@ -18,18 +18,22 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JPanel buttonPanelTop;
     private static final String[] options = {"display all","display finished", "display ongoing", "display singles", "display doubles"};
     private String chosenFilter;
+    private String selectedMatch;
     private JPanel radioPanel;
     private JPanel outerRadioPanel;
     private JRadioButton lastClicked;
     private ButtonGroup matchListButtons;
     private JPanel buttonPanelBottom;
+    private JButton buttonRecordMatch;
     private static final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private Matches matches;
     private static final Component emptySpace = Box.createVerticalGlue();
+    private TennisAppGUI parentFrame;
     
-    public MainPageGUI(Matches matches) {
+    public MainPageGUI(Matches matches, TennisAppGUI parentFrame) {
         this.matches = matches;
+        this.parentFrame = parentFrame;
         chosenFilter = options[0];
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));
 
@@ -125,10 +129,10 @@ public class MainPageGUI extends JPanel implements ActionListener {
         Image scaledImage = image.getScaledInstance(16, 16, Image.SCALE_SMOOTH); // Scale to 16x16 pixels
         ImageIcon smallIcon = new ImageIcon(scaledImage); // Create a new ImageIcon with the scaled image
 
-        int counter = 0;
+        Integer counter = 0;
         for (Match m : matches.getMatches()) {
             if (handleFilter(m)) {
-                counter++;
+                
                 String radioString = m.getMatchType() + " | " + m.getPlayer1() + " vs. " + m.getPlayer2();
                 radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
                 if (!m.checkFinished()) {
@@ -138,10 +142,11 @@ public class MainPageGUI extends JPanel implements ActionListener {
                 }
             
                 radioPanel.add(matchButton);
-                matchButton.setActionCommand(m.getPlayer1());
+                matchButton.setActionCommand(counter.toString());
                 // radioPanel.add(new JLabel(m.getPlayer1() + " WORKS"));
                 matchListButtons.add(matchButton);
                 matchButton.addActionListener(this);
+                counter++;
             }
         }
 
@@ -177,25 +182,31 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
         JButton button = seeStatsButton();
         innerPanel.add(button, BorderLayout.CENTER);
-        innerPanel.add(Box.createHorizontalStrut(30));
+        innerPanel.add(Box.createHorizontalStrut(20));
         
         button = recordMatchButton();
         innerPanel.add(button, BorderLayout.CENTER);
         
-        buttonPanelTop.add(innerPanel);
-        add(buttonPanelTop);
+        buttonPanelBottom.add(innerPanel);
+        add(buttonPanelBottom);
     }
 
+    // TODO: see stats button!!
     // EFFECT: return a button that when clicked shows the match statistics for the selected match
     private JButton seeStatsButton() {
-        return new JButton();
+        JButton button = new JButton("See match statistics");
+        button.setEnabled(false);
+        return button;
     }
 
     // EFFECT: return a button that when clicked goes to a different page to record the match selected
     private JButton recordMatchButton() {
-        return new JButton();
+        buttonRecordMatch = new JButton("Record match");
+        JButton button = buttonRecordMatch;
+        button.addActionListener(parentFrame);
+        button.setEnabled(false);
+        return button;
     }
-
 
 
 
@@ -251,12 +262,16 @@ public class MainPageGUI extends JPanel implements ActionListener {
                 System.out.println(selection);
             }
             resetMatchList();
+
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
             if (source.isSelected()) {
-                System.out.println(e.getActionCommand() + " Clicked");
-                toggleButtonUnderline(source, true);
+                selectedMatch = e.getActionCommand();
+                buttonRecordMatch.setEnabled(true);
+                buttonRecordMatch.setActionCommand(selectedMatch);
+                System.out.println("Match " + selectedMatch + " Clicked");
                 toggleButtonUnderline(lastClicked, false);
+                toggleButtonUnderline(source, true);
                 lastClicked = source;
             } else {
                 System.out.println("meh" + " Clicked");
@@ -285,9 +300,11 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // EFFECT: resets the radioPanel to show the new matches
     public void resetMatchList() {
         remove(outerRadioPanel);
+        remove(buttonPanelBottom);
         remove(emptySpace);
 
         showMatchList();
+        hButtonPanelBottom();
         add(emptySpace);
         outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
 

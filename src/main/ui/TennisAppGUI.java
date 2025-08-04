@@ -1,5 +1,6 @@
 package ui;
 
+import model.Match;
 import model.Matches;
 // import model.Match;
 import persistence.*;
@@ -45,7 +46,7 @@ public class TennisAppGUI extends JFrame implements ActionListener {
 
     // EFFECT: shows the main page
     private void showMainPage() {
-        mainPage = new MainPageGUI(matches);
+        mainPage = new MainPageGUI(matches, this);
         add(mainPage);
     }
 
@@ -78,11 +79,17 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     // EFFECT: listens for an action;
     //          write matches to file if command is "write", 
     //          read matches from file if command is "read"
+    //          get the page to record selected match if command is a number
+    //          show a dialog box if command is null
     public void actionPerformed(ActionEvent e) {
         if (e.getActionCommand().equals("write")) {
             jsonWriter.saveMatches(matches);
         } else if (e.getActionCommand().equals("read")) {
             loadMatches();
+        } else {
+            int selectedMatch = Integer.parseInt(e.getActionCommand());
+            Match actualMatch = matches.getMatches().get(selectedMatch);
+            System.out.println("Match " + actualMatch.getPlayer1() + " was selected");
         }
     }
 

@@ -1,14 +1,30 @@
-{"matches": [{
-    "player1": {
-        "score": 0,
-        "name": "A"
+{"matches": [
+    {
+        "player1": {
+            "score": 0,
+            "name": "Chalamet"
+        },
+        "player2": {
+            "score": 0,
+            "name": "Ferguson"
+        },
+        "finishedStatus": false,
+        "matchType": "singles",
+        "maxAdvantages": 2,
+        "games": 6
     },
-    "player2": {
-        "score": 0,
-        "name": "B"
-    },
-    "finishedStatus": false,
-    "matchType": "singles",
-    "maxAdvantages": 0,
-    "games": 0
-}]}
+    {
+        "player1": {
+            "score": 0,
+            "name": "Pugh"
+        },
+        "player2": {
+            "score": 0,
+            "name": "Stan"
+        },
+        "finishedStatus": false,
+        "matchType": "doubles",
+        "maxAdvantages": 0,
+        "games": 2
+    }
+]}
