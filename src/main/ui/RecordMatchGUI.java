@@ -7,6 +7,8 @@ import exceptions.*;
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+import javax.swing.table.TableColumnModel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -20,6 +22,8 @@ public class RecordMatchGUI extends JPanel {
     private Match match;
     private JPanel titleContainer;
     private JLabel title;
+    private JPanel tableContainer;
+    private JPanel chooseWinnerPanel;
 
     private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
@@ -42,6 +46,7 @@ public class RecordMatchGUI extends JPanel {
 
         addTitleContainer();
         displayMatchState();
+        chooseWinner();
 
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
         add(emptySpace);
@@ -67,7 +72,7 @@ public class RecordMatchGUI extends JPanel {
     // MODIFIES: this
     // EFFECT: display table showing current match state
     private void displayMatchState() {
-        JPanel tableContainer = new JPanel();
+        tableContainer = new JPanel();
         tableContainer.setLayout(new BoxLayout(tableContainer, BoxLayout.PAGE_AXIS));
 
         String[] colNames = {"serving", "player", "score", "points"};
@@ -88,12 +93,41 @@ public class RecordMatchGUI extends JPanel {
         };
         JTable table = new JTable(tableModel);
         table.setOpaque(false);
+        // change column width
+        // TableColumnModel columnModel = table.getColumnModel();
+        // TableColumn column = columnModel.getColumn(0);
+        // column.setPreferredWidth(20);
+
 
         // tableContainer.add(new JScrollPane(table));
         tableContainer.add(table);
 
         add(tableContainer);
     }
+
+    // MODIFIES: this
+    // EFFECT: display radio panel to choose a winner
+    private void chooseWinner() {
+        chooseWinnerPanel = new JPanel();
+        JPanel innerPanel = new JPanel();
+        innerPanel.setLayout(new BoxLayout(innerPanel, BoxLayout.PAGE_AXIS));
+
+        JRadioButton p1Win = new JRadioButton(p1Name);
+        p1Win.setSelected(true);
+        JRadioButton p2Win = new JRadioButton(p2Name);
+
+        ButtonGroup buttons = new ButtonGroup();
+        buttons.add(p1Win);
+        buttons.add(p2Win);
+
+        innerPanel.add(new JLabel("Select winner"));
+        innerPanel.add(p1Win);
+        innerPanel.add(p2Win);
+        chooseWinnerPanel.add(innerPanel, BorderLayout.CENTER);
+        add(chooseWinnerPanel);
+    }
+
+    
 
     // EFFECT: returns match data depending on if player 1 is serving
     private Object[][] matchData(boolean p1Server) {
