@@ -6,6 +6,8 @@ import exceptions.*;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
+import javax.swing.table.DefaultTableModel;
+
 import java.awt.*;
 import java.awt.font.TextAttribute;
 import java.awt.event.ActionEvent;
@@ -21,14 +23,22 @@ public class RecordMatchGUI extends JPanel {
     private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
                                                           Color.BLACK);
     private final Component emptySpace = Box.createVerticalGlue();
+    private Game game;
+    private String p1Name;
+    private String p2Name;
+
 
     // EFFECT: initializes a record match GUI
     public RecordMatchGUI(Match match) {
         super();
         setLayout(new BoxLayout(this, BoxLayout.PAGE_AXIS));        
         this.match = match;
+        game = match.getGameInstance();
+        p1Name = match.getPlayer1();
+        p2Name = match.getPlayer2();
 
         addTitleContainer();
+        displayMatchState();
 
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
         add(emptySpace);
@@ -50,4 +60,35 @@ public class RecordMatchGUI extends JPanel {
         titleContainer.add(title, BorderLayout.CENTER);
         add(titleContainer, BorderLayout.CENTER);
     }
+
+    // MODIFIES: this
+    // EFFECT: display table showing current match state
+    private void displayMatchState() {
+        JPanel tableContainer = new JPanel();
+        tableContainer.setLayout(new BoxLayout(tableContainer, BoxLayout.PAGE_AXIS));
+
+        
+        String[] colNames = {"player", "score", "points"};
+        Object[][] data = {
+            {p1Name, match.getP1GameScore(), game.getPlayerPoints(p1Name)}, 
+            {p2Name, match.getP2GameScore(), game.getPlayerPoints(p2Name)}
+        };
+
+        DefaultTableModel tableModel = new DefaultTableModel(data, colNames) {   
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        JTable table = new JTable(tableModel);
+
+        String server = game.getServer().getName();
+
+        // tableContainer.add(new JScrollPane(table));
+        tableContainer.add(table);
+        tableContainer.add(new JLabel(server));
+
+        add(tableContainer);
+    }
+
 }

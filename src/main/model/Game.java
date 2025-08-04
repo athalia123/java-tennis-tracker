@@ -9,8 +9,8 @@ public class Game implements Writable {
     private int gameNumber;
     private PlayerGame server;
     private PlayerGame receiver;
-    private PlayerGame winner;
-    private PlayerGame advantage;
+    private GamePosition winner;
+    private GamePosition advantage;
     private int advantageCount;
     private int maxAdvantages;
 
@@ -93,7 +93,7 @@ public class Game implements Writable {
             // advantage holder exists
             if (advantage != null) {
                 // winner holds advantage, so winner wins game, no more advantage possible
-                if (advantage.equals(pointWinner)) {
+                if (advantage.equals(pointWinner.getPosition())) {
                     return false;
                 // loser holds advantage, so advantage is lost, game continues
                 } else {
@@ -105,7 +105,7 @@ public class Game implements Writable {
             } else {
                 // advantage count less than maxAds, so winner gets advantage, ad count increments, game continues
                 if (advantageCount < maxAdvantages) {
-                    advantage = pointWinner;
+                    advantage = pointWinner.getPosition();
                     advantageCount++;
                     return true;
                 
@@ -122,7 +122,7 @@ public class Game implements Writable {
     // MODIFIES: this
     // EFFECT: sets the game winner
     public void setGameWinner(PlayerGame winner) {
-        this.winner = winner;
+        this.winner = winner.getPosition();
     }
 
     // MODIFIES: this
@@ -169,20 +169,20 @@ public class Game implements Writable {
     }
     
     // EFFECT: return the current points of the player
-    // public int getPlayerPoints(String player) {
-    //     if (server.getName().equals(player)) {
-    //         return getServerPoints();
-    //     } else {
-    //         return getReceiverPoints();
-    //     }
-    // }
+    public int getPlayerPoints(String player) {
+        if (server.getName().equals(player)) {
+            return getServerPoints();
+        } else {
+            return getReceiverPoints();
+        }
+    }
 
     public PlayerGame getWinner() {
-        return winner;
+        return getPlayerGame(winner);
     }
 
     public PlayerGame getAdvantage() {
-        return advantage;
+        return getPlayerGame(advantage);
     }
 
     public int getAdvantageCount() {
@@ -193,6 +193,23 @@ public class Game implements Writable {
         return maxAdvantages;
     }
 
+    // EFFECT: returns the player game with the given position
+    public PlayerGame getPlayerGame(GamePosition pos) {
+        if (pos == GamePosition.SERVING) {
+            return server;
+        } else {
+            return receiver;
+        }
+    }
+
+    // EFFECT: returns true if player is server
+    public boolean isServer(String player) {
+        if (server.getName().equals(player)) {
+            return true;
+        } else {
+            return false;
+        }
+    }
 
     // TODO: add toJson method
      // json persistence related methods
