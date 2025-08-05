@@ -8,6 +8,7 @@ import persistence.*;
 public class PlayerMatch implements Writable {
     private String name;
     private int score;
+    
 
     // TODO: add statistics
     // TODO: update data persistence to include statistics
@@ -25,6 +26,8 @@ public class PlayerMatch implements Writable {
         this.name = name;
         this.score = score;
     }
+    
+    
 
     // MODIFIES: this
     // EFFECT: increments the player's score
@@ -41,7 +44,6 @@ public class PlayerMatch implements Writable {
         return score;
     }
 
-
     
     @Override
     public JSONObject toJson() {
@@ -52,6 +54,7 @@ public class PlayerMatch implements Writable {
 
         return json;
     }
+
 
     
 
