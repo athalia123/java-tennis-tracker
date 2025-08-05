@@ -144,7 +144,7 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         add(chooseWinnerPanel);
     }
 
-    // EFFECT: create a horizontal button panel for buttons to see statistics and record a match
+    // EFFECT: create a horizontal button panel for buttons to go to next point or exit
     private void horizontalButtonPanelBottom() {
         buttonPanelBottom = new JPanel();
         JPanel innerPanel = new JPanel();

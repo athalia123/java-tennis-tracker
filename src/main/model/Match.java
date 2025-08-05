@@ -142,8 +142,12 @@ public class Match implements Writable {
         json.put("finishedStatus", finishedStatus);
 
         // TODO: add persistence for gameInstance, handle null case
-        json.put("gameInstance", gameInstance.toJson());
-
+        try {
+            json.put("gameInstance", gameInstance.toJson());
+        } catch (NullPointerException npe) {
+            json.put("gameInstance", (Object) null);
+        }
+        
         return json;
     }
 

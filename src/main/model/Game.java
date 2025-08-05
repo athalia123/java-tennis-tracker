@@ -226,24 +226,24 @@ public class Game implements Writable {
         json.put("gameNumber", gameNumber);
         json.put("server", server.toJson());
         json.put("receiver", receiver.toJson());
-        // TODO: handle null case
-        try {
-            json.put("winner", winner.toString());
-        } catch (NullPointerException npe) {
-            json.put("winner", (Object) null);
-        }
-
-        try {
-            json.put("advantage", advantage.toString());
-        } catch (NullPointerException npe) {
-            json.put("advantage", (Object) null);
-        }
+    
+        putJsonNullPossible(json, "winner", winner);
+        putJsonNullPossible(json, "advantage", advantage);
 
         json.put("advantageCount", advantageCount);
         json.put("maxAdvantages", maxAdvantages);
 
 
         return json;
+    }
+
+    // EFFECT: add a new object to the json interpreter, where the object could be null
+    private void putJsonNullPossible(JSONObject json, String keyString, GamePosition pos) {
+        try {
+            json.put(keyString, pos.toString());
+        } catch (NullPointerException npe) {
+            json.put(keyString, (Object) null);
+        }
     }
 
 }
