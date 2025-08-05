@@ -214,6 +214,7 @@ public class Game implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
 
+
         // private int gameNumber;
         // private PlayerGame server;
         // private PlayerGame receiver;
@@ -222,7 +223,24 @@ public class Game implements Writable {
         // private int advantageCount;
         // private int maxAdvantages;
 
-        // json.put("server")
+        json.put("gameNumber", gameNumber);
+        json.put("server", server.toJson());
+        json.put("receiver", receiver.toJson());
+        // TODO: handle null case
+        try {
+            json.put("winner", winner.toString());
+        } catch (NullPointerException npe) {
+            json.put("winner", (Object) null);
+        }
+
+        try {
+            json.put("advantage", advantage.toString());
+        } catch (NullPointerException npe) {
+            json.put("advantage", (Object) null);
+        }
+
+        json.put("advantageCount", advantageCount);
+        json.put("maxAdvantages", maxAdvantages);
 
 
         return json;

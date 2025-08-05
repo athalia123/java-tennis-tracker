@@ -1,11 +1,15 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 // import org.json.JSONObject;
 
 // import persistence.*;
 
 // Represents player information required at the game level
-public class PlayerGame {
+public class PlayerGame implements Writable {
     private String name;
     private GamePosition position;
     private int points;
@@ -65,6 +69,18 @@ public class PlayerGame {
 
     public boolean getWon() {
         return won;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+
+        json.put("name", name);
+        json.put("position", position.toString());
+        json.put("points", points);
+        json.put("won", won);
+
+        return json;
     }
 
 

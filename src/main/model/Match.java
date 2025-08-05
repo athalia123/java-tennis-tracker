@@ -141,8 +141,8 @@ public class Match implements Writable {
         json.put("maxAdvantages", maxAdvantages);
         json.put("finishedStatus", finishedStatus);
 
-        // TODO: add persistence for gameInstance
-        // json.put("gameInstance", gameInstance.toJson());
+        // TODO: add persistence for gameInstance, handle null case
+        json.put("gameInstance", gameInstance.toJson());
 
         return json;
     }
