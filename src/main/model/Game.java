@@ -247,8 +247,6 @@ public class Game implements Writable {
         advantage = (GamePosition) paramsMap.get("advantage");
         winner = (GamePosition) paramsMap.get("winner");
         advantageCount = (Integer) paramsMap.get("adCount");
-    
-        
     }
 
 

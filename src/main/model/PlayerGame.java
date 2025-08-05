@@ -1,6 +1,7 @@
 package model;
 
 import org.json.JSONObject;
+import java.util.Map;
 
 import persistence.Writable;
 
@@ -83,6 +84,11 @@ public class PlayerGame implements Writable {
         return json;
     }
 
-
-
+    // EFFECT: initializes a new player in a game with given fields passed through paramsMap
+    public PlayerGame(Map<String, Object> paramsMap) {
+        name = (String) paramsMap.get("name");
+        position = (GamePosition) paramsMap.get("position");
+        points = (Integer) paramsMap.get("points");
+        won = (Boolean) paramsMap.get("won");
+    }
 }
