@@ -166,7 +166,8 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // EFFECT: return a radio button to represent a match
     private JRadioButton createMatchItem(Match m) {
         String radioString = m.getMatchType() + " | " + m.getPlayer1() + " vs. " + m.getPlayer2();
-        radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")";
+        radioString = radioString + " (" + m.getP1GameScore() + "-" + m.getP2GameScore() + ")" 
+                        + " | first-to-" + m.getGames();
         if (!m.getFinishedStatus()) {
             return new JRadioButton(radioString, smallIcon);  
         } else {

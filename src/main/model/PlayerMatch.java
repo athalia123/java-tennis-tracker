@@ -10,6 +10,7 @@ public class PlayerMatch implements Writable {
     private int score;
 
     // TODO: add statistics
+    // TODO: update data persistence to include statistics
 
     // REQUIRES: name should non-empty string
     // EFFECt: initialize new player with a name and score of 0
