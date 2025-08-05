@@ -1,0 +1,31 @@
+{"matches": [{
+    "gameInstance": {
+        "advantageCount": 0,
+        "server": {
+            "won": false,
+            "name": "A",
+            "position": "SERVING",
+            "points": 15
+        },
+        "receiver": {
+            "won": false,
+            "name": "B",
+            "position": "RECEIVING",
+            "points": 30
+        },
+        "gameNumber": 1,
+        "maxAdvantages": 1
+    },
+    "player1": {
+        "score": 0,
+        "name": "A"
+    },
+    "player2": {
+        "score": 0,
+        "name": "B"
+    },
+    "finishedStatus": false,
+    "matchType": "singles",
+    "maxAdvantages": 1,
+    "games": 1
+}]}

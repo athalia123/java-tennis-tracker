@@ -214,15 +214,6 @@ public class Game implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
 
-
-        // private int gameNumber;
-        // private PlayerGame server;
-        // private PlayerGame receiver;
-        // private PlayerGame winner;
-        // private PlayerGame advantage;
-        // private int advantageCount;
-        // private int maxAdvantages;
-
         json.put("gameNumber", gameNumber);
         json.put("server", server.toJson());
         json.put("receiver", receiver.toJson());
