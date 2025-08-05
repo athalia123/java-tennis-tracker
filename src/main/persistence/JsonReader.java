@@ -68,13 +68,18 @@ public class JsonReader {
         int games = jsonObject.getInt("games");
         int maxAdvantages = jsonObject.getInt("maxAdvantages");
         boolean finishedStatus = jsonObject.getBoolean("finishedStatus");
-        // Game gameInstance = 
+        Game gameInstance;
+        try {
+            gameInstance = newGameInstance(jsonObject.getJSONObject("gameInstance"));
+        } catch (JSONException je) {
+            // do nothing
+            gameInstance = null;
+            System.out.println("game instance is null");
+        }
 
         
-        Match match = new Match(p1, p2, mt, games, maxAdvantages, finishedStatus);
+        Match match = new Match(p1, p2, mt, games, maxAdvantages, finishedStatus, gameInstance);
         ms.addNewMatch(match);
-
-
     }
 
     // EFFECT: parses PlayerMatch information from JSON Object, returns the PlayerMatch
@@ -87,13 +92,55 @@ public class JsonReader {
     }
 
     // EFFECT: parses Game information from JSON Object, returns the Game
-    // private Game newGameInstance(JSONObject jsonObject) {
+    private Game newGameInstance(JSONObject jsonObject) {
+        System.out.println("game instance found");
+        Map<String, Object> paramsMap = new HashMap<>();
+
+        paramsMap.put("gameNumber", jsonObject.getInt("gameNumber"));
+        paramsMap.put("maxAds", jsonObject.getInt("maxAdvantages"));
+        paramsMap.put("adCount", jsonObject.getInt("advantageCount"));
         
-    // }
+
+        try {
+            String gamePos = jsonObject.getString("advantage");
+            paramsMap.put("advantage", stringToGamePosition(gamePos));
+        } catch (JSONException je) {
+            // do nothing
+        }
+
+        try {
+            String gamePos = jsonObject.getString("winner");
+            paramsMap.put("winner", stringToGamePosition(gamePos));
+        } catch (JSONException je) {
+            // do nothing
+        }
+
+        paramsMap.put("server", newPlayerGame(jsonObject.getJSONObject("server")));
+        paramsMap.put("receiver", newPlayerGame(jsonObject.getJSONObject("receiver")));
+        
+        return new Game(paramsMap);
+    }
+
+    // EFFECT: return a GamePosition object for the given string
+    private GamePosition stringToGamePosition(String gamePos) {
+        if (gamePos.equals("SERVING")) {
+            return GamePosition.SERVING;
+        } else {
+            return GamePosition.RECEIVING;
+        }
+    }
 
     // EFFECT: parses Game information from JSON Object, returns the Game
-    // private PlayerGame newPlayerGame(JSONObject jsonObject) {
-        
-    // }
+    private PlayerGame newPlayerGame(JSONObject jsonObject) {
+        System.out.println("player game found");
+        Map<String, Object> paramsMap = new HashMap<>();
+
+        paramsMap.put("name", jsonObject.getString("name"));
+        paramsMap.put("position", stringToGamePosition(jsonObject.getString("position")));
+        paramsMap.put("points", jsonObject.getInt("points"));
+        paramsMap.put("won", jsonObject.getBoolean("won"));
+
+        return new PlayerGame(paramsMap);
+    }
 
 }

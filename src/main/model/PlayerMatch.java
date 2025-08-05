@@ -19,7 +19,7 @@ public class PlayerMatch implements Writable {
     }
 
     // MODIFIES: this
-    // EFFECt: initialize new player with field values passed in the parameters
+    // EFFECt: initialize new player with field values passed in the paramsMap
     public PlayerMatch(String name, int score) {
         this.name = name;
         this.score = score;

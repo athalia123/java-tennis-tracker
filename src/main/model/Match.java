@@ -153,7 +153,7 @@ public class Match implements Writable {
 
     // MODIFIES: this
     // EFFECt: initialize new match with field values passed in the parameters
-    public Match(PlayerMatch p1, PlayerMatch p2, String mt, int games, int maxAds, boolean fs) {
+    public Match(PlayerMatch p1, PlayerMatch p2, String mt, int games, int maxAds, boolean fs, Game gameInstance) {
         this.player1 = p1;
         this.player2 = p2;
         this.matchType = mt;
@@ -161,6 +161,7 @@ public class Match implements Writable {
         this.games = games;
         this.maxAdvantages = maxAds;
         this.finishedStatus = fs;
+        this.gameInstance = gameInstance;
     }
 
 

@@ -1,31 +1,48 @@
-{"matches": [{
-    "gameInstance": {
-        "advantageCount": 0,
-        "server": {
-            "won": false,
-            "name": "A",
-            "position": "SERVING",
-            "points": 15
+{"matches": [
+    {
+        "gameInstance": {
+            "advantageCount": 1,
+            "server": {
+                "won": false,
+                "name": "mehrdad",
+                "position": "SERVING",
+                "points": 40
+            },
+            "receiver": {
+                "won": false,
+                "name": "sam",
+                "position": "RECEIVING",
+                "points": 40
+            },
+            "gameNumber": 1,
+            "advantage": "RECEIVING",
+            "maxAdvantages": 1
         },
-        "receiver": {
-            "won": false,
-            "name": "B",
-            "position": "RECEIVING",
-            "points": 30
+        "player1": {
+            "score": 0,
+            "name": "mehrdad"
         },
-        "gameNumber": 1,
-        "maxAdvantages": 1
+        "player2": {
+            "score": 0,
+            "name": "sam"
+        },
+        "finishedStatus": false,
+        "matchType": "singles",
+        "maxAdvantages": 1,
+        "games": 1
     },
-    "player1": {
-        "score": 0,
-        "name": "A"
-    },
-    "player2": {
-        "score": 0,
-        "name": "B"
-    },
-    "finishedStatus": false,
-    "matchType": "singles",
-    "maxAdvantages": 1,
-    "games": 1
-}]}
+    {
+        "player1": {
+            "score": 0,
+            "name": "eleanor"
+        },
+        "player2": {
+            "score": 0,
+            "name": "cherry"
+        },
+        "finishedStatus": false,
+        "matchType": "singles",
+        "maxAdvantages": 0,
+        "games": 3
+    }
+]}
