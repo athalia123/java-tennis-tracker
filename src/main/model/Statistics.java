@@ -4,7 +4,10 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class Statistics {
-    private int aces;
+    public static final String DOUBLE_FAULT = "double fault";
+    public static final String SERVE_1ST_IN = "serve 1st in";
+    public static final String SERVE_2ND_IN = "serve 2nd in";
+    private int aces; //get this through PlayerMatch
     private int doubleFaults;
     private int serve1stInWon;
     private int serve1stIn;
@@ -24,8 +27,8 @@ public class Statistics {
     }
 
     // MODIFIES: this
-    // EFFECT: adds the data passed in the map to the associated fields
-    public void addStats(Map<String, Integer> statsMap) {
+    // EFFECT: increments the data passed in the map to the associated fields
+    public void addStats(Boolean ace, String serve, boolean won) {
 
     }
 
@@ -41,4 +44,30 @@ public class Statistics {
         return 0;
     }
 
+    // getters
+    public int getAces() {
+        return aces;
+    }
+
+    public int getDoubleFaults() {
+        return doubleFaults;
+    }
+
+    public int getServe1stInWon() {
+        return serve1stInWon;
+    }
+
+    public int getServe1stIn() {
+        return serve1stIn;
+    }
+
+    public int getServe2ndInWon() {
+        return serve2ndInWon;
+    }
+
+    public int getServe2ndIn() {
+        return serve2ndIn;
+    }
+
+    
 }
