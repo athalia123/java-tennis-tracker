@@ -30,7 +30,7 @@ public class TestStatistics {
     }
 
     @Test
-    void testAddStats() {
+    void testAddServeStats() {
         
     }
 }

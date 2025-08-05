@@ -28,7 +28,10 @@ public class Statistics {
 
     // MODIFIES: this
     // EFFECT: increments the data passed in the map to the associated fields
-    public void addStats(Boolean ace, String serve, boolean won) {
+    //          increment aces if ace is true,
+    //          increment associated serve field,
+    //          increment associated serve won field if won is true
+    public void addServeStats(Boolean ace, String serve, boolean won) {
 
     }
 
