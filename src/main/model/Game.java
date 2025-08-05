@@ -1,6 +1,7 @@
 package model;
 
 import org.json.JSONObject;
+import java.util.Map;
 
 import persistence.Writable;
 
@@ -208,8 +209,8 @@ public class Game implements Writable {
         }
     }
 
-    // TODO: add toJson method
-     // json persistence related methods
+    
+    // json persistence related methods
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
@@ -236,5 +237,19 @@ public class Game implements Writable {
             json.put(keyString, (Object) null);
         }
     }
+    
+    // EFFECT: initialized Game instance for the match, with given fields passed through paramsMap
+    public Game(Map<String, Object> paramsMap) {
+        gameNumber = (Integer) paramsMap.get("gameNumber");
+        server = (PlayerGame) paramsMap.get("server");
+        receiver = (PlayerGame) paramsMap.get("receiver");
+        maxAdvantages = (Integer) paramsMap.get("maxAds");
+        advantage = (GamePosition) paramsMap.get("advantage");
+        winner = (GamePosition) paramsMap.get("winner");
+        advantageCount = (Integer) paramsMap.get("adCount");
+    
+        
+    }
+
 
 }

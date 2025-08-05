@@ -7,6 +7,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.stream.Stream;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.json.*;
 
@@ -66,6 +68,7 @@ public class JsonReader {
         int games = jsonObject.getInt("games");
         int maxAdvantages = jsonObject.getInt("maxAdvantages");
         boolean finishedStatus = jsonObject.getBoolean("finishedStatus");
+        // Game gameInstance = 
 
         
         Match match = new Match(p1, p2, mt, games, maxAdvantages, finishedStatus);
@@ -82,5 +85,15 @@ public class JsonReader {
         return new PlayerMatch(name, score);
         
     }
+
+    // EFFECT: parses Game information from JSON Object, returns the Game
+    // private Game newGameInstance(JSONObject jsonObject) {
+        
+    // }
+
+    // EFFECT: parses Game information from JSON Object, returns the Game
+    // private PlayerGame newPlayerGame(JSONObject jsonObject) {
+        
+    // }
 
 }
