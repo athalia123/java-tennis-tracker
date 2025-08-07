@@ -108,8 +108,12 @@ public class Statistics implements Writable {
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
 
-        // json.put("name", name);
-        // json.put("score", score);
+        json.put(ACE, aces);
+        json.put(DOUBLE_FAULT, doubleFaults);
+        json.put(SERVE_1ST_IN, serve1stIn);
+        json.put(SERVE_1ST_WON, serve1stInWon);
+        json.put(SERVE_2ND_IN, serve2ndIn);
+        json.put(SERVE_2ND_WON, serve2ndInWon);
 
         return json;
     }

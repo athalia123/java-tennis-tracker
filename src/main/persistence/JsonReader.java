@@ -87,9 +87,9 @@ public class JsonReader {
         String name = jsonObject.getString("name");
         int score = jsonObject.getInt("score");
         // TODO: undo for stats persistence
-        // Statistics stats = newStatistics(jsonObject.getJSONObject("statistics"));
+        Statistics stats = newStatistics(jsonObject.getJSONObject("statistics"));
 
-        return new PlayerMatch(name, score);
+        return new PlayerMatch(name, score, stats);
         
     }
 

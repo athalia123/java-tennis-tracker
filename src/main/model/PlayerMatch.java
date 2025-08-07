@@ -23,10 +23,10 @@ public class PlayerMatch implements Writable {
 
     // MODIFIES: this
     // EFFECt: initialize new player with field values passed in the paramsMap
-    public PlayerMatch(String name, int score) {
+    public PlayerMatch(String name, int score, Statistics stats) {
         this.name = name;
         this.score = score;
-        // this.stats = stats;
+        this.stats = stats;
     }
     
     
@@ -57,7 +57,7 @@ public class PlayerMatch implements Writable {
         json.put("name", name);
         json.put("score", score);
         // TODO: uncomment for statistics writing
-        // json.put("statistics", stats.toJson());
+        json.put("statistics", stats.toJson());
 
         return json;
     }

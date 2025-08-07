@@ -1,47 +1,47 @@
-{"matches": [
-    {
-        "gameInstance": {
-            "advantageCount": 0,
-            "server": {
-                "won": false,
-                "name": "sam",
-                "position": "SERVING",
-                "points": 0
-            },
-            "receiver": {
-                "won": false,
-                "name": "mehrdad",
-                "position": "RECEIVING",
-                "points": 0
-            },
-            "gameNumber": 2,
-            "maxAdvantages": 1
+{"matches": [{
+    "gameInstance": {
+        "advantageCount": 0,
+        "server": {
+            "won": false,
+            "name": "aws",
+            "position": "SERVING",
+            "points": 15
         },
-        "player1": {
-            "score": 0,
-            "name": "mehrdad"
+        "receiver": {
+            "won": false,
+            "name": "azure",
+            "position": "RECEIVING",
+            "points": 15
         },
-        "player2": {
-            "score": 1,
-            "name": "sam"
-        },
-        "finishedStatus": true,
-        "matchType": "singles",
-        "maxAdvantages": 1,
-        "games": 1
+        "gameNumber": 1,
+        "maxAdvantages": 0
     },
-    {
-        "player1": {
-            "score": 0,
-            "name": "eleanor"
-        },
-        "player2": {
-            "score": 0,
-            "name": "cherry"
-        },
-        "finishedStatus": false,
-        "matchType": "singles",
-        "maxAdvantages": 0,
-        "games": 3
-    }
-]}
+    "player1": {
+        "score": 0,
+        "name": "aws",
+        "statistics": {
+            "ace": 1,
+            "double fault": 1,
+            "serve 1st in": 1,
+            "serve 2nd won": 0,
+            "serve 1st won": 1,
+            "serve 2nd in": 0
+        }
+    },
+    "player2": {
+        "score": 0,
+        "name": "azure",
+        "statistics": {
+            "ace": 0,
+            "double fault": 0,
+            "serve 1st in": 0,
+            "serve 2nd won": 0,
+            "serve 1st won": 0,
+            "serve 2nd in": 0
+        }
+    },
+    "finishedStatus": false,
+    "matchType": "singles",
+    "maxAdvantages": 0,
+    "games": 3
+}]}
