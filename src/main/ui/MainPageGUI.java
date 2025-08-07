@@ -290,7 +290,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         } else if (e.getSource() == buttonSeeStats) {
             int matchIndex = Integer.parseInt(selectedMatch);
             System.out.println("See stats button clicked");
-            
+            seeStatistics(matches.getMatches().get(matchIndex));
             
 
         } else {
@@ -350,6 +350,11 @@ public class MainPageGUI extends JPanel implements ActionListener {
         } catch (NullPointerException npe) {
             // don't do anything
         }
+    }
+
+    // EFFECT: create see statistics pop up page
+    private void seeStatistics(Match match) {
+        new SeeStatisticsGUI(match);
     }
 
     // EFFECT: resets the radioPanel to show the new matches, 
