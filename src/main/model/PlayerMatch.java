@@ -8,9 +8,9 @@ import persistence.*;
 public class PlayerMatch implements Writable {
     private String name;
     private int score;
+    private Statistics stats;
     
 
-    // TODO: add statistics
     // TODO: update data persistence to include statistics
 
     // REQUIRES: name should non-empty string
@@ -18,6 +18,7 @@ public class PlayerMatch implements Writable {
     public PlayerMatch(String name) {
         this.name = name;
         score = 0;
+        stats = new Statistics();
     }
 
     // MODIFIES: this
@@ -44,6 +45,9 @@ public class PlayerMatch implements Writable {
         return score;
     }
 
+    public Statistics getStatistics() {
+        return stats;
+    }
     
     @Override
     public JSONObject toJson() {
@@ -51,6 +55,8 @@ public class PlayerMatch implements Writable {
 
         json.put("name", name);
         json.put("score", score);
+        // TODO: uncomment for statistics writing
+        // json.put("statistics", stats.toJson());
 
         return json;
     }

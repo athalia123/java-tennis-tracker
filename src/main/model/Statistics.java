@@ -1,9 +1,14 @@
 package model;
 
 import java.util.Map;
+
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 import java.util.HashMap;
 
-public class Statistics {
+public class Statistics implements Writable {
     public static final String ACE = "ace";
     public static final String DOUBLE_FAULT = "double fault";
     public static final String SERVE_1ST_IN = "serve 1st in";
@@ -35,19 +40,42 @@ public class Statistics {
     //          increment associated serve field,
     //          increment associated serve won field if won is true
     public void addServeStats(Boolean ace, String serve, boolean won) {
-
+        if (ace) {
+            aces++;
+        }
+        if (serve.equals(SERVE_1ST_IN)) {
+            serve1stIn++;
+            if (won) {
+                serve1stInWon++;
+            }
+        } else if (serve.equals(SERVE_2ND_IN)) {
+            serve2ndIn++;
+            if (won) {
+                serve2ndInWon++;
+            }
+        } else {
+            doubleFaults++;
+        }
     }
 
     // EFFECT: returns the statistics summary for the current state
     public Map<String, Integer> generateStats() {
-        
-        return new HashMap<>();
+        Map<String, Integer> statMap = new HashMap<>();
+
+        statMap.put(ACE, aces);
+        statMap.put(DOUBLE_FAULT, doubleFaults);
+        statMap.put(SERVE_1ST_WON, percentage(serve1stInWon, serve1stIn));
+        statMap.put(SERVE_2ND_WON, percentage(serve2ndInWon, serve2ndIn));
+
+        return statMap;
     }
 
     // EFFECT: return the percentage value (out of 100) for the given numerator and denomenator
-    private int percentage(int numerator, int denomenator) {
-        
-        return 0;
+    private int percentage(double numerator, double denomenator) {
+        double percent = numerator/denomenator;
+        percent *= 100;
+        int percentFinal = (int) Math.round(percent);
+        return percentFinal;
     }
 
     // getters
@@ -75,5 +103,14 @@ public class Statistics {
         return serve2ndIn;
     }
 
-    
+    // TODO: tojson
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+
+        // json.put("name", name);
+        // json.put("score", score);
+
+        return json;
+    }
 }
