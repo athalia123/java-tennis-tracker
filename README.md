@@ -66,3 +66,7 @@ Thu Aug 07 06:45:46 PDT 2025
 game reset for next round
 Thu Aug 07 06:46:24 PDT 2025
 match removed from matches list
+
+
+# Phase 4: Task 3
+If I had more time, I would want to refactor the PlayerGame and PlayerMatch class because I realize now that they might be a little redundant. I could have created an abstract class called Player that PlayerMatch and PlayerGame could have extended because they have some similar parts. It would make updating the Statistics class easier too because PlayerGame and PlayerMatch (being the same player) would have access to the same Statistics field.
