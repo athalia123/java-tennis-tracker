@@ -25,6 +25,9 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
     private JPanel tableContainer;
     private JPanel chooseWinnerPanel;
     private ButtonGroup chooseWinnerOptions;
+    private JPanel recordStatsPanel;
+    private ButtonGroup serveStatsOptions;
+    private JCheckBox aceCheckBox;
     private JPanel buttonPanelBottom;
     private JButton buttonNextPoint;
     private JButton buttonExit;
@@ -55,9 +58,12 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         addTitleContainer();
         displayMatchState();
         chooseWinner();
+        recordStats();
         horizontalButtonPanelBottom();
 
         titleContainer.setMaximumSize(new Dimension(getMaximumSize().width, title.getMinimumSize().height + 3));
+        chooseWinnerPanel.setMaximumSize(new Dimension(getMaximumSize().width, 
+                chooseWinnerPanel.getMinimumSize().height + 1));
         add(emptySpace);
         blackBorders();
     }
@@ -137,11 +143,44 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         chooseWinnerOptions.add(p1Win);
         chooseWinnerOptions.add(p2Win);
 
-        innerPanel.add(new JLabel("Select winner"));
+        innerPanel.add(new JLabel("Select point winner: "));
         innerPanel.add(p1Win);
         innerPanel.add(p2Win);
         chooseWinnerPanel.add(innerPanel, BorderLayout.CENTER);
         add(chooseWinnerPanel);
+    }
+
+    // MODIFIES: this
+    // EFFECT: display panel to record statistics for the point
+    private void recordStats() {
+        recordStatsPanel = new JPanel();
+        JPanel innerPanel = new JPanel();
+        innerPanel.setLayout(new BoxLayout(innerPanel, BoxLayout.PAGE_AXIS));        
+
+        JLabel text = new JLabel("Select events to record: ");
+        aceCheckBox = new JCheckBox("Ace");
+
+        JRadioButton serve1st = new JRadioButton("1st serve in");
+        serve1st.setActionCommand(Statistics.SERVE_1ST_IN);
+        serve1st.setSelected(true);
+        JRadioButton serve2nd = new JRadioButton("2nd serve in");
+        serve2nd.setActionCommand(Statistics.SERVE_2ND_IN);
+        JRadioButton doubleFault = new JRadioButton("double fault");
+        doubleFault.setActionCommand(Statistics.DOUBLE_FAULT);
+
+        serveStatsOptions = new ButtonGroup();
+        serveStatsOptions.add(serve1st);
+        serveStatsOptions.add(serve2nd);
+        serveStatsOptions.add(doubleFault);
+
+        innerPanel.add(text);
+        innerPanel.add(aceCheckBox);
+        innerPanel.add(serve1st);
+        innerPanel.add(serve2nd);
+        innerPanel.add(doubleFault);
+
+        recordStatsPanel.add(innerPanel, BorderLayout.CENTER);
+        add(recordStatsPanel);
     }
 
     // EFFECT: create a horizontal button panel for buttons to go to next point or exit
@@ -200,15 +239,23 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
         }
     }
 
-    // TODO: add record statistics capabilities
     // MODIFIES: this
     // EFFECT: set the winner for the point, and all appropriate actions to Match and Game depending on outcome
     private void setWinner(String winner) {
         if (game.isServer(winner)) {
             game.serverWin();
+            addServeStats(winner, true);
         } else {
             game.receiverWin();
+            String loser;
+            if (winner.equals(p1Name)) {
+                loser = p2Name;
+            } else {
+                loser = p1Name;
+            }
+            addServeStats(loser, false);
         }
+
 
         if (game.getWinner() != null) {
             System.out.println(winner + " won the game");
@@ -219,6 +266,26 @@ public class RecordMatchGUI extends JPanel implements ActionListener {
             System.out.println(p2Name + ": " + game.getPlayerPoints(p2Name));
         }
 
+    }
+
+    // MODIFIES: this
+    // EFFECT: adds the new statistics to the player statistcs
+    private void addServeStats(String server, boolean won) {
+        boolean ace = false;
+        if (aceCheckBox.isSelected()) {
+            ace = true;
+        }
+        String serve = serveStatsOptions.getSelection().getActionCommand();
+
+        System.out.println("ace was " + ace);
+        System.out.println("serve was " + serve);
+        System.out.println("server " + server + " won (" + won + ")");
+
+        if (server.equals(p1Name)) {
+            match.getP1Statistics().addServeStats(ace, serve, won);
+        } else {
+            match.getP2Statistics().addServeStats(ace, serve, won);
+        }
     }
 
     // EFFECT: returns match data depending on if player 1 is serving

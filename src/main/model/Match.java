@@ -55,6 +55,14 @@ public class Match implements Writable {
         return player2.getScore();
     }
 
+    public Statistics getP1Statistics() {
+        return player1.getStatistics();
+    }
+
+    public Statistics getP2Statistics() {
+        return player2.getStatistics();
+    }
+
     public boolean getFinishedStatus() {
         return finishedStatus;
     }

@@ -1,21 +1,20 @@
 {"matches": [
     {
         "gameInstance": {
-            "advantageCount": 1,
+            "advantageCount": 0,
             "server": {
                 "won": false,
-                "name": "mehrdad",
+                "name": "sam",
                 "position": "SERVING",
-                "points": 40
+                "points": 0
             },
             "receiver": {
                 "won": false,
-                "name": "sam",
+                "name": "mehrdad",
                 "position": "RECEIVING",
-                "points": 40
+                "points": 0
             },
-            "gameNumber": 1,
-            "advantage": "RECEIVING",
+            "gameNumber": 2,
             "maxAdvantages": 1
         },
         "player1": {
@@ -23,10 +22,10 @@
             "name": "mehrdad"
         },
         "player2": {
-            "score": 0,
+            "score": 1,
             "name": "sam"
         },
-        "finishedStatus": false,
+        "finishedStatus": true,
         "matchType": "singles",
         "maxAdvantages": 1,
         "games": 1
