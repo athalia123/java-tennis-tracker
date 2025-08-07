@@ -113,4 +113,14 @@ public class Statistics implements Writable {
 
         return json;
     }
+
+    // EFFECT: initialize new statistics with fields passed through params map
+    public Statistics(Map<String, Integer> paramsMap) {
+        aces = paramsMap.get(ACE);
+        doubleFaults = paramsMap.get(DOUBLE_FAULT);
+        serve1stInWon = paramsMap.get(SERVE_1ST_WON);
+        serve1stIn = paramsMap.get(SERVE_1ST_IN);
+        serve2ndInWon = paramsMap.get(SERVE_2ND_WON);
+        serve2ndIn = paramsMap.get(SERVE_2ND_IN);
+    }
 }

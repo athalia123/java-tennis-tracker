@@ -86,6 +86,8 @@ public class JsonReader {
     private PlayerMatch newPlayerMatch(JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         int score = jsonObject.getInt("score");
+        // TODO: undo for stats persistence
+        // Statistics stats = newStatistics(jsonObject.getJSONObject("statistics"));
 
         return new PlayerMatch(name, score);
         
@@ -130,7 +132,7 @@ public class JsonReader {
         }
     }
 
-    // EFFECT: parses Game information from JSON Object, returns the Game
+    // EFFECT: parses Game information from JSON Object, returns the PlayerGame
     private PlayerGame newPlayerGame(JSONObject jsonObject) {
         System.out.println("player game found");
         Map<String, Object> paramsMap = new HashMap<>();
@@ -143,4 +145,23 @@ public class JsonReader {
         return new PlayerGame(paramsMap);
     }
 
+    // EFFECT: parses Statistics information from JSON Object, returnse the Statsitcs
+    private Statistics newStatistics(JSONObject jsonObject) {
+        System.out.println("statistics found");
+        Map<String, Integer> paramsMap = new HashMap<>();
+
+        addStatParam(paramsMap, Statistics.ACE, jsonObject);
+        addStatParam(paramsMap, Statistics.DOUBLE_FAULT, jsonObject);
+        addStatParam(paramsMap, Statistics.SERVE_1ST_IN, jsonObject);
+        addStatParam(paramsMap, Statistics.SERVE_1ST_WON, jsonObject);
+        addStatParam(paramsMap, Statistics.SERVE_2ND_IN, jsonObject);
+        addStatParam(paramsMap, Statistics.SERVE_2ND_WON, jsonObject);
+
+        return new Statistics(paramsMap);
+    }
+
+    // EFFECT: adds a key value pair with given key from json object to the map
+    private void addStatParam(Map<String, Integer> map, String key, JSONObject jsonObject) {
+        map.put(key, jsonObject.getInt(key));
+    }
 }

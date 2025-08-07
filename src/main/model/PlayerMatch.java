@@ -26,6 +26,7 @@ public class PlayerMatch implements Writable {
     public PlayerMatch(String name, int score) {
         this.name = name;
         this.score = score;
+        // this.stats = stats;
     }
     
     
