@@ -76,7 +76,7 @@ public class Statistics implements Writable {
             return 0;
         }
         
-        double percent = numerator/denomenator;
+        double percent = numerator / denomenator;
         percent *= 100;
         int percentFinal = (int) Math.round(percent);
         return percentFinal;

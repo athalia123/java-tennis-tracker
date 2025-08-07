@@ -85,9 +85,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private void displayInstructions() {
         JPanel instructions = new JPanel();
         instructions.setLayout(new BoxLayout(instructions, BoxLayout.Y_AXIS));
-
+        String line = "Click on a tennis match to see its statistics, record the match or remove it from the list";
         instructions.add(new JLabel("Welcome to the tennis match tracker!"));
-        instructions.add(new JLabel("Click on a tennis match to see its statistics, record the match or remove it from the list"));
+        instructions.add(new JLabel(line));
         instructions.add(new JLabel("Matches with the tennis ball icon indicate that it is finished"));
 
         JOptionPane.showMessageDialog(null, 
@@ -284,15 +284,22 @@ public class MainPageGUI extends JPanel implements ActionListener {
             JComboBox source = (JComboBox) e.getSource();
             String selection = (String) source.getSelectedItem();
             chosenFilter = selection;
-            // if (selection.equals(options[0])) {
-            //     System.out.println(selection);
-            // } else if (selection.equals(options[1])) {
-            //     System.out.println(selection);
-            // } else if (selection.equals(options[2])) {
-            //     System.out.println(selection);
-            // }
             resetMatchList();
-        } else if (e.getSource() instanceof JButton && e.getSource() == buttonRemoveMatch) {
+        } else if (e.getSource() instanceof JButton) {
+            buttonActionHandler(e);
+        } else {
+            JRadioButton source = (JRadioButton) e.getSource();
+            if (source.isSelected()) {
+                matchSelectionActions(e, source);
+                // System.out.println("Match " + selectedMatch + " Clicked");
+            }
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECT: action for remove match, record match and see stats
+    private void buttonActionHandler(ActionEvent e) {
+        if (e.getSource() == buttonRemoveMatch) {
             JButton source = (JButton) e.getSource();
             removeMatchAction(e);
             System.out.println(source.getText() + " Clicked");
@@ -305,14 +312,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
             int matchIndex = Integer.parseInt(selectedMatch);
             System.out.println("See stats button clicked");
             seeStatistics(matches.getMatches().get(matchIndex));
-            
-
-        } else {
-            JRadioButton source = (JRadioButton) e.getSource();
-            if (source.isSelected()) {
-                matchSelectionActions(e, source);
-                System.out.println("Match " + selectedMatch + " Clicked");
-            }
         }
     }
 
