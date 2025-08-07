@@ -1,14 +1,10 @@
 package ui;
 
 import model.*;
-import persistence.*;
-import exceptions.*;
 
 import javax.swing.*;
 import javax.swing.border.MatteBorder;
 import javax.swing.table.DefaultTableModel;
-// import javax.swing.table.TableColumn;
-// import javax.swing.table.TableColumnModel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;

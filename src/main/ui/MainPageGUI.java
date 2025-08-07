@@ -1,7 +1,6 @@
 package ui;
 
 import model.*;
-import persistence.*;
 import exceptions.*;
 
 import javax.swing.*;
@@ -58,6 +57,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
         add(emptySpace);
         blackBorders();
+        displayInstructions();
     }
 
     // MODIFIES: this
@@ -80,6 +80,21 @@ public class MainPageGUI extends JPanel implements ActionListener {
 
 
     // ACTUAL PANEL CONTENT
+
+    // EFFECT: display a panel for instructions to use the application
+    private void displayInstructions() {
+        JPanel instructions = new JPanel();
+        instructions.setLayout(new BoxLayout(instructions, BoxLayout.Y_AXIS));
+
+        instructions.add(new JLabel("Welcome to the tennis match tracker!"));
+        instructions.add(new JLabel("Click on a tennis match to see its statistics, record the match or remove it from the list"));
+        instructions.add(new JLabel("Matches with the tennis ball icon indicate that it is finished"));
+
+        JOptionPane.showMessageDialog(null, 
+                instructions, 
+                "Tennis Match Tracker Guide", 
+                JOptionPane.PLAIN_MESSAGE);
+    }
 
     // MODIFIES: this
     // EFFECT: make a title container with the title label inside, adds it to this panel
@@ -197,7 +212,6 @@ public class MainPageGUI extends JPanel implements ActionListener {
         add(buttonPanelBottom);
     }
 
-    // TODO: see stats button!!
     // EFFECT: return a button that when clicked shows the match statistics for the selected match
     private JButton seeStatsButton() {
         buttonSeeStats = new JButton("See match statistics");
