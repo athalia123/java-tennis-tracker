@@ -4,9 +4,12 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class Statistics {
+    public static final String ACE = "ace";
     public static final String DOUBLE_FAULT = "double fault";
     public static final String SERVE_1ST_IN = "serve 1st in";
+    public static final String SERVE_1ST_WON = "serve 1st won";
     public static final String SERVE_2ND_IN = "serve 2nd in";
+    public static final String SERVE_2ND_WON = "serve 2nd won";
     private int aces; //get this through PlayerMatch
     private int doubleFaults;
     private int serve1stInWon;

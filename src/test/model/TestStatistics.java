@@ -31,6 +31,41 @@ public class TestStatistics {
 
     @Test
     void testAddServeStats() {
+        testStats.addServeStats(true, Statistics.SERVE_1ST_IN, true);
+        assertEquals(1, testStats.getAces());
+        assertEquals(1, testStats.getServe1stIn());
+        assertEquals(1, testStats.getServe1stInWon());
+        
+        testStats.addServeStats(false, Statistics.SERVE_1ST_IN, false);
+        assertEquals(2, testStats.getServe1stIn());
+        assertEquals(1, testStats.getServe1stInWon());
+
+        testStats.addServeStats(false, Statistics.DOUBLE_FAULT, false);
+        assertEquals(1, testStats.getDoubleFaults());
+
+        testStats.addServeStats(false, Statistics.SERVE_2ND_IN, false);
+        assertEquals(1, testStats.getServe2ndIn());
+
+        testStats.addServeStats(false, Statistics.SERVE_2ND_IN, true);
+        assertEquals(2, testStats.getServe2ndIn());
+        assertEquals(1, testStats.getServe2ndInWon());
+    }
+
+    @Test
+    void testGenerateStats() {
+        testStats.addServeStats(true, Statistics.SERVE_1ST_IN, true);        
+        testStats.addServeStats(false, Statistics.SERVE_1ST_IN, false);
+        testStats.addServeStats(false, Statistics.DOUBLE_FAULT, false);
+        testStats.addServeStats(false, Statistics.SERVE_2ND_IN, false);
+        testStats.addServeStats(false, Statistics.SERVE_2ND_IN, true);
+        testStats.addServeStats(false, Statistics.SERVE_2ND_IN, false);
+        testStats.addServeStats(false, Statistics.DOUBLE_FAULT, false);
+
+        statMap = testStats.generateStats();
+        assertEquals((Integer) 1, (Integer) statMap.get(Statistics.ACE));
+        assertEquals((Integer) 50, (Integer) statMap.get(Statistics.SERVE_1ST_WON));
+        assertEquals((Integer) 33, (Integer) statMap.get(Statistics.SERVE_2ND_WON));
+        assertEquals((Integer) 2, (Integer) statMap.get(Statistics.DOUBLE_FAULT));
         
     }
 }
