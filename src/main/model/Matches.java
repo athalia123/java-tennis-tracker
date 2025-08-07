@@ -29,12 +29,16 @@ public class Matches implements Writable {
     public void addNewMatch(String player1, String player2, String matchType) {
         Match match = new Match(player1, player2, matchType);
         this.matches.add(match);
+        
+        logEvent("new match added to matches list");
+        
     }
 
     // MODIFIES: this
     // EFFECT: adds the match to list of matches
     public void addNewMatch(Match match) {
         this.matches.add(match);
+        
     }
 
     // REQUIRES: index >= 0
@@ -62,6 +66,14 @@ public class Matches implements Writable {
 
         return jsonArray;
     }
+
+
+    // EVENT LOGGING
+    // EFFECT: log event with the given description
+    public static void logEvent(String desc) {
+        EventLog.getInstance().logEvent(new Event(desc));
+    }
+    
 
 
     

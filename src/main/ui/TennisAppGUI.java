@@ -1,5 +1,7 @@
 package ui;
 
+import model.EventLog;
+import model.Event;
 import model.Match;
 import model.Matches;
 import persistence.*;
@@ -12,11 +14,13 @@ import exceptions.CancelledActionException;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.awt.event.ActionEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
-public class TennisAppGUI extends JFrame implements ActionListener { 
+public class TennisAppGUI extends JFrame implements ActionListener, WindowListener { 
     private Matches matches;
     
     private static final String JSON_PATH = "./data/matches1.json";    
@@ -34,6 +38,8 @@ public class TennisAppGUI extends JFrame implements ActionListener {
         super("Tennis Match Tracker UI");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setMinimumSize(new Dimension(WIDTH,HEIGHT));
+        
+        addWindowListener(this);
 
         jsonWriter = new JsonWriter(JSON_PATH);
         jsonReader = new JsonReader(JSON_PATH);
@@ -155,6 +161,44 @@ public class TennisAppGUI extends JFrame implements ActionListener {
     }
 
 
+    // Window Listener related
+
+    // EFFECT: print all event log
+    public void windowClosed(WindowEvent e) {
+        // System.out.println("APP CLOSED, EVENT LOG: ");
+        // for (Event event : EventLog.getInstance()) {
+        //     System.out.println(event.toString());
+        // }
+    }
+
+    public void windowClosing(WindowEvent e) {
+        //This will only be seen on standard output.
+        // displayMessage("WindowListener method called: windowClosed.");
+        System.out.println("\n APPLICATION CLOSED, EVENT LOG: ");
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+        }
+    }
+
+    public void windowOpened(WindowEvent e) {
+        // displayMessage("WindowListener method called: windowOpened.");
+    }
+
+    public void windowIconified(WindowEvent e) {
+        // displayMessage("WindowListener method called: windowIconified.");
+    }
+
+    public void windowDeiconified(WindowEvent e) {
+        // displayMessage("WindowListener method called: windowDeiconified.");
+    }
+
+    public void windowActivated(WindowEvent e) {
+        // displayMessage("WindowListener method called: windowActivated.");
+    }
+
+    public void windowDeactivated(WindowEvent e) {
+        // displayMessage("WindowListener method called: windowDeactivated.");
+    }
 
 
 
