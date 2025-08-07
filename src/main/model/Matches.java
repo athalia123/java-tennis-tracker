@@ -30,15 +30,14 @@ public class Matches implements Writable {
         Match match = new Match(player1, player2, matchType);
         this.matches.add(match);
         
-        logEvent("new match added to matches list");
-        
+        // this.logEvent("new match added to matches list");
     }
 
     // MODIFIES: this
     // EFFECT: adds the match to list of matches
     public void addNewMatch(Match match) {
         this.matches.add(match);
-        
+        this.logEvent("match added to matches list");
     }
 
     // REQUIRES: index >= 0
@@ -46,6 +45,8 @@ public class Matches implements Writable {
     // EFFECT: removes the match at given index of matches array
     public void removeMatch(int index) {
         matches.remove(index);
+
+        logEvent("match removed from matches list");
     }
 
     

@@ -1,0 +1,206 @@
+
+ Welcome to my project!
+new match button clicked
+player 1: Salton
+player 2: Brita
+match type: singles
+games: 3
+max Advantages: 2
+need to choose a server
+Server chosen
+Server 1 chosen
+next point
+ace was false
+serve was serve 1st in
+server Salton won (false)
+Salton: 0
+Brita: 15
+next point
+ace was false
+serve was serve 1st in
+server Salton won (true)
+Salton: 15
+Brita: 15
+next point
+ace was false
+serve was double fault
+server Salton won (true)
+Salton: 30
+Brita: 15
+next point
+ace was false
+serve was serve 2nd in
+server Salton won (true)
+Salton: 40
+Brita: 15
+next point
+ace was true
+serve was serve 1st in
+server Salton won (true)
+Salton won the game
+next point
+See stats button clicked
+Remove Match Clicked
+
+ APPLICATION CLOSED, EVENT LOG: 
+Thu Aug 07 06:38:21 PDT 2025
+receiver points updated
+Thu Aug 07 06:38:21 PDT 2025
+serves statistics updated
+Thu Aug 07 06:38:23 PDT 2025
+server points updated
+Thu Aug 07 06:38:23 PDT 2025
+serves statistics updated
+Thu Aug 07 06:38:25 PDT 2025
+server points updated
+Thu Aug 07 06:38:25 PDT 2025
+serves statistics updated
+Thu Aug 07 06:38:32 PDT 2025
+server points updated
+Thu Aug 07 06:38:32 PDT 2025
+serves statistics updated
+Thu Aug 07 06:38:35 PDT 2025
+server points updated
+Thu Aug 07 06:38:35 PDT 2025
+serves statistics updated
+Thu Aug 07 06:38:35 PDT 2025
+game reset for next round
+Thu Aug 07 06:38:54 PDT 2025
+match removed from matches list
+
+ Welcome to my project!
+new match button clicked
+player 1: Brita
+player 2: Salton
+match type: singles
+games: 1
+max Advantages: 1
+
+ APPLICATION CLOSED, EVENT LOG: 
+
+ Welcome to my project!
+new match button clicked
+player 1: A
+player 2: AST
+match type: singles
+games: 1
+max Advantages: 1
+Remove Match Clicked
+
+ APPLICATION CLOSED, EVENT LOG: 
+Thu Aug 07 06:42:48 PDT 2025
+new match added to matches list
+Thu Aug 07 06:42:50 PDT 2025
+match removed from matches list
+
+ Welcome to my project!
+new match button clicked
+player 1: A
+player 2: B
+match type: singles
+games: 1
+max Advantages: 1
+
+ APPLICATION CLOSED, EVENT LOG: 
+Thu Aug 07 06:43:13 PDT 2025
+new match added to matches list
+
+ Welcome to my project!
+new match button clicked
+player 1: A
+player 2: B
+match type: singles
+games: 1
+max Advantages: 1
+need to choose a server
+Server chosen
+Server 1 chosen
+next point
+ace was true
+serve was serve 1st in
+server A won (true)
+A: 15
+B: 0
+next point
+ace was false
+serve was serve 1st in
+server A won (true)
+A: 30
+B: 0
+next point
+ace was false
+serve was serve 1st in
+server A won (false)
+A: 30
+B: 15
+next point
+ace was false
+serve was serve 1st in
+server A won (false)
+A: 30
+B: 30
+next point
+ace was false
+serve was serve 1st in
+server A won (false)
+A: 30
+B: 40
+next point
+ace was false
+serve was serve 2nd in
+server A won (true)
+A: 40
+B: 40
+next point
+ace was false
+serve was double fault
+server A won (false)
+A: 40
+B: 40
+next point
+ace was false
+serve was serve 1st in
+server A won (false)
+B won the game
+See stats button clicked
+Remove Match Clicked
+
+ APPLICATION CLOSED, EVENT LOG: 
+Thu Aug 07 06:45:10 PDT 2025
+match added to matches list
+Thu Aug 07 06:45:20 PDT 2025
+server points updated
+Thu Aug 07 06:45:20 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:23 PDT 2025
+server points updated
+Thu Aug 07 06:45:23 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:27 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:27 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:29 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:29 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:31 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:31 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:35 PDT 2025
+server points updated
+Thu Aug 07 06:45:35 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:38 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:38 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:46 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:46 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:46 PDT 2025
+game reset for next round
+Thu Aug 07 06:46:24 PDT 2025
+match removed from matches list

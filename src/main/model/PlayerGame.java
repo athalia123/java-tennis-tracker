@@ -39,6 +39,7 @@ public class PlayerGame implements Writable {
         } else {
             position = GamePosition.SERVING;
         }
+
     }
 
     // MODIFIES: this

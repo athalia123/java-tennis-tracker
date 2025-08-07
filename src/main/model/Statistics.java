@@ -56,6 +56,8 @@ public class Statistics implements Writable {
         } else {
             doubleFaults++;
         }
+
+        Matches.logEvent("serves statistics updated");
     }
 
     // EFFECT: returns the statistics summary for the current state

@@ -35,6 +35,8 @@ public class Game implements Writable {
         if (pointSystem(server, receiver)) {
             setGameWinner(server);
         }
+
+        Matches.logEvent("server points updated");
     } 
 
     // MODIFIES: this
@@ -43,6 +45,8 @@ public class Game implements Writable {
         if (pointSystem(receiver, server)) {
             setGameWinner(receiver);
         }
+
+        Matches.logEvent("receiver points updated");
     }
     
     // REQUIRES: points >= 0
@@ -137,6 +141,7 @@ public class Game implements Writable {
         winner = null;
         advantageCount = 0;
 
+        Matches.logEvent("game reset for next round");
     }
 
     // getters

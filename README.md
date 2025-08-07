@@ -24,3 +24,45 @@ The application will track the points progress in a tennis match between two opp
 - You can locate my visual component by finding the small tennis ball image the left of matches that are ongoing
 - You can save the state of my application by clicking on the menu tab on the top left corner labeled "Save and Load Actions", and selecting "Save data to file"
 - You can reload the state of my application by clicking on the menu tab on the top left corner labeled "Save and Load Actions", and selecting "Load data from file"
+
+
+# Phase 4: Task 2
+APPLICATION CLOSED, EVENT LOG: 
+Thu Aug 07 06:45:10 PDT 2025
+match added to matches list
+Thu Aug 07 06:45:20 PDT 2025
+server points updated
+Thu Aug 07 06:45:20 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:23 PDT 2025
+server points updated
+Thu Aug 07 06:45:23 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:27 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:27 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:29 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:29 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:31 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:31 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:35 PDT 2025
+server points updated
+Thu Aug 07 06:45:35 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:38 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:38 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:46 PDT 2025
+receiver points updated
+Thu Aug 07 06:45:46 PDT 2025
+serves statistics updated
+Thu Aug 07 06:45:46 PDT 2025
+game reset for next round
+Thu Aug 07 06:46:24 PDT 2025
+match removed from matches list

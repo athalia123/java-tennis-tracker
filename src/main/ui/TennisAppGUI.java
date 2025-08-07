@@ -47,9 +47,10 @@ public class TennisAppGUI extends JFrame implements ActionListener, WindowListen
 
         showTopMenuBar();
         showMainPage();
-
+        
         pack();
         setVisible(true);
+        mainPage.displayInstructions();
     }
 
     // EFFECT: shows the main page

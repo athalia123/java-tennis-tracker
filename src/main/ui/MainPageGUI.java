@@ -57,7 +57,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
         outerRadioPanel.setMaximumSize(new Dimension(getMaximumSize().width, radioPanel.getSize().height));
         add(emptySpace);
         blackBorders();
-        displayInstructions();
+        
     }
 
     // MODIFIES: this
@@ -82,7 +82,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // ACTUAL PANEL CONTENT
 
     // EFFECT: display a panel for instructions to use the application
-    private void displayInstructions() {
+    public void displayInstructions() {
         JPanel instructions = new JPanel();
         instructions.setLayout(new BoxLayout(instructions, BoxLayout.Y_AXIS));
         String line = "Click on a tennis match to see its statistics, record the match or remove it from the list";
