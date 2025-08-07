@@ -4,7 +4,10 @@ import model.*;
 
 import javax.swing.*;
 import java.awt.*;
+
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import java.util.Map;
 
 public class SeeStatisticsGUI extends JPanel {
     Match match;
@@ -52,9 +55,10 @@ public class SeeStatisticsGUI extends JPanel {
         tableContainer = new JPanel();
         tableContainer.setLayout(new BoxLayout(tableContainer, BoxLayout.Y_AXIS));
 
-        String[] colNames = {"serving"};
-        Object[][] data = {{"hello"}, {"working"}};
+        String gameScore = "(" + p1Score + "-" + p2Score + ")";
 
+        String[] colNames = {p1Name, gameScore, p2Name};
+        Object[][] data = tableData();
         DefaultTableModel tableModel = new DefaultTableModel(data, colNames) {   
             //  Returning the Class of each column will allow different
             //  renderers to be used based on Class
@@ -67,15 +71,45 @@ public class SeeStatisticsGUI extends JPanel {
                 return false;
             }
         };
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         JTable table = new JTable(tableModel);
         table.setOpaque(false);
+        table.setDefaultRenderer(String.class, centerRenderer); 
+        table.setDefaultRenderer(Integer.class, centerRenderer); 
         
-        // tableContainer.setLayout(new BorderLayout()); // Use a layout manager
         tableContainer.add(table.getTableHeader(), BorderLayout.PAGE_START);
         tableContainer.add(table, BorderLayout.CENTER);
 
 
         add(tableContainer);
+    }
+
+
+    // EFFECT: generate String array version of player statistics to display on table
+    private Object[] playerStats(Map<String, Integer> statsMap) {
+        int aces = statsMap.get(Statistics.ACE);
+        int doubleFaults = statsMap.get(Statistics.DOUBLE_FAULT);
+        int serve1st = statsMap.get(Statistics.SERVE_1ST_WON);
+        int serve2nd = statsMap.get(Statistics.SERVE_2ND_WON);
+
+        Object[] statList = {aces, doubleFaults, serve1st, serve2nd};
+        return statList;
+    }
+
+    // EFFECT: generate table data
+    private Object[][] tableData() {
+        Object[] p1StatList = playerStats(p1Stats.generateStats());
+        Object[] p2StatList = playerStats(p2Stats.generateStats());
+        Object[] statLabels = {"Aces", "Double Faults", "1st Serve Wins%", "2nd Serve Wins%"};
+
+        Object[][] data = new Object[4][3];
+        
+        for (int i = 0; i < 4; i++) {
+            Object[] row = {p1StatList[i], statLabels[i], p2StatList[i]}; 
+            data[i] = row;
+        }
+
+        return data;
     }
 
     
