@@ -1,1 +1,30 @@
-{"matches": []}
+{"matches": [{
+    "player1": {
+        "score": 0,
+        "name": "Houston",
+        "statistics": {
+            "ace": 0,
+            "double fault": 0,
+            "serve 1st in": 0,
+            "serve 2nd won": 0,
+            "serve 1st won": 0,
+            "serve 2nd in": 0
+        }
+    },
+    "player2": {
+        "score": 0,
+        "name": "Austin",
+        "statistics": {
+            "ace": 0,
+            "double fault": 0,
+            "serve 1st in": 0,
+            "serve 2nd won": 0,
+            "serve 1st won": 0,
+            "serve 2nd in": 0
+        }
+    },
+    "finishedStatus": false,
+    "matchType": "singles",
+    "maxAdvantages": 1000,
+    "games": 3
+}]}
