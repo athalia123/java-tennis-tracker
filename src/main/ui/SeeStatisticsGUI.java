@@ -7,6 +7,8 @@ import java.awt.*;
 
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
+
 import java.util.Map;
 
 public class SeeStatisticsGUI extends JPanel {
@@ -35,7 +37,6 @@ public class SeeStatisticsGUI extends JPanel {
 
         displayTitle();
         displayStats();
-
     
         JOptionPane.showMessageDialog(null, 
                 this, 
@@ -59,6 +60,7 @@ public class SeeStatisticsGUI extends JPanel {
 
         String[] colNames = {p1Name, gameScore, p2Name};
         Object[][] data = tableData();
+        
         DefaultTableModel tableModel = new DefaultTableModel(data, colNames) {   
             //  Returning the Class of each column will allow different
             //  renderers to be used based on Class
@@ -72,14 +74,17 @@ public class SeeStatisticsGUI extends JPanel {
             }
         };
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
         JTable table = new JTable(tableModel);
         table.setOpaque(false);
         table.setDefaultRenderer(String.class, centerRenderer); 
         table.setDefaultRenderer(Integer.class, centerRenderer); 
+
+        TableColumn nameColumn = table.getColumnModel().getColumn(1);
+        nameColumn.setPreferredWidth(100);
         
         tableContainer.add(table.getTableHeader(), BorderLayout.PAGE_START);
         tableContainer.add(table, BorderLayout.CENTER);
-
 
         add(tableContainer);
     }
