@@ -22,7 +22,7 @@ public class SeeStatisticsGUI extends JPanel {
     int p1Score;
     int p2Score;
 
-
+    // EFFECT: initialize the see statistics GUI with all the elements
     public SeeStatisticsGUI(Match match) {
         super();
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -44,6 +44,7 @@ public class SeeStatisticsGUI extends JPanel {
                 JOptionPane.PLAIN_MESSAGE);
     }
 
+    // MODIFIES: this
     // EFFECT: create title label, add title container
     private void displayTitle() {
         titleContainer = new JPanel();
@@ -51,6 +52,7 @@ public class SeeStatisticsGUI extends JPanel {
         add(titleContainer);
     }
 
+    // MODIFIES: this
     // EFFECT: create table to display statistics
     private void displayStats() {
         tableContainer = new JPanel();
@@ -60,7 +62,16 @@ public class SeeStatisticsGUI extends JPanel {
 
         String[] colNames = {p1Name, gameScore, p2Name};
         Object[][] data = tableData();
+        JTable table = generateTable(data, colNames);
         
+        tableContainer.add(table.getTableHeader(), BorderLayout.PAGE_START);
+        tableContainer.add(table, BorderLayout.CENTER);
+
+        add(tableContainer);
+    }
+
+    // EFFECT: return Jtable with data
+    private JTable generateTable(Object[][] data, String[] colNames) {
         DefaultTableModel tableModel = new DefaultTableModel(data, colNames) {   
             //  Returning the Class of each column will allow different
             //  renderers to be used based on Class
@@ -82,13 +93,9 @@ public class SeeStatisticsGUI extends JPanel {
 
         TableColumn nameColumn = table.getColumnModel().getColumn(1);
         nameColumn.setPreferredWidth(100);
-        
-        tableContainer.add(table.getTableHeader(), BorderLayout.PAGE_START);
-        tableContainer.add(table, BorderLayout.CENTER);
 
-        add(tableContainer);
+        return table;
     }
-
 
     // EFFECT: generate String array version of player statistics to display on table
     private Object[] playerStats(Map<String, Integer> statsMap) {
