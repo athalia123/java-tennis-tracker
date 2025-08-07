@@ -103,7 +103,6 @@ public class Statistics implements Writable {
         return serve2ndIn;
     }
 
-    // TODO: tojson
     @Override
     public JSONObject toJson() {
         JSONObject json = new JSONObject();

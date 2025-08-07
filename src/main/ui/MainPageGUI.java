@@ -26,6 +26,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private ImageIcon smallIcon;
     private ButtonGroup matchListButtons;
     private JPanel buttonPanelBottom;
+    private JButton buttonSeeStats;
     private JButton buttonRecordMatch;
     private JButton buttonRemoveMatch;
     private final MatteBorder blackBorder = BorderFactory.createMatteBorder(1,1,1,1,
@@ -199,7 +200,9 @@ public class MainPageGUI extends JPanel implements ActionListener {
     // TODO: see stats button!!
     // EFFECT: return a button that when clicked shows the match statistics for the selected match
     private JButton seeStatsButton() {
-        JButton button = new JButton("See match statistics");
+        buttonSeeStats = new JButton("See match statistics");
+        JButton button = buttonSeeStats;
+        button.addActionListener(this);
         button.setEnabled(false);
         return button;
     }
@@ -208,7 +211,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
     private JButton recordMatchButton() {
         buttonRecordMatch = new JButton("Record match");
         JButton button = buttonRecordMatch;
-        button.addActionListener(parentFrame);
+        button.addActionListener(this);
         button.setEnabled(false);
         return button;
     }
@@ -279,6 +282,17 @@ public class MainPageGUI extends JPanel implements ActionListener {
             JButton source = (JButton) e.getSource();
             removeMatchAction(e);
             System.out.println(source.getText() + " Clicked");
+
+        } else if (e.getSource() == buttonRecordMatch) {
+            int matchIndex = Integer.parseInt(selectedMatch);
+            parentFrame.recordMatch(matches.getMatches().get(matchIndex));
+
+        } else if (e.getSource() == buttonSeeStats) {
+            int matchIndex = Integer.parseInt(selectedMatch);
+            System.out.println("See stats button clicked");
+            
+            
+
         } else {
             JRadioButton source = (JRadioButton) e.getSource();
             if (source.isSelected()) {
@@ -311,6 +325,7 @@ public class MainPageGUI extends JPanel implements ActionListener {
             buttonRecordMatch.setEnabled(true);
         }
 
+        buttonSeeStats.setEnabled(true);
         buttonRecordMatch.setActionCommand(selectedMatch);
         buttonRemoveMatch.setEnabled(true);
         buttonRemoveMatch.setActionCommand(selectedMatch);

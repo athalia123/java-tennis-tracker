@@ -11,8 +11,6 @@ public class PlayerMatch implements Writable {
     private Statistics stats;
     
 
-    // TODO: update data persistence to include statistics
-
     // REQUIRES: name should non-empty string
     // EFFECt: initialize new player with a name and score of 0
     public PlayerMatch(String name) {
@@ -56,7 +54,6 @@ public class PlayerMatch implements Writable {
 
         json.put("name", name);
         json.put("score", score);
-        // TODO: uncomment for statistics writing
         json.put("statistics", stats.toJson());
 
         return json;

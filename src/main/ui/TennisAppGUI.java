@@ -87,19 +87,13 @@ public class TennisAppGUI extends JFrame implements ActionListener {
             jsonWriter.saveMatches(matches);
         } else if (e.getActionCommand().equals("read")) {
             loadMatches();
-        } else {
-            // record a match
-            int selectedMatch = Integer.parseInt(e.getActionCommand());
-            Match actualMatch = matches.getMatches().get(selectedMatch);
-            System.out.println("Match " + actualMatch.getPlayer1() + " was selected");
-            recordMatch(actualMatch);
-        }
+        } 
     }
 
     // EFFECT: create page to record a match,
     //         create choose server page if match has no game instance 
     //         otherwise create page to record a match
-    private void recordMatch(Match match) {
+    public void recordMatch(Match match) {
         if (match.getGameInstance() == null) {
             System.out.println("need to choose a server");
             try {
